@@ -1,70 +1,73 @@
 /* eslint-disable react/no-unstable-nested-components */
 import React from 'react';
-import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import ScreenNames from './ScreenNames';
-import {Platform, StyleSheet, View} from 'react-native';
-import {FONTS} from '../constants/Fonts';
+import { Platform, StyleSheet, View } from 'react-native';
+import { FONTS } from '../constants/Fonts';
 import {
   HomeActive,
   HomeUnActive,
   ProfileActive,
   ProfileUnActive,
 } from '../assets';
-import {hp, wp} from '../constants/Dimensions';
-import {COLORS} from '../constants/COLORS';
-import {HomeScreen, Profile} from '../screens';
-import {CustomText} from '../components';
+import { hp, wp } from '../constants/Dimensions';
+import { COLORS } from '../constants/COLORS';
+import { HomeScreen, Profile } from '../screens';
+import { CustomText } from '../components';
 
 const Tab = createBottomTabNavigator();
 
 const BottomTabNavigator = () => {
   return (
-    <Tab.Navigator
-      initialRouteName={ScreenNames.Home}
-      screenOptions={({route}) => ({
-        tabBarHideOnKeyboard: true,
-        tabBarLabel: ({focused}) => {
-          return (
-            <View>
-              <CustomText
-                text={route.name}
-                textStyle={[
-                  styles.tabBarName,
-                  {
-                    color: focused ? COLORS.primary : COLORS.grayLight,
-                    fontFamily: focused ? FONTS.SemiBold : FONTS.Regular,
-                  },
-                ]}
-              />
-            </View>
-          );
-        },
-        tabBarIcon: ({focused}: any) => {
-          let Icon;
-          if (route.name === ScreenNames.Home) {
-            Icon = focused ? (
-              <HomeActive width={wp(6.5)} height={hp(3)} />
-            ) : (
-              <HomeUnActive width={wp(6.5)} height={hp(3)} />
+    <View style={styles.container}>
+      <Tab.Navigator
+        initialRouteName={ScreenNames.Home}
+        screenOptions={({ route }) => ({
+          tabBarHideOnKeyboard: true,
+          tabBarLabel: ({ focused }) => {
+            return (
+              <View>
+                <CustomText
+                  text={route.name}
+                  textStyle={[
+                    styles.tabBarName,
+                    {
+                      color: focused ? COLORS.primary : COLORS.grayLight,
+                      fontFamily: focused ? FONTS.SemiBold : FONTS.Regular,
+                    },
+                  ]}
+                />
+              </View>
             );
-          }
+          },
+          tabBarIcon: ({ focused }: any) => {
+            let Icon;
+            if (route.name === ScreenNames.Home) {
+              Icon = focused ? (
+                <HomeActive width={wp(9)} height={hp(5)} />
+              ) : (
+                <HomeUnActive width={wp(7)} height={hp(3.5)} />
+              );
+            }
 
-          if (route.name === ScreenNames.Profile) {
-            Icon = focused ? (
-              <ProfileActive width={wp(6.5)} height={hp(3)} />
-            ) : (
-              <ProfileUnActive width={wp(6.5)} height={hp(3)} />
-            );
-          }
+            if (route.name === ScreenNames.Profile) {
+              Icon = focused ? (
+                <ProfileActive width={wp(9)} height={hp(5)} />
+              ) : (
+                <ProfileUnActive width={wp(7)} height={hp(3.5)} />
+              );
+            }
 
-          return Icon;
-        },
-        headerShown: false,
-        tabBarStyle: [styles.tapStyles],
-      })}>
-      <Tab.Screen name={ScreenNames.Home} component={HomeScreen} />
-      <Tab.Screen name={ScreenNames.Profile} component={Profile} />
-    </Tab.Navigator>
+            return Icon;
+          },
+          headerShown: false,
+          tabBarStyle: [styles.tapStyles],
+        })}
+      >
+        <Tab.Screen name={ScreenNames.Home} component={HomeScreen} />
+        <Tab.Screen name={ScreenNames.Profile} component={Profile} />
+      </Tab.Navigator>
+    </View>
   );
 };
 
@@ -75,11 +78,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     height: Platform.OS === 'ios' ? hp(12.5) : hp(10),
-    width: wp('100%'),
+    width: wp('95%'),
     borderWidth: 1,
     backgroundColor: COLORS.white,
-    borderTopWidth: 0.1,
-    borderTopColor: COLORS.black,
+    borderTopWidth: hp(0.15),
+    borderTopColor: COLORS.primary,
     paddingTop: Platform.OS === 'ios' ? hp(2) : hp(1.5),
     shadowOffset: {
       width: 0,
@@ -87,6 +90,9 @@ const styles = StyleSheet.create({
     },
     shadowOpacity: 0.2,
     shadowRadius: 2.22,
+    alignSelf: 'center',
+    borderRadius: wp(5),
+    margin: wp(3),
   },
   tabBarName: {
     fontSize: wp(3.5),
@@ -94,5 +100,10 @@ const styles = StyleSheet.create({
     marginBottom: Platform.OS === 'ios' ? hp(0.8) : hp(0.3),
     textAlign: 'center',
     alignSelf: 'center',
+  },
+  container: {
+    flex: 1,
+    backgroundColor: COLORS.white,
+    padding: Platform.OS === 'ios' ? hp(3) : hp(2),
   },
 });

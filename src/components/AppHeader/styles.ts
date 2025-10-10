@@ -1,5 +1,5 @@
-import {StyleSheet} from 'react-native';
-import {COLORS, FONTS, hp, wp} from '../../constants';
+import { StyleSheet } from 'react-native';
+import { COLORS, FONTS, hp, wp } from '../../constants';
 
 export const styles = StyleSheet.create({
   arrowBack: {
@@ -9,22 +9,17 @@ export const styles = StyleSheet.create({
   },
   headerContainer: {
     paddingVertical: hp(2),
-    width: '100%',
-    paddingHorizontal: wp(4),
-    alignSelf: 'center',
-    borderColor: COLORS.grayLight,
-    borderBottomWidth: hp(0.1),
-    borderStartWidth: hp(0.1),
-    borderEndWidth: hp(0.1),
-    borderBottomStartRadius: hp(2),
-    borderBottomEndRadius: hp(2),
+    borderColor: COLORS.primary,
+    borderBottomWidth: hp(0.15),
+    backgroundColor: COLORS.white,
+    marginBottom: hp(1.5),
   },
   titleBox: {
     flex: 1,
   },
   title: {
     fontSize: wp(4.5),
-    color: COLORS.black,
+    color: COLORS.Text,
     textTransform: 'capitalize',
     fontFamily: FONTS.Medium,
   },
