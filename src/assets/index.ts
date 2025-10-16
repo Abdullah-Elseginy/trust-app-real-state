@@ -16,3 +16,5 @@ export { default as HomeActive } from './svg/HomeActive.svg';
 export { default as HomeUnActive } from './svg/HomeUnActive.svg';
 export { default as ProfileActive } from './svg/ProfileActive.svg';
 export { default as ProfileUnActive } from './svg/ProfileUnActive.svg';
+export { default as Location } from './svg/location.svg';
+export { default as Money } from './svg/money-bag-dollar-svgrepo-com.svg';

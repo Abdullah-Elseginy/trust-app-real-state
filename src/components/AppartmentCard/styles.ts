@@ -7,20 +7,23 @@ export const styles = StyleSheet.create({
     borderRadius: wp(3),
     marginBottom: hp(2),
     overflow: 'hidden',
-    shadowColor: '#000',
+    shadowColor: COLORS.primary,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.2,
     shadowRadius: 3,
-    elevation: 3,
+    elevation: 1,
     width: wp(90),
     alignSelf: 'center',
+    borderBottomWidth:hp(0.3),
+    borderColor:COLORS.primary
   },
   image: {
     width: '100%',
     height: hp(25),
   },
   infoBox: {
-    padding: wp(3.5),
+    paddingHorizontal: wp(3.5),
+    marginTop: hp(1),
   },
   nameText: {
     fontFamily: FONTS.SemiBold,
@@ -30,13 +33,22 @@ export const styles = StyleSheet.create({
   locationText: {
     fontFamily: FONTS.Regular,
     fontSize: wp(3.7),
-    color: COLORS.grayLight,
     marginTop: hp(0.5),
   },
   priceText: {
     fontFamily: FONTS.Medium,
     fontSize: wp(4),
-    color: COLORS.primaryMoreLight,
-    marginTop: hp(0.8),
+    marginTop: hp(0.5),
   },
+  locationBox:{
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: wp(1.5),
+  },
+  infoRow:{
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+  }
 });

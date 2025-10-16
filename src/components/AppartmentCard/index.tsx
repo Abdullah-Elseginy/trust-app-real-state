@@ -3,7 +3,8 @@ import { View } from 'react-native';
 import FastImg from '../FastImg';
 import { CaroselComponent, CustomText } from '../index';
 import { styles } from './styles';
-import { hp } from '../../constants';
+import { hp, wp } from '../../constants';
+import { Location, Money } from '../../assets';
 
 interface AppartCardProps {
   name: string;
@@ -35,8 +36,17 @@ const AppartCard: React.FC<AppartCardProps> = ({
       {/* 🏷 Info */}
       <View style={styles.infoBox}>
         <CustomText text={name} textStyle={styles.nameText} />
-        <CustomText text={location} textStyle={styles.locationText} />
-        <CustomText text={price} textStyle={styles.priceText} />
+
+        <View style={styles.infoRow}>
+          <View style={styles.locationBox}>
+            <Location width={wp(6)} />
+            <CustomText text={location} textStyle={styles.locationText} />
+          </View>
+          <View style={styles.locationBox}>
+            <Money width={wp(6)} />
+            <CustomText text={price} textStyle={styles.priceText} />
+          </View>
+        </View>
       </View>
     </View>
   );

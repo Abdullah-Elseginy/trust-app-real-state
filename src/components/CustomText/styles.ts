@@ -3,7 +3,7 @@ import { COLORS, FONTS } from '../../constants';
 
 export const styles = StyleSheet.create({
   textStyle: {
-    color: COLORS.black,
+    color: COLORS.Text,
     fontFamily: FONTS.Regular,
   },
 });
