@@ -32,7 +32,7 @@ export const styles = StyleSheet.create({
   paginationContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
-    marginTop: hp(2),
+    marginTop: hp(1),
   },
   dot: {
     width: wp(3),

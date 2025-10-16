@@ -19,7 +19,7 @@ export const styles = StyleSheet.create({
   },
   image: {
     width: '100%',
-    height: hp(25),
+    height: hp(20),
   },
   infoBox: {
     paddingHorizontal: wp(3.5),

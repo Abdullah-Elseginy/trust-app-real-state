@@ -13,6 +13,7 @@ export const styles = StyleSheet.create({
     borderBottomWidth: hp(0.15),
     backgroundColor: COLORS.white,
     marginBottom: hp(1.5),
+    paddingHorizontal: wp(5),
   },
   titleBox: {
     flex: 1,

@@ -24,7 +24,7 @@ const AppartCard: React.FC<AppartCardProps> = ({
       {/* 🖼 Image Carousel */}
       <CaroselComponent
         data={images}
-        height={hp(25)}
+        height={hp(20)}
         autoplay={false}
         loop={false}
         scrollAnimationDuration={800}
@@ -32,14 +32,14 @@ const AppartCard: React.FC<AppartCardProps> = ({
           <FastImg source={item} style={styles.image} resizeMode="cover" />
         )}
       />
-
+      {/* <CustomText text={'sssss'}  /> */}
       {/* 🏷 Info */}
       <View style={styles.infoBox}>
         <CustomText text={name} textStyle={styles.nameText} />
 
         <View style={styles.infoRow}>
           <View style={styles.locationBox}>
-            <Location width={wp(6)} />
+            <Location width={wp(5.8)} />
             <CustomText text={location} textStyle={styles.locationText} />
           </View>
           <View style={styles.locationBox}>

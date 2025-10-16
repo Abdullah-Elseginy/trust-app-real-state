@@ -14,5 +14,11 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.primary,
     marginBottom: hp(2),
   },
+  HomeContainer: {
+    flex: 1,
+    paddingHorizontal: wp(4),
+    backgroundColor: COLORS.white,
+    // paddingBottom: hp(15),
+  },
 });
 export default styles;

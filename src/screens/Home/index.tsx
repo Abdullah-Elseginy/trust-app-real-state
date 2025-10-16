@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { AppHeader, AppScreenContainer } from '../../components';
-import { FlatList } from 'react-native';
+import { FlatList, Vibration, View } from 'react-native';
 import AppartmentCard from '../../components/AppartmentCard';
 import { Im1, Im2, Im3, Im4 } from '../../assets';
+import styles from './styles';
 
 const HomeScreen = () => {
   const [apparts] = useState([
@@ -21,26 +22,48 @@ const HomeScreen = () => {
       price: '$850 / month',
       image: [Im1, Im2, Im3],
     },
+    {
+      id: 2,
+      name: 'Cozy Studio',
+      location: 'Giza, Egypt',
+      price: '$850 / month',
+      image: [Im2, Im3, Im1],
+    },
+    {
+      id: 2,
+      name: 'Cozy Studio',
+      location: 'Giza, Egypt',
+      price: '$850 / month',
+      image: [Im2, Im1, Im3],
+    },
+    {
+      id: 2,
+      name: 'Cozy Studio',
+      location: 'Giza, Egypt',
+      price: '$850 / month',
+      image: [Im3, Im2, Im1],
+    },
   ]);
 
   return (
-    <AppScreenContainer children>
+    <AppScreenContainer>
       <AppHeader title="Welcome Abdullah" />
-
-      <FlatList
-        data={apparts}
-        keyExtractor={item => item.id.toString()}
-        renderItem={({ item }) => (
-          <AppartmentCard
-            name={item.name}
-            location={item.location}
-            price={item.price}
-            images={item.image}
-          />
-        )}
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ paddingBottom: 20 }}
-      />
+      <View style={styles.HomeContainer}>
+        <FlatList
+          data={apparts}
+          keyExtractor={item => item.id.toString()}
+          renderItem={({ item }) => (
+            <AppartmentCard
+              name={item.name}
+              location={item.location}
+              price={item.price}
+              images={item.image}
+            />
+          )}
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={{ paddingBottom: 20 }}
+        />
+      </View>
     </AppScreenContainer>
   );
 };

@@ -1,6 +1,6 @@
 import React from 'react';
 import { useState } from 'react';
-import { Dimensions, View } from 'react-native';
+import { View } from 'react-native';
 import Carousel from 'react-native-reanimated-carousel';
 import { styles } from './style';
 import { SCREEN_WIDTH } from '../../constants/Dimensions';

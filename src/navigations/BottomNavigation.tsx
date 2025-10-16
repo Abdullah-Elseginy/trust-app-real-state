@@ -19,55 +19,55 @@ const Tab = createBottomTabNavigator();
 
 const BottomTabNavigator = () => {
   return (
-    <View style={styles.container}>
-      <Tab.Navigator
-        initialRouteName={ScreenNames.Home}
-        screenOptions={({ route }) => ({
-          tabBarHideOnKeyboard: true,
-          tabBarLabel: ({ focused }) => {
-            return (
-              <View>
-                <CustomText
-                  text={route.name}
-                  textStyle={[
-                    styles.tabBarName,
-                    {
-                      color: focused ? COLORS.primary : COLORS.grayLight,
-                      fontFamily: focused ? FONTS.SemiBold : FONTS.Regular,
-                    },
-                  ]}
-                />
-              </View>
+    // <View style={styles.container}>
+    <Tab.Navigator
+      initialRouteName={ScreenNames.Home}
+      screenOptions={({ route }) => ({
+        tabBarHideOnKeyboard: true,
+        tabBarLabel: ({ focused }) => {
+          return (
+            <View>
+              <CustomText
+                text={route.name}
+                textStyle={[
+                  styles.tabBarName,
+                  {
+                    color: focused ? COLORS.primary : COLORS.grayLight,
+                    fontFamily: focused ? FONTS.SemiBold : FONTS.Regular,
+                  },
+                ]}
+              />
+            </View>
+          );
+        },
+        tabBarIcon: ({ focused }: any) => {
+          let Icon;
+          if (route.name === ScreenNames.Home) {
+            Icon = focused ? (
+              <HomeActive width={wp(9)} height={hp(5)} />
+            ) : (
+              <HomeUnActive width={wp(7)} height={hp(3.5)} />
             );
-          },
-          tabBarIcon: ({ focused }: any) => {
-            let Icon;
-            if (route.name === ScreenNames.Home) {
-              Icon = focused ? (
-                <HomeActive width={wp(9)} height={hp(5)} />
-              ) : (
-                <HomeUnActive width={wp(7)} height={hp(3.5)} />
-              );
-            }
+          }
 
-            if (route.name === ScreenNames.Profile) {
-              Icon = focused ? (
-                <ProfileActive width={wp(9)} height={hp(5)} />
-              ) : (
-                <ProfileUnActive width={wp(7)} height={hp(3.5)} />
-              );
-            }
+          if (route.name === ScreenNames.Profile) {
+            Icon = focused ? (
+              <ProfileActive width={wp(9)} height={hp(5)} />
+            ) : (
+              <ProfileUnActive width={wp(7)} height={hp(3.5)} />
+            );
+          }
 
-            return Icon;
-          },
-          headerShown: false,
-          tabBarStyle: [styles.tapStyles],
-        })}
-      >
-        <Tab.Screen name={ScreenNames.Home} component={HomeScreen} />
-        <Tab.Screen name={ScreenNames.Profile} component={Profile} />
-      </Tab.Navigator>
-    </View>
+          return Icon;
+        },
+        headerShown: false,
+        tabBarStyle: [styles.tapStyles],
+      })}
+    >
+      <Tab.Screen name={ScreenNames.Home} component={HomeScreen} />
+      <Tab.Screen name={ScreenNames.Profile} component={Profile} />
+    </Tab.Navigator>
+    // </View>
   );
 };
 
@@ -93,6 +93,11 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     borderRadius: wp(5),
     margin: wp(3),
+    position: 'absolute',
+    shadowColor: 'transparent',
+    bottom: wp(3), // spacing from bottom
+    left: wp(2.5),
+    right: wp(2.5),
   },
   tabBarName: {
     fontSize: wp(3.5),

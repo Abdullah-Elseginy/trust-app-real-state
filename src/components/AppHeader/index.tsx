@@ -6,11 +6,12 @@ import {
   TouchableOpacity,
 } from 'react-native';
 import React from 'react';
-import {useNavigation} from '@react-navigation/native';
-import {styles} from './styles';
-import {ArrowLeftSVG} from '../../assets';
+import { useNavigation } from '@react-navigation/native';
+import { styles } from './styles';
+import { ArrowLeftSVG } from '../../assets';
 import CustomText from '../CustomText';
-import {generalStyles} from '../../constants';
+import { generalStyles } from '../../constants';
+import AppScreenContainer from '../AppScreenContainer';
 
 type Props = {
   title?: string;
@@ -40,29 +41,33 @@ const AppHeader = ({
   const navigation = useNavigation();
 
   return (
-    <View
-      style={[styles.headerContainer, generalStyles.rowCenter, styleHeader]}>
-      {arrowBack && (
-        <TouchableOpacity
-          style={[styles.arrowBack, {backgroundColor: arrowBackColor}]}
-          onPress={() => navigation.goBack()}>
-          <ArrowLeftSVG />
-        </TouchableOpacity>
-      )}
-      {leftIcon && (
-        <TouchableOpacity onPress={onLeftIconPress}>
-          {leftIcon}
-        </TouchableOpacity>
-      )}
-      <View style={styles.titleBox}>
-        <CustomText text={title} textStyle={[styles.title, titleStyle]} />
+    // <AppScreenContainer>
+      <View
+        style={[styles.headerContainer, generalStyles.rowCenter, styleHeader]}
+      >
+        {arrowBack && (
+          <TouchableOpacity
+            style={[styles.arrowBack, { backgroundColor: arrowBackColor }]}
+            onPress={() => navigation.goBack()}
+          >
+            <ArrowLeftSVG />
+          </TouchableOpacity>
+        )}
+        {leftIcon && (
+          <TouchableOpacity onPress={onLeftIconPress}>
+            {leftIcon}
+          </TouchableOpacity>
+        )}
+        <View style={styles.titleBox}>
+          <CustomText text={title} textStyle={[styles.title, titleStyle]} />
+        </View>
+        {rightIcon && (
+          <TouchableOpacity style={stylebtnRight} onPress={onRightIconPress}>
+            {rightIcon}
+          </TouchableOpacity>
+        )}
       </View>
-      {rightIcon && (
-        <TouchableOpacity style={stylebtnRight} onPress={onRightIconPress}>
-          {rightIcon}
-        </TouchableOpacity>
-      )}
-    </View>
+    // </AppScreenContainer>
   );
 };
 
