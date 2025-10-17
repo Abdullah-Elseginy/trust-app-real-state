@@ -9,11 +9,14 @@ import {
   HomeUnActive,
   ProfileActive,
   ProfileUnActive,
+  Save,
+  SaveUnActive,
 } from '../assets';
 import { hp, wp } from '../constants/Dimensions';
 import { COLORS } from '../constants/COLORS';
 import { HomeScreen, Profile } from '../screens';
 import { CustomText } from '../components';
+import SavesScreen from '../screens/SavesScreen';
 
 const Tab = createBottomTabNavigator();
 
@@ -32,7 +35,7 @@ const BottomTabNavigator = () => {
                 textStyle={[
                   styles.tabBarName,
                   {
-                    color: focused ? COLORS.primary : COLORS.grayLight,
+                    color: focused ? COLORS.primary : COLORS.primaryLight,
                     fontFamily: focused ? FONTS.SemiBold : FONTS.Regular,
                   },
                 ]}
@@ -47,6 +50,13 @@ const BottomTabNavigator = () => {
               <HomeActive width={wp(9)} height={hp(5)} />
             ) : (
               <HomeUnActive width={wp(7)} height={hp(3.5)} />
+            );
+          }
+          if (route.name === ScreenNames.Save) {
+            Icon = focused ? (
+              <Save width={wp(9)} height={hp(5)} />
+            ) : (
+              <SaveUnActive width={wp(7)} height={hp(3.5)} />
             );
           }
 
@@ -65,6 +75,7 @@ const BottomTabNavigator = () => {
       })}
     >
       <Tab.Screen name={ScreenNames.Home} component={HomeScreen} />
+      <Tab.Screen name={ScreenNames.Save} component={SavesScreen} />
       <Tab.Screen name={ScreenNames.Profile} component={Profile} />
     </Tab.Navigator>
     // </View>

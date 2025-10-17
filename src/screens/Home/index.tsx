@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { AppHeader, AppScreenContainer } from '../../components';
-import { FlatList, Vibration, View } from 'react-native';
+import { FlatList, View } from 'react-native';
 import AppartmentCard from '../../components/AppartmentCard';
 import { Im1, Im2, Im3, Im4 } from '../../assets';
 import styles from './styles';
@@ -12,8 +12,9 @@ const HomeScreen = () => {
       name: 'Modern Apartment',
       location: 'Cairo, Egypt',
       price: '$1200 / month',
-
       image: [Im1, Im2, Im3, Im4],
+      viewsnumber: '1500',
+      interestsnumber: '300',
     },
     {
       id: 2,
@@ -21,6 +22,8 @@ const HomeScreen = () => {
       location: 'Giza, Egypt',
       price: '$850 / month',
       image: [Im1, Im2, Im3],
+      viewsnumber: '1000',
+      interestsnumber: '390',
     },
     {
       id: 2,
@@ -28,6 +31,8 @@ const HomeScreen = () => {
       location: 'Giza, Egypt',
       price: '$850 / month',
       image: [Im2, Im3, Im1],
+      viewsnumber: '1900',
+      interestsnumber: '800',
     },
     {
       id: 2,
@@ -35,6 +40,8 @@ const HomeScreen = () => {
       location: 'Giza, Egypt',
       price: '$850 / month',
       image: [Im2, Im1, Im3],
+      viewsnumber: '3622',
+      interestsnumber: '800',
     },
     {
       id: 2,
@@ -42,6 +49,8 @@ const HomeScreen = () => {
       location: 'Giza, Egypt',
       price: '$850 / month',
       image: [Im3, Im2, Im1],
+      viewsnumber: '1500',
+      interestsnumber: '300',
     },
   ]);
 
@@ -58,6 +67,8 @@ const HomeScreen = () => {
               location={item.location}
               price={item.price}
               images={item.image}
+              viewsnumber={item.viewsnumber}
+              interestsnumber={item.interestsnumber}
             />
           )}
           showsVerticalScrollIndicator={false}
@@ -68,4 +79,4 @@ const HomeScreen = () => {
   );
 };
 
-export default HomeScreen;
+export default React.memo(HomeScreen);

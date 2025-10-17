@@ -18,3 +18,8 @@ export { default as ProfileActive } from './svg/ProfileActive.svg';
 export { default as ProfileUnActive } from './svg/ProfileUnActive.svg';
 export { default as Location } from './svg/location.svg';
 export { default as Money } from './svg/money-bag-dollar-svgrepo-com.svg';
+export { default as Views } from './svg/views-eye-svgrepo-com.svg';
+export { default as Interests } from './svg/interests.svg';
+export { default as Save } from './svg/save-add-svgrepo-com.svg';
+export { default as SaveUnActive } from './svg/SaveUnActive.svg';
+export { default as Share } from './svg/share-one-svgrepo-com.svg';

@@ -6,14 +6,14 @@ import {
   TouchableOpacity,
   ViewStyle,
 } from 'react-native';
-import React, {useState} from 'react';
-import {styles} from './styles';
+import React, { useState } from 'react';
+import { styles } from './styles';
 
 import CustomText from '../CustomText';
-import {COLORS, generalStyles} from '../../constants';
+import { COLORS, generalStyles } from '../../constants';
 
 type Props = {
-  text: string;
+  text?: string;
   onPress?: () => void;
   style?: StyleProp<ViewStyle>;
   buttonTextStyle?: StyleProp<TextStyle>;
@@ -24,6 +24,7 @@ type Props = {
   loadingColor?: ColorValue;
   secondry?: boolean;
   leftIcon?: React.ReactNode;
+  rightIcon?: React.ReactNode;
 };
 
 const Button = ({
@@ -38,6 +39,7 @@ const Button = ({
   loadingColor,
   secondry,
   leftIcon,
+  rightIcon,
 }: Props) => {
   const [preventPress, setPreventPress] = useState<boolean>(false);
   const disabledPress: boolean = isDisapled || loading || preventPress;
@@ -64,7 +66,8 @@ const Button = ({
               : COLORS.primary,
         },
         style,
-      ]}>
+      ]}
+    >
       {loading ? (
         <ActivityIndicator
           color={loadingColor ?? COLORS.white}
@@ -88,6 +91,7 @@ const Button = ({
               buttonTextStyle,
             ]}
           />
+          {rightIcon && rightIcon}
         </>
       )}
     </TouchableOpacity>

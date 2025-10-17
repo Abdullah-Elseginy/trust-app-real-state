@@ -1,24 +1,28 @@
 import React from 'react';
 import { View } from 'react-native';
 import FastImg from '../FastImg';
-import { CaroselComponent, CustomText } from '../index';
+import { Button, CaroselComponent, CustomText } from '../index';
 import { styles } from './styles';
-import { hp, wp } from '../../constants';
-import { Location, Money } from '../../assets';
+import { generalStyles, hp, wp } from '../../constants';
+import { Interests, Location, Money, Save, Share, Views } from '../../assets';
 
 interface AppartCardProps {
   name: string;
   location: string;
   price: string;
   images: string[];
+  viewsnumber: string;
+  interestsnumber: string;
 }
 
-const AppartCard: React.FC<AppartCardProps> = ({
+const AppartCard = ({
   name,
   location,
   price,
   images,
-}) => {
+  viewsnumber,
+  interestsnumber,
+}: AppartCardProps) => {
   return (
     <View style={styles.cardContainer}>
       {/* 🖼 Image Carousel */}
@@ -39,13 +43,39 @@ const AppartCard: React.FC<AppartCardProps> = ({
 
         <View style={styles.infoRow}>
           <View style={styles.locationBox}>
-            <Location width={wp(5.8)} />
+            <Location width={wp(5.8)} height={hp(2)} />
             <CustomText text={location} textStyle={styles.locationText} />
           </View>
           <View style={styles.locationBox}>
-            <Money width={wp(6)} />
+            <Money width={wp(6)} height={hp(2)} />
             <CustomText text={price} textStyle={styles.priceText} />
           </View>
+        </View>
+        <View style={styles.infoRow}>
+          <View style={styles.locationBox}>
+            <Interests width={wp(6)} height={hp(2)} />
+            <CustomText text={interestsnumber} textStyle={styles.priceText} />
+          </View>
+          <View style={styles.locationBox}>
+            <Views width={wp(6)} height={hp(2)} />
+            <CustomText text={viewsnumber} textStyle={styles.locationText} />
+          </View>
+        </View>
+        <View style={generalStyles.rowBetween}>
+          <Button
+            text="Save"
+            buttonTextStyle={styles.btntxtStyle}
+            style={styles.SavebuttomStyle}
+            rightIcon={<Save width={wp(6)} />}
+            onPress={() => {}}
+          />
+          <Button
+            text="Share"
+            buttonTextStyle={styles.btntxtStyle}
+            style={styles.SavebuttomStyle}
+            rightIcon={<Share width={wp(6)} />}
+            onPress={() => {}}
+          />
         </View>
       </View>
     </View>

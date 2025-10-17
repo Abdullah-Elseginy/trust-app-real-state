@@ -45,6 +45,6 @@ export const styles = StyleSheet.create({
     width: wp(5),
   },
   inactiveDot: {
-    backgroundColor: COLORS.secondary,
+    backgroundColor: COLORS.Highlight,
   },
 });

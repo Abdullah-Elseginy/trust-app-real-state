@@ -14,8 +14,8 @@ export const styles = StyleSheet.create({
     elevation: 1,
     width: wp(90),
     alignSelf: 'center',
-    borderBottomWidth:hp(0.3),
-    borderColor:COLORS.primary
+    borderBottomWidth: hp(0.3),
+    borderColor: COLORS.primary,
   },
   image: {
     width: '100%',
@@ -40,15 +40,26 @@ export const styles = StyleSheet.create({
     fontSize: wp(4),
     marginTop: hp(0.5),
   },
-  locationBox:{
+  locationBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: wp(1.5),
+    gap: wp(0.5),
   },
-  infoRow:{
+  infoRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     flexWrap: 'wrap',
-  }
+  },
+  SavebuttomStyle: {
+    width: wp(20),
+    height: hp(4),
+    backgroundColor: COLORS.white,
+    borderWidth: wp(0.2),
+    borderColor: COLORS.primary,
+  },
+  btntxtStyle: {
+    textTransform: 'none',
+    color: COLORS.primary,
+  },
 });

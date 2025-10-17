@@ -1,5 +1,5 @@
 import React from 'react';
-import {AppScreenContainer, CustomText} from '../../components';
+import { AppScreenContainer, CustomText } from '../../components';
 
 const Profile = () => {
   return (
@@ -9,4 +9,4 @@ const Profile = () => {
   );
 };
 
-export default Profile;
+export default React.memo(Profile);
