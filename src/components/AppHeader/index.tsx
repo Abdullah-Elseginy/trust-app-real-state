@@ -10,7 +10,7 @@ import { useNavigation } from '@react-navigation/native';
 import { styles } from './styles';
 import { ArrowLeftSVG } from '../../assets';
 import CustomText from '../CustomText';
-import { generalStyles } from '../../constants';
+import { generalStyles, wp } from '../../constants';
 import AppScreenContainer from '../AppScreenContainer';
 
 type Props = {
@@ -50,7 +50,7 @@ const AppHeader = ({
             style={[styles.arrowBack, { backgroundColor: arrowBackColor }]}
             onPress={() => navigation.goBack()}
           >
-            <ArrowLeftSVG />
+            <ArrowLeftSVG width={wp(5)} height={wp(5)} />
           </TouchableOpacity>
         )}
         {leftIcon && (

@@ -23,3 +23,4 @@ export { default as Interests } from './svg/interests.svg';
 export { default as Save } from './svg/save-add-svgrepo-com.svg';
 export { default as SaveUnActive } from './svg/SaveUnActive.svg';
 export { default as Share } from './svg/share-one-svgrepo-com.svg';
+export { default as SplashBackground } from './svg/Splash-background.svg';

@@ -6,6 +6,8 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     padding: wp(1.5),
     borderRadius: wp(1.5),
+    width: wp(10),
+    height: wp(1),
   },
   headerContainer: {
     paddingVertical: hp(2),

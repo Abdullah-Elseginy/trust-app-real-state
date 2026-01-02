@@ -5,6 +5,11 @@ const ScreenNames = {
   BottomTabs: 'BottomTabs',
   Profile: 'Profile',
   Save: 'Save',
+  Signup: 'Signup',
+  AddPost: 'AddPost',
+  Pending: 'Pending',
+  Saved: 'Saved',
+  AuthStack: 'AuthStack',
 };
 
 export default Object.freeze(ScreenNames);

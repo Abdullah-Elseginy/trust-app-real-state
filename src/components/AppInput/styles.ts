@@ -4,6 +4,7 @@ import {COLORS, FONTS, hp, wp} from '../../constants';
 export const styles = StyleSheet.create({
   container: {
     width: '100%',
+    marginTop: hp(1),
   },
   label: {
     fontSize: wp(3.5),
