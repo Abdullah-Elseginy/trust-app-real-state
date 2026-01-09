@@ -4,13 +4,14 @@ import {COLORS, FONTS, hp, wp} from '../../constants';
 export const styles = StyleSheet.create({
   container: {
     width: '100%',
-    marginTop: hp(1),
+    // marginTop: hp(1),
   },
   label: {
     fontSize: wp(3.5),
     color: COLORS.black,
     letterSpacing: hp(-0.1),
     fontFamily: FONTS.Regular,
+    marginBottom: hp(0.5),
   },
   inputContainer: {
     flexDirection: 'row',

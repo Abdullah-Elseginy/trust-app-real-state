@@ -9,16 +9,18 @@ import {
   Platform,
 } from 'react-native';
 import Animated, {
-  FadeIn,
-  FadeOut,
-  Layout,
   useAnimatedStyle,
   useSharedValue,
   withSpring,
+  withTiming,
 } from 'react-native-reanimated';
 import Icon from '../Icon';
+import CustomModal from '../CustomModal';
 import { styles } from './styles';
 import { COLORS } from '../../constants/COLORS';
+import { wp, hp } from '../../constants/Dimensions';
+import CustomText from '../CustomText';
+import Button from '../Button';
 
 interface ImageItem {
   uri: string;
@@ -29,7 +31,6 @@ interface ImageUploaderProps {
   images: ImageItem[];
   onImagesChange: (images: ImageItem[]) => void;
   maxImages?: number;
-  onImagePick?: () => Promise<string | null>;
 }
 
 const AnimatedTouchable = Animated.createAnimatedComponent(TouchableOpacity);
@@ -38,34 +39,65 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
   images,
   onImagesChange,
   maxImages = 10,
-  onImagePick,
 }) => {
   const [loading, setLoading] = useState(false);
+  const [modalVisible, setModalVisible] = useState(false);
 
-  const handleAddImage = async () => {
+  // Animation values for images - persistent
+  const imageAnimations = React.useRef<{ [key: string]: any }>({});
+
+  const getImageAnimation = (id: string) => {
+    if (!imageAnimations.current[id]) {
+      imageAnimations.current[id] = {
+        opacity: useSharedValue(0),
+        scale: useSharedValue(0.8),
+      };
+      // Animate in
+      imageAnimations.current[id].opacity.value = withTiming(1, { duration: 300 });
+      imageAnimations.current[id].scale.value = withSpring(1, { damping: 12 });
+    }
+    return imageAnimations.current[id];
+  };
+
+  const pickImageFromGallery = async (): Promise<string | null> => {
+    try {
+      const { pickImageFromGallery: pickImage } = await import('../../utils/ImagePicker');
+      const result = await pickImage();
+      return result?.uri || null;
+    } catch (error) {
+      console.error('Error picking image from gallery:', error);
+      return null;
+    }
+  };
+
+  const takePhotoWithCamera = async (): Promise<string | null> => {
+    try {
+      const { takePhotoWithCamera: takePhoto } = await import('../../utils/ImagePicker');
+      const result = await takePhoto();
+      return result?.uri || null;
+    } catch (error) {
+      console.error('Error taking photo:', error);
+      return null;
+    }
+  };
+
+  const handleAddImage = async (source: 'camera' | 'gallery') => {
     if (images.length >= maxImages) {
       Alert.alert('Limit Reached', `You can only upload up to ${maxImages} images.`);
+      setModalVisible(false);
       return;
     }
 
     setLoading(true);
-    
+    setModalVisible(false);
+
     try {
-      // If custom picker provided, use it; otherwise use mock
       let uri: string | null = null;
-      
-      if (onImagePick) {
-        uri = await onImagePick();
+
+      if (source === 'camera') {
+        uri = await takePhotoWithCamera();
       } else {
-        // Mock image picker - replace with actual image picker
-        const mockImages = [
-          'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=400',
-          'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=400',
-          'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400',
-          'https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=400',
-          'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400',
-        ];
-        uri = mockImages[Math.floor(Math.random() * mockImages.length)];
+        uri = await pickImageFromGallery();
       }
 
       if (uri) {
@@ -74,6 +106,8 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
           id: Date.now().toString() + Math.random(),
         };
         onImagesChange([...images, newImage]);
+      } else {
+        Alert.alert('Error', 'Failed to get image');
       }
     } catch (error) {
       Alert.alert('Error', 'Failed to pick image');
@@ -83,14 +117,20 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
   };
 
   const handleRemoveImage = (id: string) => {
+    // Remove animation when image is removed
+    delete imageAnimations.current[id];
     onImagesChange(images.filter((img) => img.id !== id));
   };
 
   const ImageCard = ({ item, index }: { item: ImageItem; index: number }) => {
+    const anim = getImageAnimation(item.id);
     const scale = useSharedValue(1);
 
     const animatedStyle = useAnimatedStyle(() => ({
-      transform: [{ scale: scale.value }],
+      opacity: anim.opacity.value,
+      transform: [
+        { scale: anim.scale.value * scale.value },
+      ],
     }));
 
     const handlePressIn = () => {
@@ -103,16 +143,13 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
 
     return (
       <AnimatedTouchable
-        entering={FadeIn.delay(index * 100).springify()}
-        exiting={FadeOut.duration(200)}
-        layout={Layout.springify()}
         style={[styles.imageCard, animatedStyle]}
         onPressIn={handlePressIn}
         onPressOut={handlePressOut}
         activeOpacity={0.9}
       >
         <Image source={{ uri: item.uri }} style={styles.image} resizeMode="cover" />
-        
+
         {/* Image Number Badge */}
         <View style={styles.imageBadge}>
           <Text style={styles.imageBadgeText}>{index + 1}</Text>
@@ -152,7 +189,7 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
         {/* Add Image Button */}
         <TouchableOpacity
           style={styles.addButton}
-          onPress={handleAddImage}
+          onPress={() => setModalVisible(true)}
           disabled={loading || images.length >= maxImages}
           activeOpacity={0.8}
         >
@@ -197,6 +234,62 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
           <Text style={styles.emptySubtext}>The first photo will be the cover image</Text>
         </View>
       )}
+
+      {/* Image Source Selection Modal */}
+      <CustomModal
+        modalVisible={modalVisible}
+        setModalVisible={setModalVisible}
+        title="Select Image Source"
+        subtitle="Choose how you want to add a photo"
+        closeIcon
+        modalContentStyle={styles.modalContent}
+      >
+        <View style={styles.modalOptions}>
+          <TouchableOpacity
+            style={styles.modalOption}
+            onPress={() => handleAddImage('camera')}
+            activeOpacity={0.8}
+          >
+            <View style={[styles.modalOptionIcon, { backgroundColor: COLORS.blueLight }]}>
+              <Icon
+                type="Ionicons"
+                name="camera"
+                size={wp(7)}
+                color={COLORS.Accent}
+              />
+            </View>
+            <View style={styles.modalOptionTextContainer}>
+              <CustomText text="Take Photo" textStyle={styles.modalOptionText} />
+              <CustomText
+                text="Use your camera to capture a new photo"
+                textStyle={styles.modalOptionSubtext}
+              />
+            </View>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.modalOption}
+            onPress={() => handleAddImage('gallery')}
+            activeOpacity={0.8}
+          >
+            <View style={[styles.modalOptionIcon, { backgroundColor: COLORS.blueLight }]}>
+              <Icon
+                type="Ionicons"
+                name="images"
+                size={wp(7)}
+                color={COLORS.Accent}
+              />
+            </View>
+            <View style={styles.modalOptionTextContainer}>
+              <CustomText text="Choose from Gallery" textStyle={styles.modalOptionText} />
+              <CustomText
+                text="Select an existing photo from your gallery"
+                textStyle={styles.modalOptionSubtext}
+              />
+            </View>
+          </TouchableOpacity>
+        </View>
+      </CustomModal>
     </View>
   );
 };

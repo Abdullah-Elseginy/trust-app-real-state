@@ -6,3 +6,4 @@ export { default as LoginScreen } from './Auth/Login';
 export { default as SignupScreen } from './Auth/Signup';
 export { default as AddPostScreen } from './Post/AddPost';
 export { default as PendingPostsScreen } from './Post/PendingPosts';
+export { default as PostDetailsScreen } from './Post/PostDetails';

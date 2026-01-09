@@ -138,4 +138,45 @@ export const styles = StyleSheet.create({
     fontSize: wp(3),
     color: COLORS.grayLight,
   },
+  
+  // Modal Styles
+  modalContent: {
+    padding: wp(6),
+    borderRadius: wp(6),
+  },
+  modalOptions: {
+    gap: hp(2),
+    marginTop: hp(1),
+  },
+  modalOption: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: wp(4),
+    backgroundColor: COLORS.blueLight,
+    borderRadius: wp(4),
+    borderWidth: 1,
+    borderColor: COLORS.grayMoreLight,
+  },
+  modalOptionIcon: {
+    width: wp(14),
+    height: wp(14),
+    borderRadius: wp(7),
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: wp(4),
+  },
+  modalOptionTextContainer: {
+    flex: 1,
+  },
+  modalOptionText: {
+    fontFamily: FONTS.SemiBold,
+    fontSize: wp(4.2),
+    color: COLORS.primary,
+    marginBottom: hp(0.3),
+  },
+  modalOptionSubtext: {
+    fontFamily: FONTS.Regular,
+    fontSize: wp(3.2),
+    color: COLORS.gray,
+  },
 });

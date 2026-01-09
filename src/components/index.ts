@@ -13,4 +13,5 @@ export {default as Icon} from './Icon';
 export {default as AppartmentCard} from './AppartmentCard';
 export {default as CustomDropdown} from './CustomDropdown';
 export {default as ImageUploader} from './ImageUploader';
+export {default as FilterBottomSheet} from './FilterBottomSheet';
 

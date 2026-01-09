@@ -5,10 +5,12 @@ import {
   Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useNavigation } from '@react-navigation/native';
 import { styles } from './styles';
 import AppartmentCard from '../../components/AppartmentCard';
 import AppHeader from '../../components/AppHeader';
 import CustomText from '../../components/CustomText';
+import ScreenNames from '../../navigations/ScreenNames';
 
 // Mock Saved Data
 const MOCK_SAVED = [
@@ -33,6 +35,7 @@ const MOCK_SAVED = [
 ];
 
 const SavesScreen = () => {
+  const navigation = useNavigation<any>();
   const [savedItems, setSavedItems] = useState(MOCK_SAVED);
 
   const handleUnsave = (id: string) => {
@@ -42,9 +45,28 @@ const SavesScreen = () => {
     ]);
   };
 
+  const handleCardPress = (item: typeof MOCK_SAVED[0]) => {
+    navigation.navigate(ScreenNames.PostDetails, {
+      post: {
+        id: item.id,
+        title: item.title,
+        price: item.price,
+        location: item.location,
+        rooms: item.rooms,
+        size: '120 m²',
+        description: 'Beautiful property with great amenities. Located in a prime area.',
+        images: [item.image.uri],
+        rating: item.rating,
+        views: Math.floor(item.rating * 250),
+        phone: '01234567890',
+        category: 'For Rent',
+      },
+    });
+  };
+
   return (
     <SafeAreaView style={styles.container}>
-      <AppHeader title="Saved Apartments" />
+      <AppHeader title="Saved Apartments" arrowBack/>
 
       {savedItems.length === 0 ? (
         <View style={styles.emptyContainer}>
@@ -61,7 +83,8 @@ const SavesScreen = () => {
               location={item.location}
               images={[item.image.uri]}
               viewsnumber={item.rating?.toString() || '0'}
-              interestsnumber={'5'} 
+              interestsnumber={'5'}
+              onPress={() => handleCardPress(item)}
             />
           )}
           contentContainerStyle={styles.list}

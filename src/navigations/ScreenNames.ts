@@ -10,6 +10,7 @@ const ScreenNames = {
   Pending: 'Pending',
   Saved: 'Saved',
   AuthStack: 'AuthStack',
+  PostDetails: 'PostDetails',
 };
 
 export default Object.freeze(ScreenNames);

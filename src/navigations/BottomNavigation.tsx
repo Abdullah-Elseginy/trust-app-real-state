@@ -1,155 +1,179 @@
-import React, { useEffect, useRef } from 'react';
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
-import { View, Text, TouchableOpacity, StyleSheet, Dimensions, Platform, Animated, Easing } from 'react-native';
-import ScreenNames from './ScreenNames';
-import { COLORS } from '../constants/COLORS';
-import { FONTS } from '../constants/Fonts';
-import { hp, wp } from '../constants/Dimensions';
-import {
-  HomeActive,
-  HomeUnActive,
-  ProfileActive,
-  ProfileUnActive,
-  Save,
-  SaveUnActive,
-} from '../assets';
-import { HomeScreen, Profile, AddPostScreen, PendingPostsScreen, SavesScreen } from '../screens';
+import React, { useEffect } from 'react';
+import { View, TouchableOpacity, StyleSheet, Dimensions } from 'react-native';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import Animated, {
+  useSharedValue,
+  useAnimatedStyle,
+  withSpring,
+  withTiming,
+  withSequence,
+} from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import {
+  HomeScreen,
+  PendingPostsScreen,
+  AddPostScreen,
+  SavesScreen,
+  Profile,
+} from '../screens';
+import ScreenNames from './ScreenNames';
+import { COLORS, FONTS, hp, wp } from '../constants';
 import { Icon } from '../components';
 
-const Tab = createMaterialTopTabNavigator();
-const { width } = Dimensions.get('window');
-const TAB_WIDTH = width / 5;
+const Tab = createBottomTabNavigator();
+const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
-const CustomTabBar = ({ state, descriptors, navigation, position }: any) => {
-  const insets = useSafeAreaInsets();
-  const inputRange = state.routes.map((_: any, i: number) => i);
-  const outputRange = state.routes.map((_: any, i: number) => i * TAB_WIDTH);
+const TAB_BAR_PADDING = wp(4);
+const TAB_BAR_WIDTH = SCREEN_WIDTH - TAB_BAR_PADDING * 2;
+const TAB_COUNT = 5;
+const TAB_WIDTH = TAB_BAR_WIDTH / TAB_COUNT;
 
-  const translateX = position.interpolate({
-    inputRange,
-    outputRange,
-  });
+/* ---------------- Tab Item ---------------- */
+const TabItem = ({
+  route,
+  isFocused,
+  tabScale,
+  iconScale,
+  tabOpacity,
+  onPress,
+}: any) => {
+  const tabStyle = useAnimatedStyle(() => ({
+    transform: [{ scale: tabScale.value }],
+  }));
 
-  // Animation for Plus Button
-  const plusRotation = useRef(new Animated.Value(0)).current;
+  const iconStyle = useAnimatedStyle(() => ({
+    transform: [{ scale: iconScale.value }],
+    opacity: tabOpacity.value,
+  }));
 
-  const rotatePlus = () => {
-    plusRotation.setValue(0);
-    Animated.timing(plusRotation, {
-      toValue: 1,
-      duration: 300,
-      easing: Easing.ease,
-      useNativeDriver: true,
-    }).start();
+  const labelStyle = useAnimatedStyle(() => ({
+    opacity: tabOpacity.value,
+  }));
+
+  const iconSize = wp(6.5);
+  const active = COLORS.Accent;
+  const inactive = COLORS.grayLight;
+
+  const icons: any = {
+    Home: ['home', 'home-outline', 'MaterialCommunityIcons'],
+    Pending: ['timer-sand-complete', 'timer-sand', 'MaterialCommunityIcons'],
+    Save: ['bookmark', 'bookmark-outline', 'Ionicons'],
+    Profile: ['user', 'user-o', 'FontAwesome'],
   };
 
-  const spin = plusRotation.interpolate({
-    inputRange: [0, 1],
-    outputRange: ['0deg', '45deg']
-  });
+  const [activeIcon, inactiveIcon, type] = icons[route.name];
 
   return (
-    <View style={[styles.tabBarContainer, { paddingBottom: insets.bottom }]}>
+    <TouchableOpacity style={styles.tabButton} onPress={onPress} activeOpacity={1}>
+      <Animated.View style={[styles.tabContent, tabStyle]}>
+        <Animated.View style={iconStyle}>
+          <Icon
+            type={type}
+            name={isFocused ? activeIcon : inactiveIcon}
+            size={iconSize}
+            color={isFocused ? active : inactive}
+          />
+        </Animated.View>
+
+        <Animated.Text style={[styles.label, labelStyle]}>
+          {route.name}
+        </Animated.Text>
+      </Animated.View>
+    </TouchableOpacity>
+  );
+};
+
+/* ---------------- Add Button ---------------- */
+const AddPostButton = ({ rotation, scale, opacity, onPress }: any) => {
+  const style = useAnimatedStyle(() => ({
+    transform: [{ rotate: `${rotation.value}deg` }, { scale: scale.value }],
+    opacity: opacity.value,
+  }));
+
+  return (
+    <TouchableOpacity onPress={onPress} style={styles.centerTab} activeOpacity={1}>
+      <Animated.View style={[styles.addButtonContainer, style]}>
+        <Icon type="Ionicons" name="add" size={wp(8)} color={COLORS.white} />
+      </Animated.View>
+    </TouchableOpacity>
+  );
+};
+
+/* ---------------- Custom Tab Bar ---------------- */
+const CustomTabBar = ({ state, navigation }: any) => {
+  const insets = useSafeAreaInsets();
+
+  const plusRotation = useSharedValue(0);
+  const plusScale = useSharedValue(1);
+  const plusOpacity = useSharedValue(1);
+
+  const indicatorX = useSharedValue(state.index * TAB_WIDTH);
+
+  const tabs = [...Array(TAB_COUNT)].map(() => ({
+    scale: useSharedValue(1),
+    opacity: useSharedValue(0.6),
+    iconScale: useSharedValue(1),
+  }));
+
+  /* 🔵 Indicator movement */
+  useEffect(() => {
+    indicatorX.value = withSpring(state.index * TAB_WIDTH, {
+      damping: 14,
+      stiffness: 120,
+    });
+
+    tabs.forEach((tab, i) => {
+      tab.opacity.value = withTiming(i === state.index ? 1 : 0.6);
+      tab.iconScale.value = withSpring(i === state.index ? 1.15 : 1);
+    });
+
+    /* 🔴 RESET PLUS ROTATION WHEN LEAVING ADD POST */
+    if (state.routes[state.index].name !== ScreenNames.AddPost) {
+      plusRotation.value = withSpring(0);
+    }
+  }, [state.index]);
+
+  const indicatorStyle = useAnimatedStyle(() => ({
+    transform: [{ translateX: indicatorX.value }],
+  }));
+
+  return (
+    <View style={[styles.tabContainer, { paddingBottom: Math.max(insets.bottom, 10) }]}>
       <View style={styles.tabBar}>
-        {/* Animated Background Indicator */}
-        <Animated.View
-          style={[
-            state.routes[state.index].name === ScreenNames.AddPost ? styles.plusIndicator : styles.animatedIndicator,
-            {
-              transform: [{ translateX }],
-              left: TAB_WIDTH * 0.15, // Center the indicator (15% offset if width is 70%)
-            },
-          ]}
-        />
+        {state.routes[state.index].name !== ScreenNames.AddPost && (
+          <Animated.View style={[styles.indicator, indicatorStyle]} />
+        )}
 
         {state.routes.map((route: any, index: number) => {
-          const { options } = descriptors[route.key];
-          const isFocused = state.index === index;
-
           const onPress = () => {
-            const event = navigation.emit({
-              type: 'tabPress',
-              target: route.key,
-              canPreventDefault: true,
-            });
-
             if (route.name === ScreenNames.AddPost) {
-              rotatePlus();
+              plusRotation.value = withSpring(45);
             }
-
-            if (!isFocused && !event.defaultPrevented) {
-              navigation.navigate(route.name);
-            }
+            navigation.navigate(route.name);
           };
 
-          const onLongPress = () => {
-            navigation.emit({
-              type: 'tabLongPress',
-              target: route.key,
-            });
-          };
-
-          // Custom Icon Logic
-          const renderIcon = () => {
-            const iconSize = wp(6);
-            const activeColor = COLORS.primary;
-            const inactiveColor = COLORS.grayLight;
-
-            if (route.name === ScreenNames.Home) {
-              return <Icon type="MaterialCommunityIcons" name={isFocused ? "home" : "home-outline"} size={iconSize} color={isFocused ? activeColor : inactiveColor} />;
-            } else if (route.name === ScreenNames.Pending) {
-              return <Icon type="MaterialCommunityIcons" name={isFocused ? "timer-sand-complete" : "timer-sand"} size={iconSize} color={isFocused ? activeColor : inactiveColor} />;
-            } else if (route.name === ScreenNames.AddPost) {
-              return (
-                <View style={styles.centerIconContainer}>
-                  <Animated.View style={{ transform: [{ rotate: isFocused ? spin : '0deg' }] }}>
-                    <Icon type="Ionicons" name="add" size={wp(8)} color={COLORS.white} />
-                  </Animated.View>
-                </View>
-              );
-            } else if (route.name === ScreenNames.Save) {
-              return <Icon type="Ionicons" name={isFocused ? "bookmark" : "bookmark-outline"} size={iconSize} color={isFocused ? activeColor : inactiveColor} />;
-            } else if (route.name === ScreenNames.Profile) {
-              return <Icon type="FontAwesome" name={isFocused ? "user" : "user-o"} size={iconSize} color={isFocused ? activeColor : inactiveColor} />;
-            }
-            return null;
-          };
+          if (route.name === ScreenNames.AddPost) {
+            return (
+              <AddPostButton
+                key={route.key}
+                rotation={plusRotation}
+                scale={plusScale}
+                opacity={plusOpacity}
+                onPress={onPress}
+              />
+            );
+          }
 
           return (
-            <TouchableOpacity
-              key={index}
-              accessibilityRole="button"
-              accessibilityState={isFocused ? { selected: true } : {}}
-              accessibilityLabel={options.tabBarAccessibilityLabel}
-              testID={options.tabBarTestID}
+            <TabItem
+              key={route.key}
+              route={route}
+              isFocused={state.index === index}
+              tabScale={tabs[index].scale}
+              tabOpacity={tabs[index].opacity}
+              iconScale={tabs[index].iconScale}
               onPress={onPress}
-              onLongPress={onLongPress}
-              style={[
-                styles.tabItem,
-                route.name === ScreenNames.AddPost && styles.centerTabItem
-              ]}
-              activeOpacity={0.8}
-            >
-              <View style={[
-                Platform.OS === 'ios' && route.name === ScreenNames.AddPost ? { marginTop: -hp(4) } : {}
-              ]}>
-                {renderIcon()}
-              </View>
-
-              {route.name !== ScreenNames.AddPost && (
-                <Text style={[
-                  styles.label,
-                  { opacity: isFocused ? 1 : 0.5, transform: [{ scale: isFocused ? 1.1 : 1 }] }
-                ]}>
-                  {/* Simplified Labels */}
-                  {route.name === ScreenNames.Home && "Home"}
-                  {route.name === ScreenNames.Pending && "Pending"}
-                  {route.name === ScreenNames.Save && "Saved"}
-                  {route.name === ScreenNames.Profile && "Profile"}
-                </Text>
-              )}
-            </TouchableOpacity>
+            />
           );
         })}
       </View>
@@ -157,99 +181,59 @@ const CustomTabBar = ({ state, descriptors, navigation, position }: any) => {
   );
 };
 
-const BottomTabNavigator = () => {
-  return (
-    <Tab.Navigator
-      tabBar={(props) => <CustomTabBar {...props} />}
-      tabBarPosition="bottom"
-      initialRouteName={ScreenNames.Home}
-      screenOptions={{
-        swipeEnabled: true,
-        animationEnabled: true,
-        lazy: true,
-        swipeVelocityImpact: 0.8,
-        swipeEdgeWidth: 88,
-        swipeEnabledDistance: 120,
-      }}
-    >
-      <Tab.Screen name={ScreenNames.Home} component={HomeScreen} />
-      <Tab.Screen name={ScreenNames.Pending} component={PendingPostsScreen} />
-      <Tab.Screen name={ScreenNames.AddPost} component={AddPostScreen} />
-      <Tab.Screen name={ScreenNames.Save} component={SavesScreen} />
-      <Tab.Screen name={ScreenNames.Profile} component={Profile} />
-    </Tab.Navigator>
-  );
-};
+/* ---------------- Navigator ---------------- */
+const BottomTabsNavigator = () => (
+  <Tab.Navigator tabBar={props => <CustomTabBar {...props} />} screenOptions={{ headerShown: false }}>
+    <Tab.Screen name={ScreenNames.Home} component={HomeScreen} />
+    <Tab.Screen name={ScreenNames.Pending} component={PendingPostsScreen} />
+    <Tab.Screen name={ScreenNames.AddPost} component={AddPostScreen} />
+    <Tab.Screen name={ScreenNames.Save} component={SavesScreen} />
+    <Tab.Screen name={ScreenNames.Profile} component={Profile} />
+  </Tab.Navigator>
+);
 
-export default BottomTabNavigator;
+export default BottomTabsNavigator;
 
+/* ---------------- Styles ---------------- */
 const styles = StyleSheet.create({
-  tabBarContainer: {
+  tabContainer: {
     position: 'absolute',
     bottom: 0,
     left: 0,
     right: 0,
-    backgroundColor: COLORS.white,
-    elevation: 8,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: -2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    alignItems: 'center',
+    paddingHorizontal: wp(4),
   },
   tabBar: {
     flexDirection: 'row',
-    backgroundColor: 'transparent',
-    height: hp(8),
-    width: '100%',
+    height: hp(9),
+    backgroundColor: COLORS.white,
+    borderRadius: wp(8),
     alignItems: 'center',
+    borderWidth: wp(0.1),
+    borderColor: COLORS.Accent,
   },
-  tabItem: {
-    flex: 1,
-    height: '100%',
-    justifyContent: 'center',
-    alignItems: 'center',
-    zIndex: 2,
-  },
-  centerTabItem: {
-    justifyContent: 'flex-start', // Push button up
-    top: -hp(2.5),
-  },
-  centerIconContainer: {
-    width: wp(13),
-    height: wp(13),
-    borderRadius: wp(6.5),
-    backgroundColor: COLORS.primary,
-    justifyContent: 'center',
-    alignItems: 'center',
-    shadowColor: COLORS.primary,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.4,
-    shadowRadius: 5,
-    elevation: 8,
-    borderWidth: 4,
-    borderColor: COLORS.white,
-  },
-  animatedIndicator: {
+  indicator: {
     position: 'absolute',
-    height: hp(5.5),
-    width: TAB_WIDTH * 0.7, // 70% width
-    top: hp(1.25),
+    width: TAB_WIDTH,
+    height: hp(6.5),
     backgroundColor: COLORS.blueLight,
-    borderRadius: wp(6.5),
-    zIndex: 1,
-
+    borderRadius: wp(7),
+    left: 0,
+    top: hp(1.2),
   },
-  plusIndicator: {
-    position: 'absolute',
-    height: 0,
-    width: 0,
-    opacity: 0,
+  tabButton: { flex: 1, alignItems: 'center' },
+  tabContent: { alignItems: 'center' },
+  centerTab: { marginTop: -hp(3.5) },
+  addButtonContainer: {
+    width: wp(16),
+    height: wp(16),
+    borderRadius: wp(8),
+    backgroundColor: COLORS.Accent,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   label: {
-    fontSize: wp(2.8),
+    fontSize: wp(2.6),
     fontFamily: FONTS.Medium,
-    color: COLORS.primary,
-    marginTop: hp(0.5),
   },
 });

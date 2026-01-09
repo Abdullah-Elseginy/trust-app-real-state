@@ -26,6 +26,8 @@ import CustomText from '../../../components/CustomText';
 import Button from '../../../components/Button';
 import { Icon } from '../../../components';
 import { wp } from '../../../constants/Dimensions';
+import { useNavigation } from '@react-navigation/native';
+import ScreenNames from '../../../navigations/ScreenNames';
 
 const MOCK_PENDING: PendingPost[] = [
   {
@@ -69,7 +71,7 @@ interface PendingPost {
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
-const PendingCard = ({ item, index, onDelete }: { item: PendingPost; index: number; onDelete: () => void }) => {
+const PendingCard = ({ item, index, onDelete, onPress }: { item: PendingPost; index: number; onDelete: () => void; onPress: () => void }) => {
   const scale = useSharedValue(1);
   const translateX = useSharedValue(0);
   const opacity = useSharedValue(1);
@@ -172,6 +174,7 @@ const PendingCard = ({ item, index, onDelete }: { item: PendingPost; index: numb
             style={[styles.card, animatedStyle]}
             onPressIn={handlePressIn}
             onPressOut={handlePressOut}
+            onPress={onPress}
           >
             {/* Image Container */}
             <View style={styles.imageContainer}>
@@ -248,14 +251,39 @@ const EmptyState = () => (
 );
 
 const PendingPostsScreen = () => {
+  const navigation = useNavigation<any>();
   const [pendingPosts, setPendingPosts] = useState<PendingPost[]>(MOCK_PENDING);
 
   const handleDelete = (id: string) => {
     setPendingPosts((prev) => prev.filter((post) => post.id !== id));
   };
 
+  const handleCardPress = (item: PendingPost) => {
+    navigation.navigate(ScreenNames.PostDetails, {
+      post: {
+        id: item.id,
+        title: item.title,
+        price: item.price,
+        location: item.location,
+        rooms: 3,
+        size: '120 m²',
+        description: 'Beautiful property with great amenities. Located in a prime area.',
+        images: [item.image.uri],
+        rating: 4.5,
+        views: 500,
+        phone: '01234567890',
+        category: 'For Rent',
+      },
+    });
+  };
+
   const renderItem = ({ item, index }: { item: PendingPost; index: number }) => (
-    <PendingCard item={item} index={index} onDelete={() => handleDelete(item.id)} />
+    <PendingCard
+      item={item}
+      index={index}
+      onDelete={() => handleDelete(item.id)}
+      onPress={() => handleCardPress(item)}
+    />
   );
 
   return (
