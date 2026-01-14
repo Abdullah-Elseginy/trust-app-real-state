@@ -1,68 +1,84 @@
-import React, { useEffect, useRef } from 'react';
-import { Animated, StatusBar, View, StyleSheet } from 'react-native';
+import React, { useEffect } from 'react';
+import { StatusBar, StyleSheet, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import LottieView from 'lottie-react-native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { ParamListBase } from '@react-navigation/native';
+
 import { SplashBackground } from '../../assets';
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/Dimensions';
 import { CustomText } from '../../components';
-import styles from './styles';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { ParamListBase } from '@react-navigation/native';
 import ScreenNames from '../../navigations/ScreenNames';
+import styles from './styles';
 
 type Props = {
   navigation: NativeStackNavigationProp<ParamListBase>;
 };
+
 const SplashScreen = ({ navigation }: Props) => {
-  const scaleAnim = useRef(new Animated.Value(1)).current;
-
   useEffect(() => {
-    // 👇 تشغيل أنيميشن النبض المستمر
-    Animated.loop(
-      Animated.sequence([
-        Animated.timing(scaleAnim, {
-          toValue: 1.5,
-          duration: 3500,
-          useNativeDriver: true,
-        }),
-        // Animated.timing(scaleAnim, {
-        //   toValue: 1,
-        //   duration: 3000,
-        //   useNativeDriver: true,
-        // }),
-      ]),
-    ).start();
-
-    // 👇 الانتقال بعد 3 ثواني
     const timer = setTimeout(() => {
-      navigation.replace(ScreenNames.BottomTabs);
+      navigation.replace(ScreenNames.AuthStack);
     }, 3000);
 
-    // تنظيف التايمر لو المستخدم خرج من الشاشة قبل انتهاء الوقت
     return () => clearTimeout(timer);
-  }, [navigation, scaleAnim]);
+  }, [navigation]);
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
       <StatusBar
         translucent
         backgroundColor="transparent"
         barStyle="light-content"
       />
 
-      {/* 👇 الخلفية */}
       <SplashBackground
         style={StyleSheet.absoluteFillObject}
         width={SCREEN_WIDTH + (StatusBar.currentHeight || 0)}
         height={SCREEN_HEIGHT + (StatusBar.currentHeight || 0)}
         preserveAspectRatio="none"
       />
+      <View style={styles.overlay} />
 
-      {/* 👇 النص مع أنيميشن النبض */}
-      <Animated.View
-        style={[styles.textContainer, { transform: [{ scale: scaleAnim }] }]}
-      >
-        <CustomText text="trust" textStyle={styles.text} />
-      </Animated.View>
-    </View>
+      <View style={styles.content}>
+        <View style={styles.heroWrapper}>
+          <LottieView
+            source={require('../../assets/lottie/home-pulse.json')}
+            autoPlay
+            loop
+            style={styles.heroLottie}
+          />
+          <View style={styles.floatingLeft}>
+            <LottieView
+              source={require('../../assets/lottie/home-pulse.json')}
+              autoPlay
+              loop
+              style={styles.miniLottie}
+            />
+          </View>
+          <View style={styles.floatingRight}>
+            <LottieView
+              source={require('../../assets/lottie/home-pulse.json')}
+              autoPlay
+              loop
+              style={styles.miniLottie}
+            />
+          </View>
+        </View>
+
+        <View style={styles.taglineCard}>
+          <CustomText text="TRUST" textStyle={styles.text} />
+          <CustomText
+            text="Modern apartments and real estate, curated for you."
+            textStyle={styles.subtitle}
+          />
+        </View>
+      </View>
+
+      <View style={styles.bottomHint}>
+        <CustomText text="Finding your next home..." textStyle={styles.hintText} />
+      </View>
+    </SafeAreaView>
   );
 };
 

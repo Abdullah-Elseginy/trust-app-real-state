@@ -1,6 +1,7 @@
 const ScreenNames = {
   Home: 'Home',
   Login: 'Login',
+  ForgotPassword: 'ForgotPassword',
   Splash: 'Splash',
   BottomTabs: 'BottomTabs',
   Profile: 'Profile',

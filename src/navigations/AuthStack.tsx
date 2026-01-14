@@ -1,7 +1,7 @@
 import React from 'react';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import ScreenNames from './ScreenNames';
-import {HomeScreen, LoginScreen, SignupScreen} from '../screens';
+import {LoginScreen, SignupScreen, ForgotPasswordScreen} from '../screens';
 
 const Stack = createNativeStackNavigator();
 
@@ -12,6 +12,10 @@ const AuthStack = () => {
       initialRouteName={ScreenNames.Login}>
       <Stack.Screen name={ScreenNames.Login} component={LoginScreen} />
       <Stack.Screen name={ScreenNames.Signup} component={SignupScreen} />
+      <Stack.Screen
+        name={ScreenNames.ForgotPassword}
+        component={ForgotPasswordScreen}
+      />
     </Stack.Navigator>
   );
 };

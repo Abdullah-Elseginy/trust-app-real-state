@@ -1,22 +1,22 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   View,
   TouchableOpacity,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
-  Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
-import { Dropdown } from 'react-native-element-dropdown';
+import { Formik } from 'formik';
+import * as Yup from 'yup';
 
 import { styles } from './styles';
-import { COLORS } from '../../../constants/COLORS';
 import AppInput from '../../../components/AppInput';
 import Button from '../../../components/Button';
 import CustomText from '../../../components/CustomText';
 import AppHeader from '../../../components/AppHeader'; // Importing AppHeader
+import CustomDropdown from '../../../components/CustomDropdown';
 import ScreenNames from '../../../navigations/ScreenNames';
 
 // Mock list of governorates (could be moved to constants)
@@ -32,68 +32,38 @@ const dataUserTypes = [
   { label: 'Owner', value: 'Owner' },
 ];
 
+const SignupSchema = Yup.object().shape({
+  fullName: Yup.string()
+    .min(3, 'Full name must be at least 3 characters')
+    .required('Full name is required'),
+  email: Yup.string().email('Enter a valid email').required('Email is required'),
+  phone: Yup.string()
+    .min(8, 'Phone number is too short')
+    .required('Phone number is required'),
+  password: Yup.string()
+    .min(6, 'Password must be at least 6 characters')
+    .required('Password is required'),
+  confirmPassword: Yup.string()
+    .oneOf([Yup.ref('password')], 'Passwords do not match')
+    .required('Confirm your password'),
+  governorate: Yup.string().required('Governorate is required'),
+  city: Yup.string().required('City is required'),
+  userType: Yup.string().required('Account type is required'),
+  nationalId: Yup.string().test(
+    'national-id',
+    'National ID must be 14 digits',
+    (value) => !value || /^\d{14}$/.test(value)
+  ),
+  terms: Yup.boolean().oneOf([true], 'Accept the terms to continue'),
+});
+
 const SignupScreen = () => {
   const navigation = useNavigation<any>();
-  
-  const [formData, setFormData] = useState({
-    fullName: '',
-    email: '',
-    phone: '',
-    password: '',
-    confirmPassword: '',
-    governorate: '',
-    city: '',
-    userType: '',
-    nationalId: '',
-  });
-
-  const [loading, setLoading] = useState(false);
-  const [errors, setErrors] = useState<any>({});
-  const [termsAccepted, setTermsAccepted] = useState(false);
-
-  const handleInputChange = (field: string, value: string) => {
-    setFormData({ ...formData, [field]: value });
-    setErrors({ ...errors, [field]: '' });
-  };
-
-  const validate = () => {
-    let valid = true;
-    let newErrors: any = {};
-
-    if (!formData.fullName) { newErrors.fullName = 'Full Name is required'; valid = false; }
-    if (!formData.email) { newErrors.email = 'Email is required'; valid = false; }
-    else if (!/\S+@\S+\.\S+/.test(formData.email)) { newErrors.email = 'Invalid email'; valid = false; }
-    
-    if (!formData.phone) { newErrors.phone = 'Phone is required'; valid = false; }
-    if (!formData.password) { newErrors.password = 'Password is required'; valid = false; }
-    if (formData.password !== formData.confirmPassword) { newErrors.confirmPassword = 'Passwords do not match'; valid = false; }
-    
-    if (!formData.governorate) { newErrors.governorate = 'Governorate is required'; valid = false; }
-    if (!formData.city) { newErrors.city = 'City is required'; valid = false; }
-    if (!formData.userType) { newErrors.userType = 'User Type is required'; valid = false; }
-    
-    if (!termsAccepted) {
-      Alert.alert('Error', 'You must accept the terms and conditions');
-      valid = false;
-    }
-
-    setErrors(newErrors);
-    return valid;
-  };
-
-  const handleSignup = () => {
-    if (validate()) {
-      setLoading(true);
-      setTimeout(() => {
-        setLoading(false);
-        // Navigate to Login or Home
-        navigation.navigate(ScreenNames.Login);
-      }, 1500);
-    }
-  };
 
   return (
     <SafeAreaView style={styles.container}>
+        <View style={styles.backgroundTop} />
+        <View style={styles.backgroundBottom} />
         <AppHeader 
             title="Create Account"
             arrowBack
@@ -107,7 +77,7 @@ const SignupScreen = () => {
           showsVerticalScrollIndicator={false}
         >
             <View style={styles.subtitleContainer}>
-                <CustomText text="Sign up to get started" textStyle={styles.subtitle} />
+                <CustomText text="Start listing, saving, and booking tours." textStyle={styles.subtitle} />
             </View>
 
           {/* Profile Photo Upload Placeholder */}
@@ -118,113 +88,170 @@ const SignupScreen = () => {
              <CustomText text="Upload Photo" textStyle={styles.uploadLabel} />
           </TouchableOpacity>
 
-          <View style={styles.form}>
-            <AppInput
-              label="Full Name"
-              placeholder="John Doe"
-              value={formData.fullName}
-              onChangeText={(t) => handleInputChange('fullName', t)}
-            />
-            {errors.fullName && <CustomText text={errors.fullName} textStyle={styles.errorText} />}
-            
-            <AppInput
-              label="Email"
-              placeholder="email@example.com"
-              value={formData.email}
-              onChangeText={(t) => handleInputChange('email', t)}
-              keyboardType="email-address"
-            />
-            {errors.email && <CustomText text={errors.email} textStyle={styles.errorText} />}
+          <Formik
+            initialValues={{
+              fullName: '',
+              email: '',
+              phone: '',
+              password: '',
+              confirmPassword: '',
+              governorate: '',
+              city: '',
+              userType: '',
+              nationalId: '',
+              terms: false,
+            }}
+            validationSchema={SignupSchema}
+            onSubmit={(_, { setSubmitting }) => {
+              setSubmitting(true);
+              setTimeout(() => {
+                setSubmitting(false);
+                navigation.navigate(ScreenNames.Login);
+              }, 1500);
+            }}
+          >
+            {({
+              values,
+              errors,
+              handleChange,
+              handleSubmit,
+              isSubmitting,
+              submitCount,
+              setFieldValue,
+            }) => (
+              <View style={styles.formCard}>
+                <View style={styles.fieldGroup}>
+                  <AppInput
+                    label="Full Name"
+                    placeholder="John Doe"
+                    value={values.fullName}
+                    onChangeText={handleChange('fullName')}
+                  />
+                  {submitCount > 0 && errors.fullName ? (
+                    <CustomText text={errors.fullName} textStyle={styles.errorText} />
+                  ) : null}
+                </View>
+                
+                <View style={styles.fieldGroup}>
+                  <AppInput
+                    label="Email Address"
+                    placeholder="email@example.com"
+                    value={values.email}
+                    onChangeText={handleChange('email')}
+                    keyboardType="email-address"
+                  />
+                  {submitCount > 0 && errors.email ? (
+                    <CustomText text={errors.email} textStyle={styles.errorText} />
+                  ) : null}
+                </View>
 
-            <AppInput
-              label="Phone Number"
-              placeholder="+20 1xxxxxxxxx"
-              value={formData.phone}
-              onChangeText={(t) => handleInputChange('phone', t)}
-              keyboardType="phone-pad"
-            />
-            {errors.phone && <CustomText text={errors.phone} textStyle={styles.errorText} />}
+                <View style={styles.fieldGroup}>
+                  <AppInput
+                    label="Phone Number"
+                    placeholder="+20 1xxxxxxxxx"
+                    value={values.phone}
+                    onChangeText={handleChange('phone')}
+                    keyboardType="phone-pad"
+                  />
+                  {submitCount > 0 && errors.phone ? (
+                    <CustomText text={errors.phone} textStyle={styles.errorText} />
+                  ) : null}
+                </View>
 
-            {/* Dropdowns for Governorate & UserType */}
-            <CustomText text="Governorate" textStyle={styles.label} />
-            <Dropdown
-              style={[styles.dropdown, errors.governorate && styles.dropdownError]}
-              placeholderStyle={styles.placeholderStyle}
-              selectedTextStyle={styles.selectedTextStyle}
-              data={dataGovernorates}
-              labelField="label"
-              valueField="value"
-              placeholder="Select Governorate"
-              value={formData.governorate}
-              onChange={(item) => handleInputChange('governorate', item.value)}
-            />
-            {errors.governorate && <CustomText text={errors.governorate} textStyle={styles.errorText} />}
+                <View style={styles.fieldGroup}>
+                  <CustomDropdown
+                    label="Governorate"
+                    data={dataGovernorates}
+                    placeholder="Select governorate"
+                    value={values.governorate}
+                    searchable
+                    onChange={(item) => setFieldValue('governorate', item.value)}
+                    error={submitCount > 0 ? errors.governorate : undefined}
+                  />
+                </View>
 
-            <AppInput
-              label="City"
-              placeholder="Nasr City"
-              value={formData.city}
-              onChangeText={(t) => handleInputChange('city', t)}
-            />
-            {errors.city && <CustomText text={errors.city} textStyle={styles.errorText} />}
+                <View style={styles.fieldGroup}>
+                  <AppInput
+                    label="City"
+                    placeholder="Nasr City"
+                    value={values.city}
+                    onChangeText={handleChange('city')}
+                  />
+                  {submitCount > 0 && errors.city ? (
+                    <CustomText text={errors.city} textStyle={styles.errorText} />
+                  ) : null}
+                </View>
 
-            <CustomText text="I am a" textStyle={styles.label} />
-            <Dropdown
-              style={[styles.dropdown, errors.userType && styles.dropdownError]}
-              placeholderStyle={styles.placeholderStyle}
-              selectedTextStyle={styles.selectedTextStyle}
-              data={dataUserTypes}
-              labelField="label"
-              valueField="value"
-              placeholder="Select User Type"
-              value={formData.userType}
-              onChange={(item) => handleInputChange('userType', item.value)}
-            />
-             {errors.userType && <CustomText text={errors.userType} textStyle={styles.errorText} />}
+                <View style={styles.fieldGroup}>
+                  <CustomDropdown
+                    label="I am a"
+                    data={dataUserTypes}
+                    placeholder="Select account type"
+                    value={values.userType}
+                    onChange={(item) => setFieldValue('userType', item.value)}
+                    error={submitCount > 0 ? errors.userType : undefined}
+                  />
+                </View>
 
-            <AppInput
-              label="National ID (Optional)"
-              placeholder="14 digits"
-              value={formData.nationalId}
-              onChangeText={(t) => handleInputChange('nationalId', t)}
-              keyboardType="number-pad"
-            />
-            {errors.nationalId && <CustomText text={errors.nationalId} textStyle={styles.errorText} />}
+                <View style={styles.fieldGroup}>
+                  <AppInput
+                    label="National ID (Optional)"
+                    placeholder="14 digits"
+                    value={values.nationalId}
+                    onChangeText={handleChange('nationalId')}
+                    keyboardType="number-pad"
+                  />
+                  {submitCount > 0 && errors.nationalId ? (
+                    <CustomText text={errors.nationalId} textStyle={styles.errorText} />
+                  ) : null}
+                </View>
 
-            <AppInput
-              label="Password"
-              placeholder="********"
-              value={formData.password}
-              onChangeText={(t) => handleInputChange('password', t)}
-              secureTextEntry
-            />
-            {errors.password && <CustomText text={errors.password} textStyle={styles.errorText} />}
+                <View style={styles.fieldGroup}>
+                  <AppInput
+                    label="Password"
+                    placeholder="Create a password"
+                    value={values.password}
+                    onChangeText={handleChange('password')}
+                    secureTextEntry
+                  />
+                  {submitCount > 0 && errors.password ? (
+                    <CustomText text={errors.password} textStyle={styles.errorText} />
+                  ) : null}
+                </View>
 
-            <AppInput
-              label="Confirm Password"
-              placeholder="********"
-              value={formData.confirmPassword}
-              onChangeText={(t) => handleInputChange('confirmPassword', t)}
-              secureTextEntry
-            />
-            {errors.confirmPassword && <CustomText text={errors.confirmPassword} textStyle={styles.errorText} />}
+                <View style={styles.fieldGroup}>
+                  <AppInput
+                    label="Confirm Password"
+                    placeholder="Re-enter your password"
+                    value={values.confirmPassword}
+                    onChangeText={handleChange('confirmPassword')}
+                    secureTextEntry
+                  />
+                  {submitCount > 0 && errors.confirmPassword ? (
+                    <CustomText text={errors.confirmPassword} textStyle={styles.errorText} />
+                  ) : null}
+                </View>
 
-            {/* Terms Checkbox */}
-            <TouchableOpacity 
-              style={styles.checkboxContainer} 
-              onPress={() => setTermsAccepted(!termsAccepted)}
-            >
-              <View style={[styles.checkbox, termsAccepted && styles.checkboxChecked]} />
-              <CustomText text="I accept the Terms & Conditions" textStyle={styles.checkboxLabel} />
-            </TouchableOpacity>
+                <TouchableOpacity 
+                  style={styles.checkboxContainer} 
+                  onPress={() => setFieldValue('terms', !values.terms)}
+                >
+                  <View style={[styles.checkbox, values.terms && styles.checkboxChecked]} />
+                  <CustomText text="I accept the Terms & Conditions" textStyle={styles.checkboxLabel} />
+                </TouchableOpacity>
+                {submitCount > 0 && errors.terms ? (
+                  <CustomText text={errors.terms} textStyle={styles.errorText} />
+                ) : null}
 
-            <Button
-              text="Sign Up"
-              onPress={handleSignup}
-              loading={loading}
-              style={styles.signupBtn}
-            />
-          </View>
+                <Button
+                  text="Create Account"
+                  onPress={() => handleSubmit()}
+                  loading={isSubmitting}
+                  style={styles.signupBtn}
+                />
+              </View>
+            )}
+          </Formik>
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>

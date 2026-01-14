@@ -6,23 +6,40 @@ import { hp, wp } from '../../../constants/Dimensions';
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.white,
+    backgroundColor: COLORS.blueLight,
   },
   scrollContainer: {
     flexGrow: 1,
     paddingHorizontal: wp(5),
+    paddingTop: hp(2),
     paddingBottom: hp(5),
   },
-  // Header styles are removed as we use AppHeader, 
-  // but we might need spacing for subtitle if not in header
+  backgroundTop: {
+    position: 'absolute',
+    top: -hp(6),
+    right: -wp(18),
+    width: wp(55),
+    height: wp(55),
+    borderRadius: wp(27.5),
+    backgroundColor: COLORS.primaryMoreLight,
+  },
+  backgroundBottom: {
+    position: 'absolute',
+    bottom: -hp(12),
+    left: -wp(28),
+    width: wp(75),
+    height: wp(75),
+    borderRadius: wp(37.5),
+    backgroundColor: COLORS.bluesmothy,
+  },
   subtitleContainer: {
     marginBottom: hp(3),
-    marginTop: -hp(1), // Adjust spacing after header
+    marginTop: hp(1),
   },
   subtitle: {
     fontFamily: FONTS.Regular,
-    fontSize: wp(3.8),
-    color: COLORS.gray,
+    fontSize: wp(3.6),
+    color: COLORS.blue,
   },
   photoUpload: {
     alignSelf: 'center',
@@ -33,55 +50,43 @@ export const styles = StyleSheet.create({
     width: wp(20),
     height: wp(20),
     borderRadius: wp(10),
-    backgroundColor: COLORS.secondary,
+    backgroundColor: COLORS.white,
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: hp(1),
+    shadowColor: COLORS.black,
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.08,
+    shadowRadius: 10,
+    elevation: 5,
   },
   photoText: {
     fontSize: wp(8),
-    color: COLORS.primary,
+    color: COLORS.Accent,
   },
   uploadLabel: {
     fontFamily: FONTS.Regular,
-    fontSize: wp(3.5),
+    fontSize: wp(3.4),
     color: COLORS.gray,
   },
-  form: {
-    width: '100%',
+  formCard: {
+    backgroundColor: COLORS.white,
+    borderRadius: wp(5),
+    paddingHorizontal: wp(4.5),
+    paddingVertical: hp(3),
+    shadowColor: COLORS.black,
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.08,
+    shadowRadius: 16,
+    elevation: 6,
   },
-  label: {
-    fontFamily: FONTS.Medium,
-    fontSize: wp(4),
-    color: COLORS.black,
-    marginBottom: hp(0.5),
-    marginTop: hp(1),
-  },
-  dropdown: {
-    height: hp(6.5),
-    borderColor: '#E8E8E8',
-    borderWidth: 1,
-    borderRadius: wp(3),
-    backgroundColor: '#F9F9F9',
-    paddingHorizontal: wp(3),
-  },
-  dropdownError: {
-    borderColor: 'red',
-  },
-  placeholderStyle: {
-    fontSize: wp(4),
-    color: COLORS.gray,
-    fontFamily: FONTS.Regular,
-  },
-  selectedTextStyle: {
-    fontSize: wp(4),
-    color: COLORS.black,
-    fontFamily: FONTS.Regular,
+  fieldGroup: {
+    marginBottom: hp(1.4),
   },
   errorText: {
     fontFamily: FONTS.Regular,
-    fontSize: wp(3),
-    color: 'red',
+    fontSize: wp(3.2),
+    color: COLORS.red,
     marginTop: hp(0.5),
   },
   checkboxContainer: {
@@ -102,7 +107,7 @@ export const styles = StyleSheet.create({
   },
   checkboxLabel: {
     fontFamily: FONTS.Regular,
-    fontSize: wp(3.5),
+    fontSize: wp(3.4),
     color: COLORS.black,
   },
   signupBtn: {
