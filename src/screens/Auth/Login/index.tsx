@@ -18,7 +18,9 @@ import CustomText from '../../../components/CustomText';
 import ScreenNames from '../../../navigations/ScreenNames';
 
 const LoginSchema = Yup.object().shape({
-  email: Yup.string().email('Enter a valid email').required('Email is required'),
+  email: Yup.string()
+    .email('Enter a valid email')
+    .required('Email is required'),
   password: Yup.string()
     .min(6, 'Password must be at least 6 characters')
     .required('Password is required'),
@@ -54,7 +56,7 @@ const LoginScreen = () => {
               setSubmitting(true);
               setTimeout(() => {
                 setSubmitting(false);
-                navigation.navigate(ScreenNames.BottomTabs);
+                navigation.replace(ScreenNames.BottomTabs);
               }, 1500);
             }}
           >
@@ -76,7 +78,10 @@ const LoginScreen = () => {
                     keyboardType="email-address"
                   />
                   {submitCount > 0 && errors.email ? (
-                    <CustomText text={errors.email} textStyle={styles.errorText} />
+                    <CustomText
+                      text={errors.email}
+                      textStyle={styles.errorText}
+                    />
                   ) : null}
                 </View>
 
@@ -89,13 +94,18 @@ const LoginScreen = () => {
                     secureTextEntry
                   />
                   {submitCount > 0 && errors.password ? (
-                    <CustomText text={errors.password} textStyle={styles.errorText} />
+                    <CustomText
+                      text={errors.password}
+                      textStyle={styles.errorText}
+                    />
                   ) : null}
                 </View>
 
                 <TouchableOpacity
                   style={styles.forgotPassContainer}
-                  onPress={() => navigation.navigate(ScreenNames.ForgotPassword)}
+                  onPress={() =>
+                    navigation.navigate(ScreenNames.ForgotPassword)
+                  }
                 >
                   <CustomText
                     text="Forgot Password?"

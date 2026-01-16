@@ -37,7 +37,7 @@ const ForgotPasswordScreen = () => {
     <SafeAreaView style={styles.container}>
       <View style={styles.backgroundTop} />
       <View style={styles.backgroundBottom} />
-      <AppHeader title="Reset Password" arrowBack />
+      {/* <AppHeader title="Reset Password" arrowBack /> */}
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         style={{ flex: 1 }}

@@ -4,7 +4,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { Linking } from 'react-native';
 import ScreenNames from './ScreenNames';
 import BottomTabNavigator from './BottomNavigation';
-import { SplashScreen, PostDetailsScreen } from '../screens';
+import { OnboardingScreen, SplashScreen, PostDetailsScreen } from '../screens';
 import AuthStack from './AuthStack';
 import { parsePostDeepLink } from '../utils/DeepLinking';
 
@@ -96,6 +96,7 @@ const MainStack = () => {
         initialRouteName={ScreenNames.Splash}
       >
         <Stack.Screen name={ScreenNames.Splash} component={SplashScreen} />
+        <Stack.Screen name={ScreenNames.Onboarding} component={OnboardingScreen} />
         <Stack.Screen name={ScreenNames.AuthStack} component={AuthStack} />
         <Stack.Screen
           name={ScreenNames.BottomTabs}

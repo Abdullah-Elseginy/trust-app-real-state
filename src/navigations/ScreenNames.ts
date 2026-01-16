@@ -12,6 +12,7 @@ const ScreenNames = {
   Saved: 'Saved',
   AuthStack: 'AuthStack',
   PostDetails: 'PostDetails',
+  Onboarding: 'Onboarding',
 };
 
 export default Object.freeze(ScreenNames);

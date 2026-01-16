@@ -1,37 +1,64 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
-  View,
-  ScrollView,
+  Alert,
   KeyboardAvoidingView,
   Platform,
-  Alert,
+  ScrollView,
+  View,
 } from 'react-native';
-import Animated, {
-  useSharedValue,
-  useAnimatedStyle,
-  withSpring,
-  withTiming,
-  withDelay,
-  withSequence,
-  interpolate,
-  Extrapolate,
-} from 'react-native-reanimated';
 
 import { styles } from './styles';
-import AppInput from '../../../components/AppInput';
-import Button from '../../../components/Button';
-import CustomText from '../../../components/CustomText';
-import AppHeader from '../../../components/AppHeader';
-import { CustomDropdown, ImageUploader } from '../../../components';
-import { Icon } from '../../../components';
+import {
+  AppHeader,
+  AppScreenContainer,
+  Button,
+  CustomModal,
+  StepIndicatorBar,
+} from '../../../components';
 import { COLORS } from '../../../constants/COLORS';
-import { hp, wp } from '../../../constants/Dimensions';
-import AppScreenContainer from '../../../components/AppScreenContainer';
+import BasicStep from './BasicStep';
+import ContactStep from './ContactStep';
+import DetailsStep from './DetailsStep';
+import MediaStep from './MediaStep';
+import PaymentStep from './PaymentStep';
+import PricingStep from './PricingStep';
+import { ImageItem } from './types';
 
-interface ImageItem {
-  uri: string;
-  id: string;
-}
+const steps = [
+  { key: 'media', title: 'Photos', subtitle: 'Upload property images' },
+  { key: 'basic', title: 'Basics', subtitle: 'Title and description' },
+  { key: 'pricing', title: 'Pricing', subtitle: 'Price and listing type' },
+  { key: 'details', title: 'Details', subtitle: 'Rooms and size' },
+  { key: 'contact', title: 'Contact', subtitle: 'Phone and location' },
+  { key: 'payment', title: 'Payment', subtitle: 'Choose publish method' },
+];
+
+const categoryData = [
+  {
+    label: 'For Rent',
+    value: 'rent',
+    icon: 'home-city',
+    iconType: 'MaterialCommunityIcons',
+  },
+  {
+    label: 'Daily Rent',
+    value: 'daily',
+    icon: 'calendar-today',
+    iconType: 'MaterialCommunityIcons',
+  },
+  {
+    label: 'Monthly Rent',
+    value: 'monthly',
+    icon: 'calendar-month',
+    iconType: 'MaterialCommunityIcons',
+  },
+  {
+    label: 'For Sale',
+    value: 'sale',
+    icon: 'currency-usd',
+    iconType: 'MaterialCommunityIcons',
+  },
+];
 
 const AddPostScreen = ({ navigation }: any) => {
   const [formData, setFormData] = useState({
@@ -48,208 +75,125 @@ const AddPostScreen = ({ navigation }: any) => {
   const [images, setImages] = useState<ImageItem[]>([]);
   const [loading, setLoading] = useState(false);
   const [currentStep, setCurrentStep] = useState(0);
-
-  // Animation values - persistent
-  const headerOpacity = useSharedValue(0);
-  const headerTranslateY = useSharedValue(-30);
-  const progressCardOpacity = useSharedValue(0);
-  const progressCardScale = useSharedValue(0.9);
-  const progressBarWidth = useSharedValue(0);
-  const section1Opacity = useSharedValue(0);
-  const section1TranslateY = useSharedValue(50);
-  const section2Opacity = useSharedValue(0);
-  const section2TranslateY = useSharedValue(50);
-  const section3Opacity = useSharedValue(0);
-  const section3TranslateY = useSharedValue(50);
-  const section4Opacity = useSharedValue(0);
-  const section4TranslateY = useSharedValue(50);
-  const submitButtonOpacity = useSharedValue(0);
-  const submitButtonScale = useSharedValue(0.9);
-
-  // Initialize animations on mount - only once
-  useEffect(() => {
-    // Only animate if values are at initial state (not already animated)
-    if (headerOpacity.value === 0) {
-      headerOpacity.value = withTiming(1, { duration: 600 });
-      headerTranslateY.value = withSpring(0, { damping: 15, stiffness: 100 });
-    }
-
-    if (progressCardOpacity.value === 0) {
-      progressCardOpacity.value = withDelay(
-        100,
-        withTiming(1, { duration: 500 }),
-      );
-      progressCardScale.value = withDelay(
-        100,
-        withSpring(1, { damping: 12, stiffness: 100 }),
-      );
-    }
-
-    if (section1Opacity.value === 0) {
-      section1Opacity.value = withDelay(200, withTiming(1, { duration: 600 }));
-      section1TranslateY.value = withDelay(
-        200,
-        withSpring(0, { damping: 15, stiffness: 100 }),
-      );
-    }
-
-    if (section2Opacity.value === 0) {
-      section2Opacity.value = withDelay(300, withTiming(1, { duration: 600 }));
-      section2TranslateY.value = withDelay(
-        300,
-        withSpring(0, { damping: 15, stiffness: 100 }),
-      );
-    }
-
-    if (section3Opacity.value === 0) {
-      section3Opacity.value = withDelay(400, withTiming(1, { duration: 600 }));
-      section3TranslateY.value = withDelay(
-        400,
-        withSpring(0, { damping: 15, stiffness: 100 }),
-      );
-    }
-
-    if (section4Opacity.value === 0) {
-      section4Opacity.value = withDelay(500, withTiming(1, { duration: 600 }));
-      section4TranslateY.value = withDelay(
-        500,
-        withSpring(0, { damping: 15, stiffness: 100 }),
-      );
-    }
-
-    if (submitButtonOpacity.value === 0) {
-      submitButtonOpacity.value = withDelay(
-        600,
-        withTiming(1, { duration: 600 }),
-      );
-      submitButtonScale.value = withDelay(
-        600,
-        withSpring(1, { damping: 12, stiffness: 100 }),
-      );
-    }
-  }, []); // Empty dependency array - only run once
-
-  // Update progress bar width when formProgress changes
-  useEffect(() => {
-    progressBarWidth.value = withSpring(formProgress, {
-      damping: 15,
-      stiffness: 100,
-    });
-  }, [formProgress]);
-
-  // Animated styles
-  const headerAnimatedStyle = useAnimatedStyle(() => ({
-    opacity: headerOpacity.value,
-    transform: [{ translateY: headerTranslateY.value }],
-  }));
-
-  const progressCardAnimatedStyle = useAnimatedStyle(() => ({
-    opacity: progressCardOpacity.value,
-    transform: [{ scale: progressCardScale.value }],
-  }));
-
-  const progressBarAnimatedStyle = useAnimatedStyle(() => {
-    const width = interpolate(
-      progressBarWidth.value,
-      [0, 100],
-      [0, 100],
-      Extrapolate.CLAMP,
-    );
-    return {
-      width: `${width}%`,
-    };
+  const freePostsLeft = 2;
+  const [paymentMethod, setPaymentMethod] = useState(
+    freePostsLeft > 0 ? 'free' : 'card'
+  );
+  const [publishModalVisible, setPublishModalVisible] = useState(false);
+  const [publishCopy, setPublishCopy] = useState({
+    title: '',
+    message: '',
   });
 
-  const section1AnimatedStyle = useAnimatedStyle(() => ({
-    opacity: section1Opacity.value,
-    transform: [{ translateY: section1TranslateY.value }],
-  }));
+  const paymentOptions = useMemo(() => {
+    const baseOptions = [
+      {
+        id: 'card',
+        title: 'Card Payment',
+        subtitle: 'Visa, MasterCard',
+        icon: 'card-outline',
+        iconType: 'Ionicons',
+      },
+      {
+        id: 'wallet',
+        title: 'Wallet',
+        subtitle: 'Pay from in-app wallet',
+        icon: 'wallet-outline',
+        iconType: 'Ionicons',
+      },
+      {
+        id: 'cash',
+        title: 'Cash on Review',
+        subtitle: 'Pay after approval',
+        icon: 'cash-outline',
+        iconType: 'Ionicons',
+      },
+    ];
 
-  const section2AnimatedStyle = useAnimatedStyle(() => ({
-    opacity: section2Opacity.value,
-    transform: [{ translateY: section2TranslateY.value }],
-  }));
+    if (freePostsLeft > 0) {
+      return [
+        {
+          id: 'free',
+          title: 'Use Free Post',
+          subtitle: `${freePostsLeft} free posts left`,
+          icon: 'gift-outline',
+          iconType: 'Ionicons',
+        },
+        ...baseOptions,
+      ];
+    }
 
-  const section3AnimatedStyle = useAnimatedStyle(() => ({
-    opacity: section3Opacity.value,
-    transform: [{ translateY: section3TranslateY.value }],
-  }));
-
-  const section4AnimatedStyle = useAnimatedStyle(() => ({
-    opacity: section4Opacity.value,
-    transform: [{ translateY: section4TranslateY.value }],
-  }));
-
-  const submitButtonAnimatedStyle = useAnimatedStyle(() => ({
-    opacity: submitButtonOpacity.value,
-    transform: [{ scale: submitButtonScale.value }],
-  }));
-
-  const categoryData = [
-    {
-      label: 'For Rent',
-      value: 'rent',
-      icon: 'home-city',
-      iconType: 'MaterialCommunityIcons',
-    },
-    {
-      label: 'Daily Rent',
-      value: 'daily',
-      icon: 'calendar-today',
-      iconType: 'MaterialCommunityIcons',
-    },
-    {
-      label: 'Monthly Rent',
-      value: 'monthly',
-      icon: 'calendar-month',
-      iconType: 'MaterialCommunityIcons',
-    },
-    {
-      label: 'For Sale',
-      value: 'sale',
-      icon: 'currency-usd',
-      iconType: 'MaterialCommunityIcons',
-    },
-  ];
+    return baseOptions;
+  }, [freePostsLeft]);
 
   const handleInputChange = (field: string, value: string) => {
     setFormData({ ...formData, [field]: value });
   };
 
-  // Calculate form completion percentage - more accurate calculation
-  const formProgress = useMemo(() => {
-    const requiredFields = ['title', 'price', 'category'];
-    const optionalFields = [
-      'description',
-      'rooms',
-      'size',
-      'phone',
-      'location',
-    ];
+  const stepErrors = [
+    'Add at least one photo to continue.',
+    'Enter a title for your listing.',
+    'Add price and select a category.',
+    'Enter rooms and size.',
+    'Enter phone and location.',
+    'Select a payment method.',
+  ];
 
-    // Count required fields
-    const requiredFilled = requiredFields.filter(
-      field => formData[field as keyof typeof formData]?.trim() !== '',
-    ).length;
+  const isStepComplete = (stepIndex: number) => {
+    switch (stepIndex) {
+      case 0:
+        return images.length > 0;
+      case 1:
+        return formData.title.trim().length > 0;
+      case 2:
+        return (
+          formData.price.trim().length > 0 &&
+          formData.category.trim().length > 0
+        );
+      case 3:
+        return formData.rooms.trim().length > 0 && formData.size.trim().length > 0;
+      case 4:
+        return (
+          formData.phone.trim().length > 0 &&
+          formData.location.trim().length > 0
+        );
+      case 5:
+        return paymentMethod.length > 0;
+      default:
+        return false;
+    }
+  };
 
-    // Count optional fields
-    const optionalFilled = optionalFields.filter(
-      field => formData[field as keyof typeof formData]?.trim() !== '',
-    ).length;
+  const isStepValid = useMemo(
+    () => isStepComplete(currentStep),
+    [currentStep, formData, images, paymentMethod]
+  );
 
-    // Images are required
-    const hasImages = images.length > 0;
+  const progressPercent = Math.round(((currentStep + 1) / steps.length) * 100);
 
-    // Calculate: (required fields + images) are 70% of progress, optional are 30%
-    const requiredProgress =
-      ((requiredFilled + (hasImages ? 1 : 0)) / (requiredFields.length + 1)) *
-      70;
-    const optionalProgress = (optionalFilled / optionalFields.length) * 30;
+  const goNext = () => {
+    if (!isStepValid) {
+      Alert.alert('Complete this step', stepErrors[currentStep]);
+      return;
+    }
 
-    return Math.round(requiredProgress + optionalProgress);
-  }, [formData, images]);
+    if (currentStep < steps.length - 1) {
+      setCurrentStep(prev => prev + 1);
+      return;
+    }
 
-  const validate = () => {
+    handleSubmit();
+  };
+
+  const goBack = () => {
+    if (currentStep === 0) {
+      navigation.goBack();
+      return;
+    }
+    setCurrentStep(prev => prev - 1);
+  };
+
+  const validateAll = () => {
     if (!formData.title || !formData.price || !formData.category) {
       Alert.alert(
         'Missing Fields',
@@ -257,342 +201,169 @@ const AddPostScreen = ({ navigation }: any) => {
       );
       return false;
     }
+    if (!formData.rooms || !formData.size) {
+      Alert.alert('Missing Fields', 'Please add rooms and size.');
+      return false;
+    }
+    if (!formData.phone || !formData.location) {
+      Alert.alert('Missing Fields', 'Please add phone and location.');
+      return false;
+    }
     if (images.length === 0) {
-      Alert.alert(
-        'No Photos',
-        'Please add at least one photo of your property.',
-      );
+      Alert.alert('No Photos', 'Please add at least one photo.');
       return false;
     }
     return true;
   };
 
+  const handlePublishModalVisibility = (visible: boolean) => {
+    setPublishModalVisible(visible);
+    if (!visible) {
+      navigation.goBack();
+    }
+  };
+
+  const handlePublishDone = () => {
+    handlePublishModalVisibility(false);
+  };
+
   const handleSubmit = () => {
-    if (validate()) {
-      setLoading(true);
-      submitButtonScale.value = withSequence(
-        withSpring(0.95, { damping: 10 }),
-        withSpring(1, { damping: 10 }),
-      );
-      setTimeout(() => {
-        setLoading(false);
-        Alert.alert('Success', 'Post submitted for approval!', [
-          { text: 'OK', onPress: () => navigation.goBack() },
-        ]);
-      }, 1500);
+    if (!validateAll()) {
+      return;
+    }
+
+    if (!paymentMethod) {
+      Alert.alert('Payment Required', 'Please select a payment method.');
+      return;
+    }
+
+    setLoading(true);
+    setTimeout(() => {
+      setLoading(false);
+      const usingFree = freePostsLeft > 0 && paymentMethod === 'free';
+      setPublishCopy({
+        title: usingFree ? 'Post Published' : 'Post Submitted',
+        message: usingFree
+          ? 'Post published using your free posting credit.'
+          : 'Post submitted. Payment will be processed.',
+      });
+      setPublishModalVisible(true);
+    }, 1200);
+  };
+
+  const renderStep = () => {
+    switch (currentStep) {
+      case 0:
+        return <MediaStep images={images} onImagesChange={setImages} />;
+      case 1:
+        return (
+          <BasicStep
+            title={formData.title}
+            description={formData.description}
+            onChange={handleInputChange}
+          />
+        );
+      case 2:
+        return (
+          <PricingStep
+            price={formData.price}
+            category={formData.category}
+            categoryOptions={categoryData}
+            onChange={handleInputChange}
+          />
+        );
+      case 3:
+        return (
+          <DetailsStep
+            rooms={formData.rooms}
+            size={formData.size}
+            onChange={handleInputChange}
+          />
+        );
+      case 4:
+        return (
+          <ContactStep
+            phone={formData.phone}
+            location={formData.location}
+            onChange={handleInputChange}
+          />
+        );
+      case 5:
+        return (
+          <PaymentStep
+            title={formData.title}
+            category={formData.category}
+            price={formData.price}
+            imagesCount={images.length}
+            paymentOptions={paymentOptions}
+            paymentMethod={paymentMethod}
+            onSelectPayment={setPaymentMethod}
+          />
+        );
+      default:
+        return null;
     }
   };
 
   return (
-    <AppScreenContainer>
-      <Animated.View style={headerAnimatedStyle}>
-        <AppHeader title="Create New Post" />
-      </Animated.View>
+    <AppScreenContainer style={styles.container}>
+      <AppHeader title="Create New Post" arrowBack onLeftIconPress={goBack} />
 
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         style={{ flex: 1 }}
       >
         <ScrollView
+          style={styles.scrollView}
           contentContainerStyle={styles.scrollContainer}
           showsVerticalScrollIndicator={false}
         >
-          {/* Modern Progress Card */}
-          <Animated.View
-            style={[styles.progressCard, progressCardAnimatedStyle]}
-          >
-            <View style={styles.progressHeader}>
-              <View style={styles.progressTitleContainer}>
-                <Icon
-                  type="Ionicons"
-                  name="checkmark-circle"
-                  size={wp(5)}
-                  color={COLORS.Accent}
-                />
-                <CustomText
-                  text="Form Progress"
-                  textStyle={styles.progressTitle}
-                />
-              </View>
-              <View style={styles.progressPercentContainer}>
-                <CustomText
-                  text={`${formProgress}%`}
-                  textStyle={styles.progressPercent}
-                />
-              </View>
-            </View>
-            <View style={styles.progressBarBg}>
-              <Animated.View
-                style={[styles.progressBarFill, progressBarAnimatedStyle]}
-              />
-            </View>
-            <View style={styles.progressFooter}>
-              <Icon
-                type="Ionicons"
-                name={
-                  formProgress === 100 ? 'checkmark-circle' : 'time-outline'
-                }
-                size={wp(4)}
-                color={formProgress === 100 ? COLORS.GreenSmothy : COLORS.gray}
-              />
-              <CustomText
-                text={
-                  formProgress === 100
-                    ? 'Ready to submit!'
-                    : 'Complete all fields to continue'
-                }
-                textStyle={[
-                  styles.progressSubtext,
-                  formProgress === 100 && styles.progressSubtextSuccess,
-                ]}
-              />
-            </View>
-          </Animated.View>
+          <StepIndicatorBar
+            steps={steps}
+            currentStep={currentStep}
+            progressPercent={progressPercent}
+            containerStyle={styles.stepperCard}
+          />
 
-          {/* Image Upload Section - Modern Design */}
-          <Animated.View style={[styles.section, section1AnimatedStyle]}>
-            <View style={styles.sectionHeader}>
-              <View style={styles.sectionIconContainer}>
-                <Icon
-                  type="Ionicons"
-                  name="images"
-                  size={wp(5)}
-                  color={COLORS.Accent}
-                />
-              </View>
-              <CustomText
-                text="Property Photos"
-                textStyle={styles.sectionTitle}
-              />
-            </View>
-            <ImageUploader
-              images={images}
-              onImagesChange={setImages}
-              maxImages={10}
-            />
-            {images.length === 0 && (
-              <View style={styles.hintContainer}>
-                <Icon
-                  type="Ionicons"
-                  name="information-circle-outline"
-                  size={wp(4)}
-                  color={COLORS.gray}
-                />
-                <CustomText
-                  text="Add at least one photo to showcase your property"
-                  textStyle={styles.hintText}
-                />
-              </View>
-            )}
-          </Animated.View>
+          {renderStep()}
 
-          {/* Basic Info Section */}
-          <Animated.View style={[styles.section, section1AnimatedStyle]}>
-            <View style={styles.sectionHeader}>
-              <View style={styles.sectionIconContainer}>
-                <Icon
-                  type="Ionicons"
-                  name="document-text"
-                  size={wp(5)}
-                  color={COLORS.Accent}
-                />
-              </View>
-              <CustomText
-                text="Basic Information"
-                textStyle={styles.sectionTitle}
-              />
-            </View>
-
-            <AppInput
-              label="Apartment Title*"
-              placeholder="e.g. Sunny 2BR in Maadi"
-              value={formData.title}
-              onChangeText={t => handleInputChange('title', t)}
-            />
-
-            <View style={styles.inputSpacer} />
-
-            <AppInput
-              label="Description"
-              placeholder="Describe your property in detail..."
-              multiline
-              numberOfLines={4}
-              value={formData.description}
-              onChangeText={t => handleInputChange('description', t)}
-            />
-          </Animated.View>
-
-          {/* Pricing & Category */}
-          <Animated.View style={[styles.section, section2AnimatedStyle]}>
-            <View style={styles.sectionHeader}>
-              <View style={styles.sectionIconContainer}>
-                <Icon
-                  type="Ionicons"
-                  name="cash"
-                  size={wp(5)}
-                  color={COLORS.Accent}
-                />
-              </View>
-              <CustomText
-                text="Pricing & Type"
-                textStyle={styles.sectionTitle}
-              />
-            </View>
-
-            <AppInput
-              label="Price (EGP)*"
-              placeholder="5000"
-              keyboardType="numeric"
-              value={formData.price}
-              onChangeText={t => handleInputChange('price', t)}
-              leftIcon={
-                <Icon
-                  type="Ionicons"
-                  name="pricetag"
-                  size={wp(4)}
-                  color={COLORS.gray}
-                />
-              }
-            />
-
-            <View style={styles.inputSpacer} />
-
-            <CustomDropdown
-              label="Category*"
-              data={categoryData}
-              value={formData.category}
-              onChange={item => handleInputChange('category', item.value)}
-              placeholder="Select property type"
-            />
-          </Animated.View>
-
-          {/* Property Details */}
-          <Animated.View style={[styles.section, section3AnimatedStyle]}>
-            <View style={styles.sectionHeader}>
-              <View style={styles.sectionIconContainer}>
-                <Icon
-                  type="Ionicons"
-                  name="home"
-                  size={wp(5)}
-                  color={COLORS.Accent}
-                />
-              </View>
-              <CustomText
-                text="Property Details"
-                textStyle={styles.sectionTitle}
-              />
-            </View>
-
-            <View style={styles.row}>
-              <View style={styles.halfInput}>
-                <View style={styles.inputLabelRow}>
-                  <Icon
-                    type="Ionicons"
-                    name="bed"
-                    size={wp(4)}
-                    color={COLORS.Accent}
-                  />
-                  <CustomText text="Rooms" textStyle={styles.inputLabel} />
-                </View>
-                <AppInput
-                  placeholder="3"
-                  keyboardType="numeric"
-                  value={formData.rooms}
-                  onChangeText={t => handleInputChange('rooms', t)}
-                />
-              </View>
-              <View style={styles.halfInput}>
-                <View style={styles.inputLabelRow}>
-                  <Icon
-                    type="Ionicons"
-                    name="resize"
-                    size={wp(4)}
-                    color={COLORS.Accent}
-                  />
-                  <CustomText text="Size (m²)" textStyle={styles.inputLabel} />
-                </View>
-                <AppInput
-                  placeholder="120"
-                  keyboardType="numeric"
-                  value={formData.size}
-                  onChangeText={t => handleInputChange('size', t)}
-                />
-              </View>
-            </View>
-          </Animated.View>
-
-          {/* Contact & Location */}
-          <Animated.View style={[styles.section, section4AnimatedStyle]}>
-            <View style={styles.sectionHeader}>
-              <View style={styles.sectionIconContainer}>
-                <Icon
-                  type="Ionicons"
-                  name="call"
-                  size={wp(5)}
-                  color={COLORS.Accent}
-                />
-              </View>
-              <CustomText
-                text="Contact & Location"
-                textStyle={styles.sectionTitle}
-              />
-            </View>
-
-            <AppInput
-              label="Phone Number"
-              placeholder="01xxxxxxxxx"
-              keyboardType="phone-pad"
-              value={formData.phone}
-              onChangeText={t => handleInputChange('phone', t)}
-              leftIcon={
-                <Icon
-                  type="Ionicons"
-                  name="call-outline"
-                  size={wp(4)}
-                  color={COLORS.gray}
-                />
-              }
-            />
-
-            <View style={styles.inputSpacer} />
-
-            <AppInput
-              label="Location"
-              placeholder="Address or Google Maps link"
-              value={formData.location}
-              onChangeText={t => handleInputChange('location', t)}
-              leftIcon={
-                <Icon
-                  type="Ionicons"
-                  name="location"
-                  size={wp(4)}
-                  color={COLORS.gray}
-                />
-              }
-            />
-          </Animated.View>
-
-          {/* Submit Button */}
-          <Animated.View style={submitButtonAnimatedStyle}>
+          <View style={styles.stepActions}>
             <Button
-              text={loading ? 'Submitting...' : 'Submit Post'}
-              onPress={handleSubmit}
-              loading={loading}
-              style={styles.submitBtn}
-              leftIcon={
-                !loading && (
-                  <Icon
-                    type="Ionicons"
-                    name="checkmark-circle"
-                    size={wp(5)}
-                    color={COLORS.white}
-                  />
-                )
-              }
+              text={currentStep === 0 ? 'Cancel' : 'Back'}
+              onPress={goBack}
+              secondry
+              style={[styles.stepButton, styles.stepButtonSecondary]}
+              buttonTextStyle={styles.stepButtonSecondaryText}
             />
-          </Animated.View>
+            <Button
+              text={currentStep === steps.length - 1 ? 'Publish' : 'Next'}
+              onPress={goNext}
+              loading={loading}
+              style={[styles.stepButton, styles.stepButtonPrimary]}
+              isDisapled={!isStepValid}
+              disabledBGColor={COLORS.grayMoreLight}
+              disabledColor={COLORS.gray}
+            />
+          </View>
         </ScrollView>
       </KeyboardAvoidingView>
+
+      <CustomModal
+        modalVisible={publishModalVisible}
+        setModalVisible={handlePublishModalVisibility}
+        title={publishCopy.title}
+        subtitle={publishCopy.message}
+        closeIcon
+        modalContentStyle={styles.publishModalContent}
+      >
+        <View style={styles.publishModalActions}>
+          <Button
+            text="Done"
+            onPress={handlePublishDone}
+            style={styles.publishModalButton}
+          />
+        </View>
+      </CustomModal>
     </AppScreenContainer>
   );
 };

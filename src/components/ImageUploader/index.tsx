@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import {
+  ActivityIndicator,
   View,
   Text,
   ScrollView,
   TouchableOpacity,
   Image,
   Alert,
-  Platform,
 } from 'react-native';
 import Animated, {
   useAnimatedStyle,
@@ -15,12 +15,12 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import Icon from '../Icon';
+import Apploader from '../AppLoader';
 import CustomModal from '../CustomModal';
 import { styles } from './styles';
 import { COLORS } from '../../constants/COLORS';
 import { wp, hp } from '../../constants/Dimensions';
 import CustomText from '../CustomText';
-import Button from '../Button';
 
 interface ImageItem {
   uri: string;
@@ -41,6 +41,7 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
   maxImages = 10,
 }) => {
   const [loading, setLoading] = useState(false);
+  const [loadingMessage, setLoadingMessage] = useState('Loading...');
   const [modalVisible, setModalVisible] = useState(false);
 
   // Animation values for images - persistent
@@ -59,14 +60,17 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
     return imageAnimations.current[id];
   };
 
-  const pickImageFromGallery = async (): Promise<string | null> => {
+  const pickImagesFromGallery = async (selectionLimit: number): Promise<string[]> => {
     try {
       const { pickImageFromGallery: pickImage } = await import('../../utils/ImagePicker');
-      const result = await pickImage();
-      return result?.uri || null;
+      const results = await pickImage(selectionLimit);
+      if (!results?.length) {
+        return [];
+      }
+      return results.map((item) => item.uri).filter(Boolean);
     } catch (error) {
       console.error('Error picking image from gallery:', error);
-      return null;
+      return [];
     }
   };
 
@@ -88,27 +92,39 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
       return;
     }
 
+    setLoadingMessage(
+      source === 'camera' ? 'Opening camera...' : 'Opening gallery...'
+    );
     setLoading(true);
     setModalVisible(false);
 
     try {
-      let uri: string | null = null;
-
       if (source === 'camera') {
-        uri = await takePhotoWithCamera();
-      } else {
-        uri = await pickImageFromGallery();
+        const uri = await takePhotoWithCamera();
+        if (uri) {
+          const newImage: ImageItem = {
+            uri,
+            id: Date.now().toString() + Math.random(),
+          };
+          onImagesChange([...images, newImage]);
+        } else {
+          Alert.alert('Error', 'Failed to get image');
+        }
+        return;
       }
 
-      if (uri) {
-        const newImage: ImageItem = {
-          uri,
-          id: Date.now().toString() + Math.random(),
-        };
-        onImagesChange([...images, newImage]);
-      } else {
-        Alert.alert('Error', 'Failed to get image');
+      const remaining = maxImages - images.length;
+      const uris = await pickImagesFromGallery(remaining);
+      if (!uris.length) {
+        Alert.alert('Error', 'Failed to get images');
+        return;
       }
+
+      const newImages: ImageItem[] = uris.slice(0, remaining).map((uri) => ({
+        uri,
+        id: Date.now().toString() + Math.random(),
+      }));
+      onImagesChange([...images, ...newImages]);
     } catch (error) {
       Alert.alert('Error', 'Failed to pick image');
     } finally {
@@ -199,19 +215,23 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
               (loading || images.length >= maxImages) && styles.addButtonDisabled,
             ]}
           >
-            <Icon
-              type="MaterialCommunityIcons"
-              name={loading ? 'loading' : 'camera-plus'}
-              size={32}
-              color={images.length >= maxImages ? COLORS.grayLight : COLORS.primary}
-            />
+            {loading ? (
+              <ActivityIndicator size="small" color={COLORS.primary} />
+            ) : (
+              <Icon
+                type="MaterialCommunityIcons"
+                name="camera-plus"
+                size={32}
+                color={images.length >= maxImages ? COLORS.grayLight : COLORS.primary}
+              />
+            )}
             <Text
               style={[
                 styles.addButtonText,
                 images.length >= maxImages && styles.addButtonTextDisabled,
               ]}
             >
-              {loading ? 'Loading...' : 'Add Photo'}
+              {loading ? 'Loading...' : 'Add Photos'}
             </Text>
           </Animated.View>
         </TouchableOpacity>
@@ -240,7 +260,7 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
         modalVisible={modalVisible}
         setModalVisible={setModalVisible}
         title="Select Image Source"
-        subtitle="Choose how you want to add a photo"
+        subtitle="Choose how you want to add photos"
         closeIcon
         modalContentStyle={styles.modalContent}
       >
@@ -290,6 +310,8 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
           </TouchableOpacity>
         </View>
       </CustomModal>
+
+      <Apploader visible={loading} message={loadingMessage} />
     </View>
   );
 };

@@ -6,13 +6,19 @@ import { hp, wp } from '../../../constants/Dimensions';
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.blueLight,
+    backgroundColor: COLORS.white,
   },
   scrollContainer: {
     flexGrow: 1,
     paddingHorizontal: wp(5),
     paddingTop: hp(2),
     paddingBottom: hp(5),
+    backgroundColor: COLORS.white,
+    minHeight: hp(100),
+  },
+  scrollView: {
+    flex: 1,
+    backgroundColor: COLORS.white,
   },
   backgroundTop: {
     position: 'absolute',
@@ -59,6 +65,11 @@ export const styles = StyleSheet.create({
     shadowOpacity: 0.08,
     shadowRadius: 10,
     elevation: 5,
+    overflow: 'hidden',
+  },
+  photoPreview: {
+    width: '100%',
+    height: '100%',
   },
   photoText: {
     fontSize: wp(8),
@@ -79,6 +90,19 @@ export const styles = StyleSheet.create({
     shadowOpacity: 0.08,
     shadowRadius: 16,
     elevation: 6,
+    marginTop: hp(2),
+  },
+  stepperCard: {
+    backgroundColor: COLORS.white,
+    borderRadius: wp(5),
+    padding: wp(5),
+    shadowColor: COLORS.primary,
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.12,
+    shadowRadius: 14,
+    elevation: 8,
+    borderWidth: 1,
+    borderColor: COLORS.blueLight,
   },
   fieldGroup: {
     marginBottom: hp(1.4),
@@ -112,5 +136,65 @@ export const styles = StyleSheet.create({
   },
   signupBtn: {
     marginTop: hp(1),
+  },
+  stepActions: {
+    flexDirection: 'row',
+    gap: wp(3),
+    marginTop: hp(1),
+  },
+  stepButton: {
+    flex: 1,
+    borderRadius: wp(5),
+  },
+  stepButtonPrimary: {
+    backgroundColor: COLORS.Accent,
+  },
+  stepButtonSecondary: {
+    backgroundColor: COLORS.white,
+    borderWidth: 1,
+    borderColor: COLORS.grayMoreLight,
+  },
+  stepButtonSecondaryText: {
+    color: COLORS.primary,
+  },
+  photoModalContent: {
+    padding: wp(6),
+    borderRadius: wp(6),
+  },
+  photoModalOptions: {
+    gap: hp(2),
+    marginTop: hp(1),
+  },
+  photoModalOption: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: wp(4),
+    backgroundColor: COLORS.blueLight,
+    borderRadius: wp(4),
+    borderWidth: 1,
+    borderColor: COLORS.grayMoreLight,
+  },
+  photoModalIcon: {
+    width: wp(14),
+    height: wp(14),
+    borderRadius: wp(7),
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: wp(4),
+    backgroundColor: COLORS.white,
+  },
+  photoModalTextContainer: {
+    flex: 1,
+  },
+  photoModalTitle: {
+    fontFamily: FONTS.SemiBold,
+    fontSize: wp(4.2),
+    color: COLORS.primary,
+    marginBottom: hp(0.3),
+  },
+  photoModalSubtitle: {
+    fontFamily: FONTS.Regular,
+    fontSize: wp(3.2),
+    color: COLORS.gray,
   },
 });

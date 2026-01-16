@@ -18,7 +18,7 @@ type Props = {
 const SplashScreen = ({ navigation }: Props) => {
   useEffect(() => {
     const timer = setTimeout(() => {
-      navigation.replace(ScreenNames.AuthStack);
+      navigation.replace(ScreenNames.Onboarding);
     }, 3000);
 
     return () => clearTimeout(timer);

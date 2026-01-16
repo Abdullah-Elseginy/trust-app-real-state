@@ -6,16 +6,21 @@ import { hp, wp } from '../../../constants/Dimensions';
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.secondary,
+    backgroundColor: COLORS.white,
   },
   scrollContainer: {
-    paddingBottom: hp(15),
+    paddingBottom: hp(14),
     paddingHorizontal: wp(4),
     paddingTop: hp(1),
+    flexGrow: 1,
+    backgroundColor: COLORS.white,
+    minHeight: hp(100),
   },
-  
-  // Progress Card - Modern Design
-  progressCard: {
+  scrollView: {
+    flex: 1,
+    backgroundColor: COLORS.white,
+  },
+  stepperCard: {
     backgroundColor: COLORS.white,
     borderRadius: wp(6),
     padding: wp(5.5),
@@ -23,76 +28,13 @@ export const styles = StyleSheet.create({
     marginBottom: hp(2.5),
     shadowColor: COLORS.primary,
     shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.15,
-    shadowRadius: 16,
+    shadowOpacity: 0.12,
+    shadowRadius: 14,
     elevation: 8,
-    borderWidth: 1.5,
+    borderWidth: 1,
     borderColor: COLORS.blueLight,
   },
-  progressHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: hp(2),
-  },
-  progressTitleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: wp(2),
-  },
-  progressTitle: {
-    fontFamily: FONTS.Bold,
-    fontSize: wp(4.5),
-    color: COLORS.primary,
-  },
-  progressPercentContainer: {
-    backgroundColor: COLORS.blueLight,
-    paddingHorizontal: wp(4),
-    paddingVertical: hp(0.8),
-    borderRadius: wp(5),
-  },
-  progressPercent: {
-    fontFamily: FONTS.Bold,
-    fontSize: wp(5.5),
-    color: COLORS.Accent,
-  },
-  progressBarBg: {
-    width: '100%',
-    height: hp(1.2),
-    backgroundColor: COLORS.grayMoreLight,
-    borderRadius: wp(3),
-    overflow: 'hidden',
-    marginBottom: hp(1.5),
-  },
-  progressBarFill: {
-    height: '100%',
-    backgroundColor: COLORS.Accent,
-    borderRadius: wp(3),
-    shadowColor: COLORS.Accent,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.4,
-    shadowRadius: 4,
-    elevation: 4,
-  },
-  progressFooter: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: wp(2),
-  },
-  progressSubtext: {
-    fontFamily: FONTS.Medium,
-    fontSize: wp(3.5),
-    color: COLORS.gray,
-    textAlign: 'center',
-  },
-  progressSubtextSuccess: {
-    color: COLORS.GreenSmothy,
-    fontFamily: FONTS.SemiBold,
-  },
-  
-  // Sections - Modern Card Design
-  section: {
+  stepCard: {
     backgroundColor: COLORS.white,
     borderRadius: wp(6),
     padding: wp(5.5),
@@ -109,7 +51,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     marginBottom: hp(2.5),
-    paddingBottom: hp(1.5),
+    paddingBottom: hp(1.2),
     borderBottomWidth: 1.5,
     borderBottomColor: COLORS.blueLight,
   },
@@ -124,17 +66,13 @@ export const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontFamily: FONTS.Bold,
-    fontSize: wp(5),
+    fontSize: wp(4.8),
     color: COLORS.primary,
     flex: 1,
   },
-  
-  // Input Spacing
   inputSpacer: {
     height: hp(2),
   },
-  
-  // Row Layout
   row: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -154,8 +92,6 @@ export const styles = StyleSheet.create({
     fontSize: wp(3.5),
     color: COLORS.primary,
   },
-  
-  // Hint Container
   hintContainer: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -171,18 +107,109 @@ export const styles = StyleSheet.create({
     color: COLORS.gray,
     flex: 1,
   },
-  
-  // Submit Button
-  submitBtn: {
-    marginTop: hp(3),
-    marginBottom: hp(3),
+  stepActions: {
+    flexDirection: 'row',
+    gap: wp(3),
+    marginBottom: hp(2),
+  },
+  stepButton: {
+    flex: 1,
+    borderRadius: wp(5),
+  },
+  stepButtonPrimary: {
     backgroundColor: COLORS.Accent,
-    borderRadius: wp(6),
-    paddingVertical: hp(2),
-    shadowColor: COLORS.Accent,
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.4,
-    shadowRadius: 12,
-    elevation: 8,
+  },
+  stepButtonSecondary: {
+    backgroundColor: COLORS.white,
+    borderWidth: 1,
+    borderColor: COLORS.grayMoreLight,
+  },
+  stepButtonSecondaryText: {
+    color: COLORS.primary,
+  },
+  summaryCard: {
+    backgroundColor: COLORS.blueLight,
+    borderRadius: wp(4),
+    padding: wp(4),
+    marginBottom: hp(2),
+  },
+  summaryRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: hp(0.6),
+  },
+  summaryLabel: {
+    fontFamily: FONTS.Medium,
+    fontSize: wp(3.3),
+    color: COLORS.gray,
+  },
+  summaryValue: {
+    fontFamily: FONTS.SemiBold,
+    fontSize: wp(3.4),
+    color: COLORS.primary,
+  },
+  paymentOption: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: wp(4),
+    borderRadius: wp(4),
+    borderWidth: 1,
+    borderColor: COLORS.grayMoreLight,
+    backgroundColor: COLORS.white,
+    marginBottom: hp(1.5),
+  },
+  paymentOptionSelected: {
+    borderColor: COLORS.Accent,
+    backgroundColor: COLORS.blueLight,
+  },
+  paymentRadio: {
+    width: wp(4.5),
+    height: wp(4.5),
+    borderRadius: wp(2.25),
+    borderWidth: 2,
+    borderColor: COLORS.Accent,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: wp(3),
+  },
+  paymentRadioDot: {
+    width: wp(2.2),
+    height: wp(2.2),
+    borderRadius: wp(1.1),
+    backgroundColor: COLORS.Accent,
+  },
+  paymentIcon: {
+    width: wp(9),
+    height: wp(9),
+    borderRadius: wp(4.5),
+    backgroundColor: COLORS.white,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: wp(3),
+  },
+  paymentText: {
+    flex: 1,
+  },
+  paymentTitle: {
+    fontFamily: FONTS.SemiBold,
+    fontSize: wp(3.8),
+    color: COLORS.primary,
+  },
+  paymentSubtitle: {
+    fontFamily: FONTS.Regular,
+    fontSize: wp(3.2),
+    color: COLORS.gray,
+    marginTop: hp(0.3),
+  },
+  publishModalContent: {
+    borderRadius: wp(4),
+    padding: wp(6),
+  },
+  publishModalActions: {
+    marginTop: hp(1.5),
+  },
+  publishModalButton: {
+    borderRadius: wp(4),
+    backgroundColor: COLORS.Accent,
   },
 });

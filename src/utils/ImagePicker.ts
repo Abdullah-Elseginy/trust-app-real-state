@@ -6,7 +6,7 @@
  * Then uncomment the imports and implementation below
  */
 
-import { Platform, Alert, Linking } from 'react-native';
+import { Alert } from 'react-native';
 
 // Uncomment when react-native-image-picker is installed:
 // import { launchCamera, launchImageLibrary, ImagePickerResponse, ImagePickerOptions } from 'react-native-image-picker';
@@ -21,18 +21,20 @@ export interface ImagePickerResult {
 /**
  * Pick image from gallery
  */
-export const pickImageFromGallery = async (): Promise<ImagePickerResult | null> => {
+export const pickImageFromGallery = async (
+  selectionLimit = 1,
+): Promise<ImagePickerResult[] | null> => {
   try {
-    // Uncomment when react-native-image-picker is installed:
-    /*
+    const { launchImageLibrary } = await import('react-native-image-picker');
+
     return new Promise((resolve) => {
-      const options: ImagePickerOptions = {
+      const options = {
         mediaType: 'photo',
         quality: 0.8,
-        selectionLimit: 1,
+        selectionLimit,
       };
 
-      launchImageLibrary(options, (response: ImagePickerResponse) => {
+      launchImageLibrary(options, (response: any) => {
         if (response.didCancel) {
           resolve(null);
           return;
@@ -44,20 +46,23 @@ export const pickImageFromGallery = async (): Promise<ImagePickerResult | null> 
           return;
         }
 
-        if (response.assets && response.assets[0]) {
-          const asset = response.assets[0];
-          resolve({
-            uri: asset.uri || '',
-            type: asset.type,
-            fileName: asset.fileName,
-            fileSize: asset.fileSize,
-          });
+        if (response.assets && response.assets.length) {
+          const mappedAssets = response.assets
+            .filter((asset: any) => asset?.uri)
+            .map((asset: any) => ({
+              uri: asset.uri || '',
+              type: asset.type,
+              fileName: asset.fileName,
+              fileSize: asset.fileSize,
+            }));
+          resolve(mappedAssets.length ? mappedAssets : null);
         } else {
           resolve(null);
         }
       });
     });
-    */
+  } catch (error) {
+    console.warn('react-native-image-picker not available, using mock data');
 
     // Mock implementation for development
     const mockImages = [
@@ -70,16 +75,19 @@ export const pickImageFromGallery = async (): Promise<ImagePickerResult | null> 
     
     // Simulate async operation
     await new Promise(resolve => setTimeout(resolve, 500));
-    
-    return {
-      uri: mockImages[Math.floor(Math.random() * mockImages.length)],
+
+    const limit =
+      selectionLimit === 0
+        ? mockImages.length
+        : Math.min(selectionLimit, mockImages.length);
+    const shuffled = [...mockImages].sort(() => 0.5 - Math.random());
+    const selected = shuffled.slice(0, Math.max(1, limit));
+
+    return selected.map((uri, index) => ({
+      uri,
       type: 'image/jpeg',
-      fileName: 'image.jpg',
-    };
-  } catch (error) {
-    console.error('Error picking image from gallery:', error);
-    Alert.alert('Error', 'Failed to pick image from gallery');
-    return null;
+      fileName: `image-${index + 1}.jpg`,
+    }));
   }
 };
 
@@ -88,16 +96,16 @@ export const pickImageFromGallery = async (): Promise<ImagePickerResult | null> 
  */
 export const takePhotoWithCamera = async (): Promise<ImagePickerResult | null> => {
   try {
-    // Uncomment when react-native-image-picker is installed:
-    /*
+    const { launchCamera } = await import('react-native-image-picker');
+
     return new Promise((resolve) => {
-      const options: ImagePickerOptions = {
+      const options = {
         mediaType: 'photo',
         quality: 0.8,
         saveToPhotos: true,
       };
 
-      launchCamera(options, (response: ImagePickerResponse) => {
+      launchCamera(options, (response: any) => {
         if (response.didCancel) {
           resolve(null);
           return;
@@ -126,7 +134,8 @@ export const takePhotoWithCamera = async (): Promise<ImagePickerResult | null> =
         }
       });
     });
-    */
+  } catch (error) {
+    console.warn('react-native-image-picker not available, using mock data');
 
     // Mock implementation for development
     const mockImages = [
@@ -143,10 +152,6 @@ export const takePhotoWithCamera = async (): Promise<ImagePickerResult | null> =
       type: 'image/jpeg',
       fileName: 'camera-photo.jpg',
     };
-  } catch (error) {
-    console.error('Error taking photo:', error);
-    Alert.alert('Error', 'Failed to take photo');
-    return null;
   }
 };
 

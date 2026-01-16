@@ -234,7 +234,7 @@ const PostDetailsScreen = () => {
                 type="Ionicons"
                 name={isSaved ? 'bookmark' : 'bookmark-outline'}
                 size={wp(6)}
-                color={isSaved ? COLORS.white : COLORS.primary}
+                color={isSaved ? COLORS.primary : COLORS.primary}
               />
             </TouchableOpacity>
           </Animated.View>

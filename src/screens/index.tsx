@@ -8,3 +8,4 @@ export { default as ForgotPasswordScreen } from './Auth/ForgotPassword';
 export { default as AddPostScreen } from './Post/AddPost';
 export { default as PendingPostsScreen } from './Post/PendingPosts';
 export { default as PostDetailsScreen } from './Post/PostDetails';
+export { default as OnboardingScreen } from './Onboarding';
