@@ -29,25 +29,6 @@ export const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   
-  // Delete Indicator
-  deleteIndicator: {
-    position: 'absolute',
-    right: 0,
-    top: 0,
-    bottom: 0,
-    width: wp(30),
-    backgroundColor: COLORS.red,
-    justifyContent: 'center',
-    alignItems: 'center',
-    gap: 4,
-    borderTopRightRadius: wp(4),
-    borderBottomRightRadius: wp(4),
-  },
-  deleteText: {
-    fontFamily: FONTS.Bold,
-    fontSize: wp(3.5),
-    color: COLORS.white,
-  },
   
   // Image Container
   imageContainer: {
@@ -181,6 +162,39 @@ export const styles = StyleSheet.create({
     fontFamily: FONTS.SemiBold,
     fontSize: wp(4),
     color: COLORS.white,
+  },
+  deleteModalContent: {
+    padding: wp(5),
+    borderRadius: wp(4),
+  },
+  deleteModalActions: {
+    flexDirection: 'row',
+    gap: wp(3),
+    marginTop: hp(2),
+  },
+  deleteModalCancel: {
+    flex: 1,
+    paddingVertical: hp(1.5),
+    borderRadius: wp(3),
+    borderWidth: 2,
+    borderColor: COLORS.grayLight,
+    backgroundColor: COLORS.white,
+  },
+  deleteModalCancelText: {
+    fontFamily: FONTS.SemiBold,
+    color: COLORS.gray,
+    fontSize: wp(3.8),
+  },
+  deleteModalConfirm: {
+    flex: 1,
+    paddingVertical: hp(1.5),
+    borderRadius: wp(3),
+    backgroundColor: COLORS.red,
+  },
+  deleteModalConfirmText: {
+    fontFamily: FONTS.SemiBold,
+    color: COLORS.white,
+    fontSize: wp(3.8),
   },
 });
 

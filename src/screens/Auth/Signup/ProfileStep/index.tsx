@@ -1,5 +1,6 @@
 import React from 'react';
 import { Image, TouchableOpacity, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import { styles } from '../styles';
 import AppInput from '../../../../components/AppInput';
@@ -26,6 +27,7 @@ const ProfileStep = ({
   onChange,
   onPickPhoto,
 }: Props) => {
+  const { t } = useTranslation();
   return (
     <>
       <TouchableOpacity
@@ -41,15 +43,19 @@ const ProfileStep = ({
           )}
         </View>
         <CustomText
-          text={profilePhoto ? 'Change Photo' : 'Upload Photo'}
+          text={
+            profilePhoto
+              ? t('auth.signup.changePhoto')
+              : t('auth.signup.uploadPhoto')
+          }
           textStyle={styles.uploadLabel}
         />
       </TouchableOpacity>
 
       <View style={styles.fieldGroup}>
         <AppInput
-          label="Full Name"
-          placeholder="John Doe"
+          label={t('auth.signup.fullNameLabel')}
+          placeholder={t('auth.signup.fullNamePlaceholder')}
           value={fullName}
           onChangeText={onChange('fullName')}
         />
@@ -60,8 +66,8 @@ const ProfileStep = ({
 
       <View style={styles.fieldGroup}>
         <AppInput
-          label="Email Address"
-          placeholder="email@example.com"
+          label={t('auth.signup.emailLabel')}
+          placeholder={t('auth.signup.emailPlaceholder')}
           value={email}
           onChangeText={onChange('email')}
           keyboardType="email-address"
@@ -73,8 +79,8 @@ const ProfileStep = ({
 
       <View style={styles.fieldGroup}>
         <AppInput
-          label="Phone Number"
-          placeholder="+20 1xxxxxxxxx"
+          label={t('auth.signup.phoneLabel')}
+          placeholder={t('auth.signup.phonePlaceholder')}
           value={phone}
           onChangeText={onChange('phone')}
           keyboardType="phone-pad"

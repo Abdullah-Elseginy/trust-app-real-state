@@ -278,4 +278,21 @@ export const styles = StyleSheet.create({
     color: COLORS.white,
     fontSize: wp(4),
   },
+  languageModalContent: {
+    padding: wp(4),
+    borderRadius: wp(4),
+  },
+  languageList: {
+    marginTop: hp(1),
+  },
+  languageOptionItem: {
+    marginBottom: hp(1),
+  },
+  languageOptionSelected: {
+    borderColor: COLORS.primary,
+    backgroundColor: COLORS.blueLight,
+  },
+  languageOptionTitleSelected: {
+    color: COLORS.primary,
+  },
 });

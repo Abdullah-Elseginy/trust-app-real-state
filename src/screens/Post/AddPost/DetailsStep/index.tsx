@@ -1,5 +1,6 @@
 import React from 'react';
 import { View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import { styles } from '../styles';
 import { AppInput, CustomText, Icon } from '../../../../components';
@@ -13,6 +14,7 @@ type Props = {
 };
 
 const DetailsStep = ({ rooms, size, onChange }: Props) => {
+  const { t } = useTranslation();
   return (
     <View style={styles.stepCard}>
       <View style={styles.sectionHeader}>
@@ -24,7 +26,7 @@ const DetailsStep = ({ rooms, size, onChange }: Props) => {
             color={COLORS.Accent}
           />
         </View>
-        <CustomText text="Property Details" textStyle={styles.sectionTitle} />
+        <CustomText text={t('addPost.details.sectionTitle')} textStyle={styles.sectionTitle} />
       </View>
       <View style={styles.row}>
         <View style={styles.halfInput}>
@@ -35,10 +37,10 @@ const DetailsStep = ({ rooms, size, onChange }: Props) => {
               size={wp(4)}
               color={COLORS.Accent}
             />
-            <CustomText text="Rooms" textStyle={styles.inputLabel} />
+            <CustomText text={t('addPost.details.roomsLabel')} textStyle={styles.inputLabel} />
           </View>
           <AppInput
-            placeholder="3"
+            placeholder={t('addPost.details.roomsPlaceholder')}
             keyboardType="numeric"
             value={rooms}
             onChangeText={value => onChange('rooms', value)}
@@ -52,10 +54,10 @@ const DetailsStep = ({ rooms, size, onChange }: Props) => {
               size={wp(4)}
               color={COLORS.Accent}
             />
-            <CustomText text="Size (m2)" textStyle={styles.inputLabel} />
+            <CustomText text={t('addPost.details.sizeLabel')} textStyle={styles.inputLabel} />
           </View>
           <AppInput
-            placeholder="120"
+            placeholder={t('addPost.details.sizePlaceholder')}
             keyboardType="numeric"
             value={size}
             onChangeText={value => onChange('size', value)}

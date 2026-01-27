@@ -8,6 +8,7 @@ import {
   Image,
   Alert,
 } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
@@ -40,9 +41,17 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
   onImagesChange,
   maxImages = 10,
 }) => {
+  const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
-  const [loadingMessage, setLoadingMessage] = useState('Loading...');
+  const [loadingMessage, setLoadingMessage] = useState(t('common.loading'));
   const [modalVisible, setModalVisible] = useState(false);
+  const defaultLoadingMessage = t('common.loading');
+
+  React.useEffect(() => {
+    if (!loading) {
+      setLoadingMessage(defaultLoadingMessage);
+    }
+  }, [defaultLoadingMessage, loading]);
 
   // Animation values for images - persistent
   const imageAnimations = React.useRef<{ [key: string]: any }>({});
@@ -87,13 +96,18 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
 
   const handleAddImage = async (source: 'camera' | 'gallery') => {
     if (images.length >= maxImages) {
-      Alert.alert('Limit Reached', `You can only upload up to ${maxImages} images.`);
+      Alert.alert(
+        t('media.limitReachedTitle'),
+        t('media.limitReachedMessage', { count: maxImages })
+      );
       setModalVisible(false);
       return;
     }
 
     setLoadingMessage(
-      source === 'camera' ? 'Opening camera...' : 'Opening gallery...'
+      source === 'camera'
+        ? t('common.openingCamera')
+        : t('common.openingGallery')
     );
     setLoading(true);
     setModalVisible(false);
@@ -108,7 +122,7 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
           };
           onImagesChange([...images, newImage]);
         } else {
-          Alert.alert('Error', 'Failed to get image');
+          Alert.alert(t('common.error'), t('media.failedToGetImage'));
         }
         return;
       }
@@ -116,7 +130,7 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
       const remaining = maxImages - images.length;
       const uris = await pickImagesFromGallery(remaining);
       if (!uris.length) {
-        Alert.alert('Error', 'Failed to get images');
+        Alert.alert(t('common.error'), t('media.failedToGetImages'));
         return;
       }
 
@@ -126,7 +140,7 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
       }));
       onImagesChange([...images, ...newImages]);
     } catch (error) {
-      Alert.alert('Error', 'Failed to pick image');
+      Alert.alert(t('common.error'), t('media.failedToPickImage'));
     } finally {
       setLoading(false);
     }
@@ -191,7 +205,7 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.label}>Property Photos</Text>
+        <Text style={styles.label}>{t('common.propertyPhotos')}</Text>
         <Text style={styles.counter}>
           {images.length} / {maxImages}
         </Text>
@@ -231,7 +245,7 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
                 images.length >= maxImages && styles.addButtonTextDisabled,
               ]}
             >
-              {loading ? 'Loading...' : 'Add Photos'}
+              {loading ? t('common.loading') : t('common.addPhotos')}
             </Text>
           </Animated.View>
         </TouchableOpacity>
@@ -250,8 +264,8 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
             size={48}
             color={COLORS.grayLight}
           />
-          <Text style={styles.emptyText}>Add photos to showcase your property</Text>
-          <Text style={styles.emptySubtext}>The first photo will be the cover image</Text>
+          <Text style={styles.emptyText}>{t('media.addPhotosHint')}</Text>
+          <Text style={styles.emptySubtext}>{t('media.firstPhotoCover')}</Text>
         </View>
       )}
 
@@ -259,8 +273,8 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
       <CustomModal
         modalVisible={modalVisible}
         setModalVisible={setModalVisible}
-        title="Select Image Source"
-        subtitle="Choose how you want to add photos"
+        title={t('media.selectImageSourceTitle')}
+        subtitle={t('media.selectImageSourceSubtitle')}
         closeIcon
         modalContentStyle={styles.modalContent}
       >
@@ -279,9 +293,12 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
               />
             </View>
             <View style={styles.modalOptionTextContainer}>
-              <CustomText text="Take Photo" textStyle={styles.modalOptionText} />
               <CustomText
-                text="Use your camera to capture a new photo"
+                text={t('common.takePhoto')}
+                textStyle={styles.modalOptionText}
+              />
+              <CustomText
+                text={t('media.takePhotoSubtitle')}
                 textStyle={styles.modalOptionSubtext}
               />
             </View>
@@ -301,9 +318,12 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
               />
             </View>
             <View style={styles.modalOptionTextContainer}>
-              <CustomText text="Choose from Gallery" textStyle={styles.modalOptionText} />
               <CustomText
-                text="Select an existing photo from your gallery"
+                text={t('common.chooseFromGallery')}
+                textStyle={styles.modalOptionText}
+              />
+              <CustomText
+                text={t('media.chooseGallerySubtitle')}
                 textStyle={styles.modalOptionSubtext}
               />
             </View>

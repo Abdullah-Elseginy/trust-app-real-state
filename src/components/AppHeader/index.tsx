@@ -4,6 +4,7 @@ import {
   TextStyle,
   ViewStyle,
   TouchableOpacity,
+  I18nManager,
 } from 'react-native';
 import React from 'react';
 import { useNavigation } from '@react-navigation/native';
@@ -93,7 +94,7 @@ const AppHeader = ({
           >
             <Icon
               type="Ionicons"
-              name="arrow-back"
+              name={I18nManager.isRTL ? 'arrow-forward' : 'arrow-back'}
               size={wp(5.5)}
               color={COLORS.primary}
             />

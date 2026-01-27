@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import {
   View,
   TouchableOpacity,
@@ -14,6 +14,7 @@ import Animated, {
   withTiming,
   withDelay,
 } from 'react-native-reanimated';
+import { useTranslation } from 'react-i18next';
 
 import styles from './styles';
 import { COLORS } from '../../constants/COLORS';
@@ -30,106 +31,123 @@ import {
   Button,
 } from '../../components';
 
-// Mock Data
-const MOCK_APARTMENTS = [
-  {
-    id: '1',
-    title: 'Luxury Apartment in Cairo',
-    price: '15,000 EGP',
-    location: 'Maadi, Cairo',
-    rooms: 3,
-    rating: 4.8,
-    image: {
-      uri: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&auto=format&fit=crop&w=2340&q=80',
-    },
-  },
-  {
-    id: '2',
-    title: 'Modern Studio',
-    price: '8,000 EGP',
-    location: 'Nasr City, Cairo',
-    rooms: 1,
-    rating: 4.5,
-    image: {
-      uri: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?ixlib=rb-4.0.3&auto=format&fit=crop&w=2340&q=80',
-    },
-  },
-  {
-    id: '3',
-    title: 'Sea View Villa',
-    price: '25,000 EGP',
-    location: 'Alexandria',
-    rooms: 5,
-    rating: 4.9,
-    image: {
-      uri: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=2340&q=80',
-    },
-  },
-];
-
-const CATEGORIES = ['All', 'Rent', 'Daily', 'Monthly'];
-
-// Filter data
-const GOVERNATES = [
-  { label: 'Cairo', value: 'cairo' },
-  { label: 'Alexandria', value: 'alexandria' },
-  { label: 'Giza', value: 'giza' },
-  { label: 'Shubra El Kheima', value: 'shubra' },
-  { label: 'Port Said', value: 'port-said' },
-  { label: 'Suez', value: 'suez' },
-  { label: 'Luxor', value: 'luxor' },
-  { label: 'Aswan', value: 'aswan' },
-  { label: 'Mansoura', value: 'mansoura' },
-  { label: 'Tanta', value: 'tanta' },
-  { label: 'Ismailia', value: 'ismailia' },
-  { label: 'Damietta', value: 'damietta' },
-];
-
-const CITIES: { [key: string]: Array<{ label: string; value: string }> } = {
-  cairo: [
-    { label: 'Maadi', value: 'maadi' },
-    { label: 'Zamalek', value: 'zamalek' },
-    { label: 'Nasr City', value: 'nasr-city' },
-    { label: 'New Cairo', value: 'new-cairo' },
-    { label: 'Heliopolis', value: 'heliopolis' },
-    { label: '6th October', value: '6th-october' },
-    { label: 'Dokki', value: 'dokki' },
-    { label: 'Garden City', value: 'garden-city' },
-  ],
-  alexandria: [
-    { label: 'Sidi Bishr', value: 'sidi-bishr' },
-    { label: 'Stanley', value: 'stanley' },
-    { label: 'Gleem', value: 'gleem' },
-    { label: 'Smouha', value: 'smouha' },
-    { label: 'Miami', value: 'miami' },
-  ],
-  giza: [
-    { label: 'Mohandessin', value: 'mohandessin' },
-    { label: 'Agouza', value: 'agouza' },
-    { label: 'Haram', value: 'haram' },
-    { label: 'Faisal', value: 'faisal' },
-  ],
-  default: [
-    { label: 'City Center', value: 'center' },
-    { label: 'Downtown', value: 'downtown' },
-  ],
-};
-
-const REGIONS = [
-  { label: 'Urban', value: 'urban' },
-  { label: 'Suburban', value: 'suburban' },
-  { label: 'Countryside', value: 'countryside' },
-  { label: 'Coastal', value: 'coastal' },
-];
-
 const HomeScreen = () => {
   const navigation = useNavigation<any>();
+  const { t } = useTranslation();
+  const categories = useMemo(
+    () => [
+      { key: 'all', label: t('home.categories.all') },
+      { key: 'rent', label: t('home.categories.rent') },
+      { key: 'daily', label: t('home.categories.daily') },
+      { key: 'monthly', label: t('home.categories.monthly') },
+    ],
+    [t]
+  );
+  const governorates = useMemo(
+    () => [
+      { label: t('locations.governorates.cairo'), value: 'cairo' },
+      { label: t('locations.governorates.alexandria'), value: 'alexandria' },
+      { label: t('locations.governorates.giza'), value: 'giza' },
+      { label: t('locations.governorates.shubraElKheima'), value: 'shubra' },
+      { label: t('locations.governorates.portSaid'), value: 'port-said' },
+      { label: t('locations.governorates.suez'), value: 'suez' },
+      { label: t('locations.governorates.luxor'), value: 'luxor' },
+      { label: t('locations.governorates.aswan'), value: 'aswan' },
+      { label: t('locations.governorates.mansoura'), value: 'mansoura' },
+      { label: t('locations.governorates.tanta'), value: 'tanta' },
+      { label: t('locations.governorates.ismailia'), value: 'ismailia' },
+      { label: t('locations.governorates.damietta'), value: 'damietta' },
+    ],
+    [t]
+  );
+  const citiesMap = useMemo(
+    () => ({
+      cairo: [
+        { label: t('locations.cities.maadi'), value: 'maadi' },
+        { label: t('locations.cities.zamalek'), value: 'zamalek' },
+        { label: t('locations.cities.nasrCity'), value: 'nasr-city' },
+        { label: t('locations.cities.newCairo'), value: 'new-cairo' },
+        { label: t('locations.cities.heliopolis'), value: 'heliopolis' },
+        { label: t('locations.cities.sixthOctober'), value: '6th-october' },
+        { label: t('locations.cities.dokki'), value: 'dokki' },
+        { label: t('locations.cities.gardenCity'), value: 'garden-city' },
+      ],
+      alexandria: [
+        { label: t('locations.cities.sidiBishr'), value: 'sidi-bishr' },
+        { label: t('locations.cities.stanley'), value: 'stanley' },
+        { label: t('locations.cities.gleem'), value: 'gleem' },
+        { label: t('locations.cities.smouha'), value: 'smouha' },
+        { label: t('locations.cities.miami'), value: 'miami' },
+      ],
+      giza: [
+        { label: t('locations.cities.mohandessin'), value: 'mohandessin' },
+        { label: t('locations.cities.agouza'), value: 'agouza' },
+        { label: t('locations.cities.haram'), value: 'haram' },
+        { label: t('locations.cities.faisal'), value: 'faisal' },
+      ],
+      default: [
+        { label: t('locations.cities.cityCenter'), value: 'center' },
+        { label: t('locations.cities.downtown'), value: 'downtown' },
+      ],
+    }),
+    [t]
+  );
+  const regions = useMemo(
+    () => [
+      { label: t('locations.regions.urban'), value: 'urban' },
+      { label: t('locations.regions.suburban'), value: 'suburban' },
+      { label: t('locations.regions.countryside'), value: 'countryside' },
+      { label: t('locations.regions.coastal'), value: 'coastal' },
+    ],
+    [t]
+  );
+  const mockApartments = useMemo(
+    () => [
+      {
+        id: '1',
+        title: t('home.mockApartments.luxuryCairo.title'),
+        price: t('home.mockApartments.luxuryCairo.price'),
+        location: t('home.mockApartments.luxuryCairo.location'),
+        description: t('home.mockApartments.luxuryCairo.description'),
+        rooms: 3,
+        rating: 4.8,
+        image: {
+          uri: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&auto=format&fit=crop&w=2340&q=80',
+        },
+      },
+      {
+        id: '2',
+        title: t('home.mockApartments.modernStudio.title'),
+        price: t('home.mockApartments.modernStudio.price'),
+        location: t('home.mockApartments.modernStudio.location'),
+        description: t('home.mockApartments.modernStudio.description'),
+        rooms: 1,
+        rating: 4.5,
+        image: {
+          uri: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?ixlib=rb-4.0.3&auto=format&fit=crop&w=2340&q=80',
+        },
+      },
+      {
+        id: '3',
+        title: t('home.mockApartments.seaViewVilla.title'),
+        price: t('home.mockApartments.seaViewVilla.price'),
+        location: t('home.mockApartments.seaViewVilla.location'),
+        description: t('home.mockApartments.seaViewVilla.description'),
+        rooms: 5,
+        rating: 4.9,
+        image: {
+          uri: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=2340&q=80',
+        },
+      },
+    ],
+    [t]
+  );
   const [activeCategory, setActiveCategory] = useState(0);
   const [filterOpen, setFilterOpen] = useState(false);
 
   // Filter state
   const [filters, setFilters] = useState({
-    country: 'Egypt',
+    country: 'egypt',
     governate: '',
     city: '',
     region: '',
@@ -192,7 +210,7 @@ const HomeScreen = () => {
   // Filter handlers
   const handleGovernateChange = (item: { label: string; value: string }) => {
     setFilters({ ...filters, governate: item.value, city: '' });
-    const cities = CITIES[item.value] || CITIES.default;
+    const cities = citiesMap[item.value] || citiesMap.default;
     setAvailableCities(cities);
   };
 
@@ -204,7 +222,7 @@ const HomeScreen = () => {
 
   const handleResetFilters = () => {
     const resetFilters = {
-      country: 'Egypt',
+      country: 'egypt',
       governate: '',
       city: '',
       region: '',
@@ -220,7 +238,7 @@ const HomeScreen = () => {
     <Animated.View style={[styles.headerContainer, headerAnimatedStyle]}>
       <View style={styles.topRow}>
         <View>
-          <CustomText text="Welcome back," textStyle={styles.greetingText} />
+          <CustomText text={t('home.welcomeBack')} textStyle={styles.greetingText} />
           <CustomText text="Abdullah" textStyle={styles.userName} />
         </View>
         <TouchableOpacity
@@ -242,7 +260,7 @@ const HomeScreen = () => {
         <AppInput
           appInputStyle={styles.compactSearchContainer}
           containerStyle={styles.compactSearchInputBox}
-          placeholder="Search location..."
+          placeholder={t('home.searchPlaceholder')}
           placeholderTextColor={COLORS.gray}
           leftIcon={<Icon name="search-web" type="MaterialCommunityIcons" />}
         />
@@ -265,11 +283,11 @@ const HomeScreen = () => {
       {/* Categories */}
       <View style={styles.categoriesContainer}>
         <FlatList
-          data={CATEGORIES}
+          data={categories}
           horizontal
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={styles.chipsContainer}
-          keyExtractor={item => item}
+          keyExtractor={item => item.key}
           renderItem={({ item, index }) => {
             const isActive = activeCategory === index;
             return (
@@ -289,7 +307,7 @@ const HomeScreen = () => {
   return (
     <AppScreenContainer>
       <Animated.FlatList
-        data={MOCK_APARTMENTS}
+        data={mockApartments}
         keyExtractor={item => item.id}
         ListHeaderComponent={renderHeader()}
         renderItem={({ item, index }) => (
@@ -310,13 +328,12 @@ const HomeScreen = () => {
                     location: item.location,
                     rooms: item.rooms,
                     size: '120 m²',
-                    description:
-                      'Beautiful modern apartment with stunning views. Fully furnished with high-end amenities. Located in a prime area with easy access to shopping centers and transportation.',
+                    description: item.description,
                     images: [item.image.uri],
                     rating: item.rating,
                     views: Math.floor(item.rating * 250),
                     phone: '01234567890',
-                    category: 'For Rent',
+                    category: t('property.categories.forRent'),
                   },
                 });
               }}
@@ -349,7 +366,7 @@ const HomeScreen = () => {
                   />
                 </View>
                 <CustomText
-                  text="Filter Properties"
+                  text={t('filters.title')}
                   textStyle={styles.filterHeaderTitle}
                 />
               </View>
@@ -364,7 +381,7 @@ const HomeScreen = () => {
                     size={wp(5)}
                     color={COLORS.primary}
                   />
-                  <CustomText text="Reset" textStyle={styles.filterResetText} />
+                  <CustomText text={t('common.reset')} textStyle={styles.filterResetText} />
                 </View>
               </TouchableOpacity>
             </View>
@@ -379,13 +396,13 @@ const HomeScreen = () => {
                   color={COLORS.Accent}
                 />
                 <CustomText
-                  text="Country"
+                  text={t('common.country')}
                   textStyle={styles.filterSectionTitle}
                 />
               </View>
               <View style={styles.filterDisabledInput}>
                 <CustomText
-                  text="Egypt"
+                  text={t('common.egypt')}
                   textStyle={styles.filterDisabledText}
                 />
                 <Icon
@@ -407,15 +424,15 @@ const HomeScreen = () => {
                   color={COLORS.Accent}
                 />
                 <CustomText
-                  text="Governate"
+                  text={t('common.governorate')}
                   textStyle={styles.filterSectionTitle}
                 />
               </View>
               <CustomDropdown
-                data={GOVERNATES}
+                data={governorates}
                 value={filters.governate}
                 onChange={handleGovernateChange}
-                placeholder="Select Governate"
+                placeholder={t('filters.selectGovernorate')}
                 searchable
               />
             </View>
@@ -429,14 +446,16 @@ const HomeScreen = () => {
                   size={wp(5)}
                   color={COLORS.Accent}
                 />
-                <CustomText text="City" textStyle={styles.filterSectionTitle} />
+                <CustomText text={t('common.city')} textStyle={styles.filterSectionTitle} />
               </View>
               <CustomDropdown
                 data={availableCities}
                 value={filters.city}
                 onChange={item => setFilters({ ...filters, city: item.value })}
                 placeholder={
-                  filters.governate ? 'Select City' : 'Select Governate first'
+                  filters.governate
+                    ? t('filters.selectCity')
+                    : t('filters.selectGovernorateFirst')
                 }
                 disabled={!filters.governate}
                 searchable
@@ -453,17 +472,17 @@ const HomeScreen = () => {
                   color={COLORS.Accent}
                 />
                 <CustomText
-                  text="Region Type"
+                  text={t('common.regionType')}
                   textStyle={styles.filterSectionTitle}
                 />
               </View>
               <CustomDropdown
-                data={REGIONS}
+                data={regions}
                 value={filters.region}
                 onChange={item =>
                   setFilters({ ...filters, region: item.value })
                 }
-                placeholder="Select Region Type"
+                placeholder={t('filters.selectRegionType')}
               />
             </View>
 
@@ -477,12 +496,12 @@ const HomeScreen = () => {
                   color={COLORS.Accent}
                 />
                 <CustomText
-                  text="Keywords"
+                  text={t('common.keywords')}
                   textStyle={styles.filterSectionTitle}
                 />
               </View>
               <AppInput
-                placeholder="e.g. beach, pool, furnished..."
+                placeholder={t('filters.keywordsPlaceholder')}
                 value={filters.keywords}
                 onChangeText={text =>
                   setFilters({ ...filters, keywords: text })
@@ -501,14 +520,14 @@ const HomeScreen = () => {
             {/* Action Buttons */}
             <View style={styles.filterActionButtons}>
               <Button
-                text="Reset Filters"
+                text={t('common.resetFilters')}
                 onPress={handleResetFilters}
                 secondry
                 style={styles.filterResetFilterButton}
                 buttonTextStyle={styles.filterResetFilterButtonText}
               />
               <Button
-                text="Apply Filters"
+                text={t('common.applyFilters')}
                 onPress={handleApplyFilters}
                 style={styles.filterApplyButton}
                 buttonTextStyle={styles.filterApplyButtonText}
@@ -571,7 +590,7 @@ const CategoryChip = ({
   isActive,
   onPress,
 }: {
-  item: string;
+  item: { key: string; label: string };
   index: number;
   isActive: boolean;
   onPress: () => void;
@@ -614,7 +633,7 @@ const CategoryChip = ({
         style={[styles.chip, isActive && styles.activeChip, animatedStyle]}
       >
         <CustomText
-          text={item}
+          text={item.label}
           textStyle={[styles.chipText, isActive && styles.activeChipText]}
         />
       </Animated.View>

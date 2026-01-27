@@ -1,5 +1,6 @@
 import React from 'react';
 import { TouchableOpacity, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import { styles } from '../styles';
 import AppInput from '../../../../components/AppInput';
@@ -28,13 +29,14 @@ const SecurityStep = ({
   onChange,
   onToggleTerms,
 }: Props) => {
+  const { t } = useTranslation();
   return (
     <>
       {userType === 'Owner' && (
         <View style={styles.fieldGroup}>
           <AppInput
-            label="National ID"
-            placeholder="14 digits"
+            label={t('auth.signup.nationalIdLabel')}
+            placeholder={t('auth.signup.nationalIdPlaceholder')}
             value={nationalId}
             onChangeText={onChange('nationalId')}
             keyboardType="number-pad"
@@ -47,8 +49,8 @@ const SecurityStep = ({
 
       <View style={styles.fieldGroup}>
         <AppInput
-          label="Password"
-          placeholder="Create a password"
+          label={t('auth.signup.passwordLabel')}
+          placeholder={t('auth.signup.passwordPlaceholder')}
           value={password}
           onChangeText={onChange('password')}
           secureTextEntry
@@ -60,8 +62,8 @@ const SecurityStep = ({
 
       <View style={styles.fieldGroup}>
         <AppInput
-          label="Confirm Password"
-          placeholder="Re-enter your password"
+          label={t('auth.signup.confirmPasswordLabel')}
+          placeholder={t('auth.signup.confirmPasswordPlaceholder')}
           value={confirmPassword}
           onChangeText={onChange('confirmPassword')}
           secureTextEntry
@@ -81,7 +83,7 @@ const SecurityStep = ({
       >
         <View style={[styles.checkbox, terms && styles.checkboxChecked]} />
         <CustomText
-          text="I accept the Terms & Conditions"
+          text={t('auth.signup.termsLabel')}
           textStyle={styles.checkboxLabel}
         />
       </TouchableOpacity>

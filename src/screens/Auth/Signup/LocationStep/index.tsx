@@ -1,5 +1,6 @@
 import React from 'react';
 import { View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import { styles } from '../styles';
 import AppInput from '../../../../components/AppInput';
@@ -31,13 +32,14 @@ const LocationStep = ({
   onChange,
   onSelect,
 }: Props) => {
+  const { t } = useTranslation();
   return (
     <>
       <View style={styles.fieldGroup}>
         <CustomDropdown
-          label="Governorate"
+          label={t('auth.signup.governorateLabel')}
           data={governorateOptions}
-          placeholder="Select governorate"
+          placeholder={t('auth.signup.governoratePlaceholder')}
           value={governorate}
           searchable
           onChange={(item) => onSelect('governorate', item.value)}
@@ -47,8 +49,8 @@ const LocationStep = ({
 
       <View style={styles.fieldGroup}>
         <AppInput
-          label="City"
-          placeholder="Nasr City"
+          label={t('auth.signup.cityLabel')}
+          placeholder={t('auth.signup.cityPlaceholder')}
           value={city}
           onChangeText={onChange('city')}
         />
@@ -59,9 +61,9 @@ const LocationStep = ({
 
       <View style={styles.fieldGroup}>
         <CustomDropdown
-          label="I am a"
+          label={t('auth.signup.accountTypeLabel')}
           data={userTypeOptions}
-          placeholder="Select account type"
+          placeholder={t('auth.signup.accountTypePlaceholder')}
           value={userType}
           onChange={(item) => onSelect('userType', item.value)}
           error={touched.userType ? errors.userType : undefined}

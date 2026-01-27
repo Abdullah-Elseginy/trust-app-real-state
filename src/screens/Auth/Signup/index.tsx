@@ -11,6 +11,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { Formik } from 'formik';
 import * as Yup from 'yup';
+import { useTranslation } from 'react-i18next';
 
 import { styles } from './styles';
 import Button from '../../../components/Button';
@@ -25,63 +26,88 @@ import LocationStep from './LocationStep';
 import SecurityStep from './SecurityStep';
 import { SignupFormValues } from './types';
 
-// Mock list of governorates (could be moved to constants)
-const dataGovernorates = [
-  { label: 'Cairo', value: 'Cairo' },
-  { label: 'Giza', value: 'Giza' },
-  { label: 'Alexandria', value: 'Alexandria' },
-  // Add more as needed
-];
-
-const dataUserTypes = [
-  { label: 'Renter', value: 'Renter' },
-  { label: 'Owner', value: 'Owner' },
-];
-
-const signupSteps = [
-  { key: 'profile', title: 'Profile', subtitle: 'Basic details' },
-  { key: 'location', title: 'Location', subtitle: 'Where you live' },
-  { key: 'security', title: 'Security', subtitle: 'Password & verification' },
-];
-
-const SignupSchema = Yup.object().shape({
-  fullName: Yup.string()
-    .min(3, 'Full name must be at least 3 characters')
-    .required('Full name is required'),
-  email: Yup.string().email('Enter a valid email').required('Email is required'),
-  phone: Yup.string()
-    .min(8, 'Phone number is too short')
-    .required('Phone number is required'),
-  password: Yup.string()
-    .min(6, 'Password must be at least 6 characters')
-    .required('Password is required'),
-  confirmPassword: Yup.string()
-    .oneOf([Yup.ref('password')], 'Passwords do not match')
-    .required('Confirm your password'),
-  governorate: Yup.string().required('Governorate is required'),
-  city: Yup.string().required('City is required'),
-  userType: Yup.string().required('Account type is required'),
-  nationalId: Yup.string().when('userType', {
-    is: 'Owner',
-    then: Yup.string()
-      .required('National ID is required')
-      .matches(/^\d{14}$/, 'National ID must be 14 digits'),
-    otherwise: Yup.string().test(
-      'national-id',
-      'National ID must be 14 digits',
-      (value) => !value || /^\d{14}$/.test(value)
-    ),
-  }),
-  terms: Yup.boolean().oneOf([true], 'Accept the terms to continue'),
-});
 
 const SignupScreen = () => {
   const navigation = useNavigation<any>();
+  const { t } = useTranslation();
+  const dataGovernorates = useMemo(
+    () => [
+      { label: t('locations.governorates.cairo'), value: 'Cairo' },
+      { label: t('locations.governorates.giza'), value: 'Giza' },
+      { label: t('locations.governorates.alexandria'), value: 'Alexandria' },
+    ],
+    [t]
+  );
+  const dataUserTypes = useMemo(
+    () => [
+      { label: t('auth.signup.userTypes.renter'), value: 'Renter' },
+      { label: t('auth.signup.userTypes.owner'), value: 'Owner' },
+    ],
+    [t]
+  );
+  const signupSteps = useMemo(
+    () => [
+      {
+        key: 'profile',
+        title: t('auth.signup.steps.profile.title'),
+        subtitle: t('auth.signup.steps.profile.subtitle'),
+      },
+      {
+        key: 'location',
+        title: t('auth.signup.steps.location.title'),
+        subtitle: t('auth.signup.steps.location.subtitle'),
+      },
+      {
+        key: 'security',
+        title: t('auth.signup.steps.security.title'),
+        subtitle: t('auth.signup.steps.security.subtitle'),
+      },
+    ],
+    [t]
+  );
+  const signupSchema = useMemo(
+    () =>
+      Yup.object().shape({
+        fullName: Yup.string()
+          .min(3, t('validation.fullNameMin'))
+          .required(t('validation.fullNameRequired')),
+        email: Yup.string()
+          .email(t('validation.emailInvalid'))
+          .required(t('validation.emailRequired')),
+        phone: Yup.string()
+          .min(8, t('validation.phoneMin'))
+          .required(t('validation.phoneRequired')),
+        password: Yup.string()
+          .min(6, t('validation.passwordMin'))
+          .required(t('validation.passwordRequired')),
+        confirmPassword: Yup.string()
+          .oneOf([Yup.ref('password')], t('validation.confirmPasswordMatch'))
+          .required(t('validation.confirmPasswordRequired')),
+        governorate: Yup.string().required(t('validation.governorateRequired')),
+        city: Yup.string().required(t('validation.cityRequired')),
+        userType: Yup.string().required(t('validation.accountTypeRequired')),
+        nationalId: Yup.string().when('userType', {
+          is: 'Owner',
+          then: Yup.string()
+            .required(t('validation.nationalIdRequired'))
+            .matches(/^\d{14}$/, t('validation.nationalIdInvalid')),
+          otherwise: Yup.string().test(
+            'national-id',
+            t('validation.nationalIdInvalid'),
+            (value) => !value || /^\d{14}$/.test(value)
+          ),
+        }),
+        terms: Yup.boolean().oneOf([true], t('validation.termsRequired')),
+      }),
+    [t]
+  );
   const [currentStep, setCurrentStep] = useState(0);
   const [profilePhoto, setProfilePhoto] = useState<string | null>(null);
   const [photoModalVisible, setPhotoModalVisible] = useState(false);
   const [photoLoading, setPhotoLoading] = useState(false);
-  const [photoLoadingMessage, setPhotoLoadingMessage] = useState('Loading...');
+  const [photoLoadingMessage, setPhotoLoadingMessage] = useState(
+    t('common.loading')
+  );
 
   const progressPercent = Math.round(
     ((currentStep + 1) / signupSteps.length) * 100
@@ -114,7 +140,7 @@ const SignupScreen = () => {
     stepIndex: number
   ): Promise<Record<string, string>> => {
     try {
-      await SignupSchema.validate(values, { abortEarly: false });
+      await signupSchema.validate(values, { abortEarly: false });
       return {};
     } catch (error: any) {
       const allErrors: Record<string, string> = {};
@@ -167,7 +193,9 @@ const SignupScreen = () => {
 
   const handlePickPhoto = async (source: 'camera' | 'gallery') => {
     setPhotoLoadingMessage(
-      source === 'camera' ? 'Opening camera...' : 'Opening gallery...'
+      source === 'camera'
+        ? t('common.openingCamera')
+        : t('common.openingGallery')
     );
     setPhotoLoading(true);
     setPhotoModalVisible(false);
@@ -179,7 +207,7 @@ const SignupScreen = () => {
           setProfilePhoto(result.uri);
           return;
         }
-        Alert.alert('Error', 'Failed to take photo');
+        Alert.alert(t('common.error'), t('media.failedToTakePhoto'));
         return;
       }
 
@@ -188,9 +216,9 @@ const SignupScreen = () => {
         setProfilePhoto(results[0].uri);
         return;
       }
-      Alert.alert('Error', 'Failed to pick image');
+      Alert.alert(t('common.error'), t('media.failedToPickImage'));
     } catch (error) {
-      Alert.alert('Error', 'Failed to open image picker');
+      Alert.alert(t('common.error'), t('media.failedToOpenPicker'));
     } finally {
       setPhotoLoading(false);
     }
@@ -209,7 +237,7 @@ const SignupScreen = () => {
         >
           <View style={styles.subtitleContainer}>
             <CustomText
-              text="Start listing, saving, and booking tours."
+              text={t('auth.signup.subtitle')}
               textStyle={styles.subtitle}
             />
           </View>
@@ -234,7 +262,7 @@ const SignupScreen = () => {
               nationalId: '',
               terms: false,
             }}
-            validationSchema={SignupSchema}
+            validationSchema={signupSchema}
             onSubmit={(_, { setSubmitting }) => {
               setSubmitting(true);
               setTimeout(() => {
@@ -267,8 +295,11 @@ const SignupScreen = () => {
                 setFieldTouched={setFieldTouched}
                 setFieldError={setFieldError}
                 currentStep={currentStep}
+                totalSteps={signupSteps.length}
                 profilePhoto={profilePhoto}
                 onPickPhoto={() => setPhotoModalVisible(true)}
+                governorateOptions={dataGovernorates}
+                userTypeOptions={dataUserTypes}
               />
             )}
           </Formik>
@@ -278,8 +309,8 @@ const SignupScreen = () => {
       <CustomModal
         modalVisible={photoModalVisible}
         setModalVisible={setPhotoModalVisible}
-        title="Profile Photo"
-        subtitle="Take a photo or choose from gallery"
+        title={t('auth.signup.profilePhoto.title')}
+        subtitle={t('auth.signup.profilePhoto.subtitle')}
         closeIcon
         modalContentStyle={styles.photoModalContent}
       >
@@ -298,9 +329,12 @@ const SignupScreen = () => {
               />
             </View>
             <View style={styles.photoModalTextContainer}>
-              <CustomText text="Take Photo" textStyle={styles.photoModalTitle} />
               <CustomText
-                text="Use your camera to capture a photo"
+                text={t('common.takePhoto')}
+                textStyle={styles.photoModalTitle}
+              />
+              <CustomText
+                text={t('auth.signup.photoOptions.takePhotoSubtitle')}
                 textStyle={styles.photoModalSubtitle}
               />
             </View>
@@ -321,11 +355,11 @@ const SignupScreen = () => {
             </View>
             <View style={styles.photoModalTextContainer}>
               <CustomText
-                text="Choose from Gallery"
+                text={t('common.chooseFromGallery')}
                 textStyle={styles.photoModalTitle}
               />
               <CustomText
-                text="Select an existing photo"
+                text={t('auth.signup.photoOptions.chooseGallerySubtitle')}
                 textStyle={styles.photoModalSubtitle}
               />
             </View>
@@ -356,8 +390,11 @@ type SignupFormBodyProps = {
   setFieldTouched: (field: string, touched?: boolean, shouldValidate?: boolean) => void;
   setFieldError: (field: string, value: string | undefined) => void;
   currentStep: number;
+  totalSteps: number;
   profilePhoto: string | null;
   onPickPhoto: () => void;
+  governorateOptions: Array<{ label: string; value: string }>;
+  userTypeOptions: Array<{ label: string; value: string }>;
 };
 
 const SignupFormBody = ({
@@ -373,9 +410,13 @@ const SignupFormBody = ({
   setFieldTouched,
   setFieldError,
   currentStep,
+  totalSteps,
   profilePhoto,
   onPickPhoto,
+  governorateOptions,
+  userTypeOptions,
 }: SignupFormBodyProps) => {
+  const { t } = useTranslation();
   const stepFields = useMemo(() => {
     const fields: Record<number, Array<keyof SignupFormValues>> = {
       0: ['fullName', 'email', 'phone'],
@@ -418,8 +459,8 @@ const SignupFormBody = ({
           governorate={values.governorate}
           city={values.city}
           userType={values.userType}
-          governorateOptions={dataGovernorates}
-          userTypeOptions={dataUserTypes}
+          governorateOptions={governorateOptions}
+          userTypeOptions={userTypeOptions}
           errors={errors}
           touched={touched}
           onChange={onChange}
@@ -448,18 +489,22 @@ const SignupFormBody = ({
 
       <View style={styles.stepActions}>
         <Button
-          text="Back"
+          text={t('common.back')}
           onPress={onStepBack}
           secondry
           style={[styles.stepButton, styles.stepButtonSecondary]}
           buttonTextStyle={styles.stepButtonSecondaryText}
         />
         <Button
-          text={currentStep === signupSteps.length - 1 ? 'Create Account' : 'Next'}
+          text={
+            currentStep === totalSteps - 1
+              ? t('auth.signup.createAccount')
+              : t('common.next')
+          }
           onPress={() =>
             onStepNext(values, setFieldTouched, setFieldError, onSubmit)
           }
-          loading={currentStep === signupSteps.length - 1 && isSubmitting}
+          loading={currentStep === totalSteps - 1 && isSubmitting}
           style={[styles.stepButton, styles.stepButtonPrimary]}
           isDisapled={!isStepComplete}
           disabledBGColor={COLORS.grayMoreLight}

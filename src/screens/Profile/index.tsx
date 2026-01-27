@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { View, TouchableOpacity, ScrollView, Image } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import Animated, {
@@ -8,6 +8,7 @@ import Animated, {
   withTiming,
   withDelay,
 } from 'react-native-reanimated';
+import { useTranslation } from 'react-i18next';
 import { styles } from './styles';
 import { COLORS } from '../../constants/COLORS';
 import { wp } from '../../constants/Dimensions';
@@ -18,17 +19,36 @@ import { Icon } from '../../components';
 import AppScreenContainer from '../../components/AppScreenContainer';
 import AppHeader from '../../components/AppHeader';
 import CustomModal from '../../components/CustomModal';
+import { getCurrentLanguage, setLanguage } from '../../i18n';
 
 const ProfileScreen = () => {
   const navigation = useNavigation<any>();
+  const { t, i18n } = useTranslation();
   const [logoutModalVisible, setLogoutModalVisible] = useState(false);
+  const [languageModalVisible, setLanguageModalVisible] = useState(false);
+  const [selectedLanguage, setSelectedLanguage] = useState(getCurrentLanguage());
+
+  const languageOptions = useMemo(
+    () => [
+      { label: t('common.english'), value: 'en' },
+      { label: t('common.arabic'), value: 'ar' },
+    ],
+    [t]
+  );
+  const selectedLanguageLabel =
+    languageOptions.find((item) => item.value === selectedLanguage)?.label ??
+    selectedLanguage;
+
+  useEffect(() => {
+    setSelectedLanguage(getCurrentLanguage());
+  }, [i18n.language]);
 
   // Mock User Data
   const user = {
     name: 'Abdullah Elseginy',
     email: 'abdullah@example.com',
     phone: '+20 123 456 7890',
-    type: 'Owner',
+    type: t('profile.userTypes.owner'),
     image: { uri: 'https://via.placeholder.com/150' },
     stats: {
       posts: 12,
@@ -121,6 +141,12 @@ const ProfileScreen = () => {
 
   const handleLogout = () => {
     setLogoutModalVisible(true);
+  };
+
+  const handleLanguageChange = async (item: { value: string }) => {
+    setSelectedLanguage(item.value);
+    await setLanguage(item.value as 'en' | 'ar');
+    setLanguageModalVisible(false);
   };
 
   const confirmLogout = () => {
@@ -218,7 +244,7 @@ const ProfileScreen = () => {
   return (
     <AppScreenContainer>
       <Animated.View style={headerAnimatedStyle}>
-        <AppHeader title="Profile" arrowBack />
+        <AppHeader title={t('profile.title')} arrowBack />
       </Animated.View>
 
       <ScrollView
@@ -266,7 +292,7 @@ const ProfileScreen = () => {
           </View>
 
           <Button
-            text="Edit Profile"
+            text={t('profile.editProfile')}
             onPress={() => {}}
             style={styles.editBtn}
             buttonTextStyle={styles.editBtnText}
@@ -284,9 +310,21 @@ const ProfileScreen = () => {
 
         {/* Stats Row */}
         <Animated.View style={[styles.statsContainer, statsAnimatedStyle]}>
-          <StatCard icon="home" value={user.stats.posts} label="Posts" />
-          <StatCard icon="bookmark" value={user.stats.saved} label="Saved" />
-          <StatCard icon="eye" value={user.stats.views} label="Views" />
+          <StatCard
+            icon="home"
+            value={user.stats.posts}
+            label={t('profile.stats.posts')}
+          />
+          <StatCard
+            icon="bookmark"
+            value={user.stats.saved}
+            label={t('profile.stats.saved')}
+          />
+          <StatCard
+            icon="eye"
+            value={user.stats.views}
+            label={t('profile.stats.views')}
+          />
         </Animated.View>
 
         {/* My Activity Section */}
@@ -300,27 +338,27 @@ const ProfileScreen = () => {
                 color={COLORS.Accent}
               />
             </View>
-            <CustomText text="My Activity" textStyle={styles.sectionTitle} />
+            <CustomText text={t('profile.sections.activity')} textStyle={styles.sectionTitle} />
           </View>
 
           <ProfileOption
             icon="home-outline"
-            title="My Posts"
-            subtitle="Manage your property listings"
+            title={t('profile.options.myPosts.title')}
+            subtitle={t('profile.options.myPosts.subtitle')}
             onPress={() => navigation.navigate(ScreenNames.Pending)}
             badge={user.stats.posts}
           />
           <ProfileOption
             icon="bookmark-outline"
-            title="Saved Apartments"
-            subtitle="View your saved properties"
+            title={t('profile.options.savedApartments.title')}
+            subtitle={t('profile.options.savedApartments.subtitle')}
             onPress={() => navigation.navigate(ScreenNames.Save)}
             badge={user.stats.saved}
           />
           <ProfileOption
             icon="notifications-outline"
-            title="Notifications"
-            subtitle="Manage your alerts"
+            title={t('profile.options.notifications.title')}
+            subtitle={t('profile.options.notifications.subtitle')}
             onPress={() => {}}
           />
         </Animated.View>
@@ -336,31 +374,37 @@ const ProfileScreen = () => {
                 color={COLORS.Accent}
               />
             </View>
-            <CustomText text="Settings" textStyle={styles.sectionTitle} />
+            <CustomText text={t('profile.sections.settings')} textStyle={styles.sectionTitle} />
           </View>
 
           <ProfileOption
             icon="shield-checkmark-outline"
-            title="Privacy & Security"
-            subtitle="Manage your account security"
+            title={t('profile.options.privacySecurity.title')}
+            subtitle={t('profile.options.privacySecurity.subtitle')}
             onPress={() => {}}
           />
           <ProfileOption
             icon="document-text-outline"
-            title="Terms & Conditions"
-            subtitle="Read our terms of service"
+            title={t('profile.options.terms.title')}
+            subtitle={t('profile.options.terms.subtitle')}
             onPress={() => {}}
           />
           <ProfileOption
             icon="help-circle-outline"
-            title="Help & Support"
-            subtitle="Get help with your account"
+            title={t('profile.options.help.title')}
+            subtitle={t('profile.options.help.subtitle')}
             onPress={() => {}}
           />
           <ProfileOption
+            icon="language"
+            title={t('profile.sections.language')}
+            subtitle={selectedLanguageLabel}
+            onPress={() => setLanguageModalVisible(true)}
+          />
+          <ProfileOption
             icon="information-circle-outline"
-            title="About"
-            subtitle="App version 1.0.0"
+            title={t('profile.options.about.title')}
+            subtitle={t('profile.options.about.subtitle')}
             onPress={() => {}}
           />
         </Animated.View>
@@ -369,8 +413,8 @@ const ProfileScreen = () => {
         <Animated.View style={[styles.section, section3AnimatedStyle]}>
           <ProfileOption
             icon="log-out-outline"
-            title="Logout"
-            subtitle="Sign out of your account"
+            title={t('profile.logout.title')}
+            subtitle={t('profile.logout.subtitle')}
             onPress={handleLogout}
             danger
           />
@@ -381,25 +425,82 @@ const ProfileScreen = () => {
       <CustomModal
         modalVisible={logoutModalVisible}
         setModalVisible={setLogoutModalVisible}
-        title="Confirm Logout"
-        subtitle="Are you sure you want to logout from your account?"
+        title={t('profile.logout.confirmTitle')}
+        subtitle={t('profile.logout.confirmSubtitle')}
         closeIcon
         modalContentStyle={styles.logoutModalContent}
       >
         <View style={styles.logoutModalActions}>
           <Button
-            text="Cancel"
+            text={t('profile.logout.cancel')}
             onPress={() => setLogoutModalVisible(false)}
             secondry
             style={styles.logoutCancelButton}
             buttonTextStyle={styles.logoutCancelButtonText}
           />
           <Button
-            text="Logout"
+            text={t('profile.logout.confirm')}
             onPress={confirmLogout}
             style={styles.logoutConfirmButton}
             buttonTextStyle={styles.logoutConfirmButtonText}
           />
+        </View>
+      </CustomModal>
+
+      {/* Language Selection Modal */}
+      <CustomModal
+        modalVisible={languageModalVisible}
+        setModalVisible={setLanguageModalVisible}
+        title={t('profile.language.label')}
+        closeIcon
+        modalContentStyle={styles.languageModalContent}
+      >
+        <View style={styles.languageList}>
+          {languageOptions.map((item) => {
+            const isSelected = item.value === selectedLanguage;
+            return (
+              <TouchableOpacity
+                key={item.value}
+                style={[
+                  styles.optionItem,
+                  styles.languageOptionItem,
+                  isSelected && styles.languageOptionSelected,
+                ]}
+                onPress={() => handleLanguageChange(item)}
+                activeOpacity={0.8}
+              >
+                <View style={styles.optionLeft}>
+                  <View style={styles.optionIconContainer}>
+                    <Icon
+                      type="Ionicons"
+                      name="language"
+                      size={wp(5.5)}
+                      color={isSelected ? COLORS.primary : COLORS.gray}
+                    />
+                  </View>
+                  <View style={styles.optionTextContainer}>
+                    <CustomText
+                      text={item.label}
+                      textStyle={[
+                        styles.optionTitle,
+                        isSelected && styles.languageOptionTitleSelected,
+                      ]}
+                    />
+                  </View>
+                </View>
+                <View style={styles.optionRight}>
+                  {isSelected && (
+                    <Icon
+                      type="Ionicons"
+                      name="checkmark-circle"
+                      size={wp(5)}
+                      color={COLORS.primary}
+                    />
+                  )}
+                </View>
+              </TouchableOpacity>
+            );
+          })}
         </View>
       </CustomModal>
     </AppScreenContainer>

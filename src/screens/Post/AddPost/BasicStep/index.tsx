@@ -1,5 +1,6 @@
 import React from 'react';
 import { View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import { styles } from '../styles';
 import { AppInput, CustomText, Icon } from '../../../../components';
@@ -13,6 +14,7 @@ type Props = {
 };
 
 const BasicStep = ({ title, description, onChange }: Props) => {
+  const { t } = useTranslation();
   return (
     <View style={styles.stepCard}>
       <View style={styles.sectionHeader}>
@@ -24,18 +26,18 @@ const BasicStep = ({ title, description, onChange }: Props) => {
             color={COLORS.Accent}
           />
         </View>
-        <CustomText text="Basic Information" textStyle={styles.sectionTitle} />
+        <CustomText text={t('addPost.basic.sectionTitle')} textStyle={styles.sectionTitle} />
       </View>
       <AppInput
-        label="Apartment Title*"
-        placeholder="e.g. Sunny 2BR in Maadi"
+        label={t('addPost.basic.titleLabel')}
+        placeholder={t('addPost.basic.titlePlaceholder')}
         value={title}
         onChangeText={value => onChange('title', value)}
       />
       <View style={styles.inputSpacer} />
       <AppInput
-        label="Description"
-        placeholder="Describe your property..."
+        label={t('addPost.basic.descriptionLabel')}
+        placeholder={t('addPost.basic.descriptionPlaceholder')}
         multiline
         value={description}
         onChangeText={value => onChange('description', value)}

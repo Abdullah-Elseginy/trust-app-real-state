@@ -17,6 +17,7 @@ import Animated, {
   withDelay,
   withSequence,
 } from 'react-native-reanimated';
+import { useTranslation } from 'react-i18next';
 import {
   CaroselComponent,
   CustomText,
@@ -51,19 +52,19 @@ interface PostDetailsParams {
 }
 
 const PostDetailsScreen = () => {
+  const { t } = useTranslation();
   const route = useRoute();
   const params = route.params as PostDetailsParams;
 
   // Mock data if no params
   const postData = params?.post || {
     id: '1',
-    title: 'Luxury Apartment in Cairo',
-    price: '15,000 EGP',
-    location: 'Maadi, Cairo',
+    title: t('post.mock.title'),
+    price: t('post.mock.price'),
+    location: t('post.mock.location'),
     rooms: 3,
     size: '120 m²',
-    description:
-      'Beautiful modern apartment with stunning views. Fully furnished with high-end amenities. Located in a prime area with easy access to shopping centers and transportation.',
+    description: t('post.mock.description'),
     images: [
       'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&auto=format&fit=crop&w=2340&q=80',
       'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?ixlib=rb-4.0.3&auto=format&fit=crop&w=2340&q=80',
@@ -72,7 +73,7 @@ const PostDetailsScreen = () => {
     rating: 4.8,
     views: 1250,
     phone: '01234567890',
-    category: 'For Rent',
+    category: t('property.categories.forRent'),
   };
 
   const [isSaved, setIsSaved] = useState(false);
@@ -119,13 +120,13 @@ const PostDetailsScreen = () => {
             Linking.openURL(phoneUrl);
           } else {
             Alert.alert(
-              'Error',
-              'Phone calls are not supported on this device.',
+              t('common.error'),
+              t('post.alerts.phoneNotSupported'),
             );
           }
         })
         .catch(() => {
-          Alert.alert('Error', 'Unable to make phone call.');
+          Alert.alert(t('common.error'), t('post.alerts.unableToCall'));
         });
     }
   };
@@ -164,7 +165,10 @@ const PostDetailsScreen = () => {
         console.log('Share dismissed');
       }
     } catch (error: any) {
-      Alert.alert('Error', error.message || 'Unable to share post');
+      Alert.alert(
+        t('common.error'),
+        error.message || t('post.alerts.unableToShare')
+      );
     }
   };
 
@@ -197,7 +201,7 @@ const PostDetailsScreen = () => {
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       <Animated.View style={headerAnimatedStyle}>
-        <AppHeader title="Property Details" arrowBack />
+        <AppHeader title={t('post.detailsTitle')} arrowBack />
       </Animated.View>
 
       <ScrollView
@@ -255,7 +259,10 @@ const PostDetailsScreen = () => {
             <CustomText text={postData.title} textStyle={styles.title} />
             <CustomText text={postData.price} textStyle={styles.price} />
             <View style={styles.priceSubtext}>
-              <CustomText text="/month" textStyle={styles.priceSubtextStyle} />
+              <CustomText
+                text={t('common.perMonth')}
+                textStyle={styles.priceSubtextStyle}
+              />
             </View>
           </View>
 
@@ -285,7 +292,7 @@ const PostDetailsScreen = () => {
                 />
               </View>
               <CustomText
-                text={`${postData.rooms} Rooms`}
+                text={t('post.roomsLabel', { count: postData.rooms })}
                 textStyle={styles.statText}
               />
             </View>
@@ -310,7 +317,7 @@ const PostDetailsScreen = () => {
                 />
               </View>
               <CustomText
-                text={`${postData.views} Views`}
+                text={t('post.viewsLabel', { count: postData.views })}
                 textStyle={styles.statText}
               />
             </View>
@@ -335,7 +342,7 @@ const PostDetailsScreen = () => {
 
           {/* Description */}
           <View style={styles.descriptionSection}>
-            <CustomText text="Description" textStyle={styles.sectionTitle} />
+            <CustomText text={t('post.descriptionTitle')} textStyle={styles.sectionTitle} />
             <CustomText
               text={postData.description}
               textStyle={styles.descriptionText}
@@ -344,15 +351,15 @@ const PostDetailsScreen = () => {
 
           {/* Features */}
           <View style={styles.featuresSection}>
-            <CustomText text="Features" textStyle={styles.sectionTitle} />
+            <CustomText text={t('post.featuresTitle')} textStyle={styles.sectionTitle} />
             <View style={styles.featuresGrid}>
               {[
-                'Furnished',
-                'Parking',
-                'Elevator',
-                'Balcony',
-                'AC',
-                'WiFi',
+                t('post.features.furnished'),
+                t('post.features.parking'),
+                t('post.features.elevator'),
+                t('post.features.balcony'),
+                t('post.features.ac'),
+                t('post.features.wifi'),
               ].map((feature, index) => (
                 <View key={index} style={styles.featureItem}>
                   <Icon
@@ -371,7 +378,7 @@ const PostDetailsScreen = () => {
           {postData.phone && (
             <View style={styles.contactSection}>
               <CustomText
-                text="Contact Information"
+                text={t('post.contactInfoTitle')}
                 textStyle={styles.sectionTitle}
               />
               <View style={styles.contactRow}>
@@ -408,7 +415,7 @@ const PostDetailsScreen = () => {
           </TouchableOpacity>
         </Animated.View>
         <Button
-          text="Call Now"
+          text={t('post.callNow')}
           onPress={handleCall}
           style={styles.callButton}
           leftIcon={

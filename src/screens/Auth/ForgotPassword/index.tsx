@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
@@ -10,6 +10,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Formik } from 'formik';
 import * as Yup from 'yup';
 import { useNavigation } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
 
 import { styles } from './styles';
 import AppHeader from '../../../components/AppHeader';
@@ -18,20 +19,27 @@ import Button from '../../../components/Button';
 import CustomText from '../../../components/CustomText';
 import ScreenNames from '../../../navigations/ScreenNames';
 
-const ResetSchema = Yup.object().shape({
-  emailOrPhone: Yup.string()
-    .required('Email or phone number is required')
-    .test(
-      'email-or-phone',
-      'Enter a valid email or phone number',
-      (value) =>
-        !!value &&
-        (/^\S+@\S+\.\S+$/.test(value) || /^[0-9+()\s-]{8,}$/.test(value))
-    ),
-});
 
 const ForgotPasswordScreen = () => {
   const navigation = useNavigation<any>();
+  const { t } = useTranslation();
+
+  const resetSchema = useMemo(
+    () =>
+      Yup.object().shape({
+        emailOrPhone: Yup.string()
+          .required(t('validation.emailOrPhoneRequired'))
+          .test(
+            'email-or-phone',
+            t('validation.emailOrPhoneInvalid'),
+            (value) =>
+              !!value &&
+              (/^\S+@\S+\.\S+$/.test(value) ||
+                /^[0-9+()\s-]{8,}$/.test(value))
+          ),
+      }),
+    [t]
+  );
 
   return (
     <SafeAreaView style={styles.container}>
@@ -47,19 +55,13 @@ const ForgotPasswordScreen = () => {
           showsVerticalScrollIndicator={false}
         >
           <View style={styles.header}>
-            <CustomText
-              text="Let's get you back in"
-              textStyle={styles.title}
-            />
-            <CustomText
-              text="Enter the email or phone linked to your account and we'll send a reset link."
-              textStyle={styles.subtitle}
-            />
+            <CustomText text={t('auth.forgot.title')} textStyle={styles.title} />
+            <CustomText text={t('auth.forgot.subtitle')} textStyle={styles.subtitle} />
           </View>
 
           <Formik
             initialValues={{ emailOrPhone: '' }}
-            validationSchema={ResetSchema}
+            validationSchema={resetSchema}
             onSubmit={(_, { setSubmitting }) => {
               setSubmitting(true);
               setTimeout(() => {
@@ -77,8 +79,8 @@ const ForgotPasswordScreen = () => {
             }) => (
               <View style={styles.formCard}>
                 <AppInput
-                  label="Email or Phone"
-                  placeholder="name@email.com or +20 1xx xxx xxxx"
+                  label={t('auth.forgot.emailOrPhoneLabel')}
+                  placeholder={t('auth.forgot.emailOrPhonePlaceholder')}
                   value={values.emailOrPhone}
                   onChangeText={handleChange('emailOrPhone')}
                 />
@@ -90,7 +92,7 @@ const ForgotPasswordScreen = () => {
                 ) : null}
 
                 <Button
-                  text="Send Reset Link"
+                  text={t('auth.forgot.sendResetLink')}
                   onPress={() => handleSubmit()}
                   loading={isSubmitting}
                   style={styles.submitBtn}
@@ -103,8 +105,8 @@ const ForgotPasswordScreen = () => {
             style={styles.backToLogin}
             onPress={() => navigation.navigate(ScreenNames.Login)}
           >
-            <CustomText text="Remembered your password?" textStyle={styles.backText} />
-            <CustomText text=" Log in" textStyle={styles.backAction} />
+            <CustomText text={t('auth.forgot.remembered')} textStyle={styles.backText} />
+            <CustomText text={` ${t('auth.forgot.logInLink')}`} textStyle={styles.backAction} />
           </TouchableOpacity>
         </ScrollView>
       </KeyboardAvoidingView>

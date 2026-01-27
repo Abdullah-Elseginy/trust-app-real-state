@@ -7,6 +7,8 @@
  * - Redirect to app store if not installed
  */
 
+import i18n from '../i18n';
+
 export const DEEP_LINK_SCHEME = 'trustapp://';
 
 // Web domain for smart links - Replace with your actual domain
@@ -45,7 +47,12 @@ export const generateShareMessage = (
 ): string => {
   const smartLink = generateSmartLink(postId);
 
-  return `🏠 ${title}\n\n💰 ${price}\n📍 ${location}\n\n${smartLink}`;
+  return i18n.t('share.message', {
+    title,
+    price,
+    location,
+    link: smartLink,
+  });
 };
 
 /**
@@ -75,3 +82,5 @@ export const parsePostDeepLink = (url: string): string | null => {
     return null;
   }
 };
+
+

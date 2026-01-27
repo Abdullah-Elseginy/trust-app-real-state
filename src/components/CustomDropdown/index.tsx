@@ -8,6 +8,7 @@ import {
   TextInput,
   Pressable,
 } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
@@ -41,7 +42,7 @@ const CustomDropdown: React.FC<CustomDropdownProps> = ({
   data,
   value,
   onChange,
-  placeholder = 'Select an option',
+  placeholder,
   label,
   searchable = false,
   disabled = false,
@@ -49,6 +50,8 @@ const CustomDropdown: React.FC<CustomDropdownProps> = ({
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const { t } = useTranslation();
+  const placeholderText = placeholder || t('common.selectOption');
   
   const rotation = useSharedValue(0);
   const scale = useSharedValue(1);
@@ -156,7 +159,7 @@ const CustomDropdown: React.FC<CustomDropdownProps> = ({
                 !selectedItem && styles.placeholderText,
               ]}
             >
-              {selectedItem?.label || placeholder}
+              {selectedItem?.label || placeholderText}
             </Text>
           </View>
           
@@ -184,7 +187,7 @@ const CustomDropdown: React.FC<CustomDropdownProps> = ({
             <View >
               <View style={styles.modalHeader}>
                 <Text style={styles.modalTitle}>
-                  {label || 'Select an option'}
+                  {label || t('common.selectOption')}
                 </Text>
                 <TouchableOpacity onPress={handleClose} style={styles.closeButton}>
                   <Icon
@@ -206,7 +209,7 @@ const CustomDropdown: React.FC<CustomDropdownProps> = ({
                   />
                   <TextInput
                     style={styles.searchInput}
-                    placeholder="Search..."
+                    placeholder={t('common.searchShort')}
                     value={searchQuery}
                     onChangeText={setSearchQuery}
                     placeholderTextColor={COLORS.grayLight}
@@ -223,7 +226,9 @@ const CustomDropdown: React.FC<CustomDropdownProps> = ({
                 showsVerticalScrollIndicator={false}
                 ListEmptyComponent={() => (
                   <View style={styles.emptyContainer}>
-                    <Text style={styles.emptyText}>No options found</Text>
+                    <Text style={styles.emptyText}>
+                      {t('common.noOptionsFound')}
+                    </Text>
                   </View>
                 )}
               />

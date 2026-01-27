@@ -6,6 +6,7 @@ import {
   ScrollView,
   View,
 } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import { styles } from './styles';
 import {
@@ -24,43 +25,72 @@ import PaymentStep from './PaymentStep';
 import PricingStep from './PricingStep';
 import { ImageItem } from './types';
 
-const steps = [
-  { key: 'media', title: 'Photos', subtitle: 'Upload property images' },
-  { key: 'basic', title: 'Basics', subtitle: 'Title and description' },
-  { key: 'pricing', title: 'Pricing', subtitle: 'Price and listing type' },
-  { key: 'details', title: 'Details', subtitle: 'Rooms and size' },
-  { key: 'contact', title: 'Contact', subtitle: 'Phone and location' },
-  { key: 'payment', title: 'Payment', subtitle: 'Choose publish method' },
-];
-
-const categoryData = [
-  {
-    label: 'For Rent',
-    value: 'rent',
-    icon: 'home-city',
-    iconType: 'MaterialCommunityIcons',
-  },
-  {
-    label: 'Daily Rent',
-    value: 'daily',
-    icon: 'calendar-today',
-    iconType: 'MaterialCommunityIcons',
-  },
-  {
-    label: 'Monthly Rent',
-    value: 'monthly',
-    icon: 'calendar-month',
-    iconType: 'MaterialCommunityIcons',
-  },
-  {
-    label: 'For Sale',
-    value: 'sale',
-    icon: 'currency-usd',
-    iconType: 'MaterialCommunityIcons',
-  },
-];
-
 const AddPostScreen = ({ navigation }: any) => {
+  const { t } = useTranslation();
+  const steps = useMemo(
+    () => [
+      {
+        key: 'media',
+        title: t('addPost.steps.media.title'),
+        subtitle: t('addPost.steps.media.subtitle'),
+      },
+      {
+        key: 'basic',
+        title: t('addPost.steps.basic.title'),
+        subtitle: t('addPost.steps.basic.subtitle'),
+      },
+      {
+        key: 'pricing',
+        title: t('addPost.steps.pricing.title'),
+        subtitle: t('addPost.steps.pricing.subtitle'),
+      },
+      {
+        key: 'details',
+        title: t('addPost.steps.details.title'),
+        subtitle: t('addPost.steps.details.subtitle'),
+      },
+      {
+        key: 'contact',
+        title: t('addPost.steps.contact.title'),
+        subtitle: t('addPost.steps.contact.subtitle'),
+      },
+      {
+        key: 'payment',
+        title: t('addPost.steps.payment.title'),
+        subtitle: t('addPost.steps.payment.subtitle'),
+      },
+    ],
+    [t]
+  );
+  const categoryData = useMemo(
+    () => [
+      {
+        label: t('property.categories.forRent'),
+        value: 'rent',
+        icon: 'home-city',
+        iconType: 'MaterialCommunityIcons',
+      },
+      {
+        label: t('property.categories.dailyRent'),
+        value: 'daily',
+        icon: 'calendar-today',
+        iconType: 'MaterialCommunityIcons',
+      },
+      {
+        label: t('property.categories.monthlyRent'),
+        value: 'monthly',
+        icon: 'calendar-month',
+        iconType: 'MaterialCommunityIcons',
+      },
+      {
+        label: t('property.categories.forSale'),
+        value: 'sale',
+        icon: 'currency-usd',
+        iconType: 'MaterialCommunityIcons',
+      },
+    ],
+    [t]
+  );
   const [formData, setFormData] = useState({
     title: '',
     description: '',
@@ -89,22 +119,22 @@ const AddPostScreen = ({ navigation }: any) => {
     const baseOptions = [
       {
         id: 'card',
-        title: 'Card Payment',
-        subtitle: 'Visa, MasterCard',
+        title: t('addPost.payment.options.card.title'),
+        subtitle: t('addPost.payment.options.card.subtitle'),
         icon: 'card-outline',
         iconType: 'Ionicons',
       },
       {
         id: 'wallet',
-        title: 'Wallet',
-        subtitle: 'Pay from in-app wallet',
+        title: t('addPost.payment.options.wallet.title'),
+        subtitle: t('addPost.payment.options.wallet.subtitle'),
         icon: 'wallet-outline',
         iconType: 'Ionicons',
       },
       {
         id: 'cash',
-        title: 'Cash on Review',
-        subtitle: 'Pay after approval',
+        title: t('addPost.payment.options.cash.title'),
+        subtitle: t('addPost.payment.options.cash.subtitle'),
         icon: 'cash-outline',
         iconType: 'Ionicons',
       },
@@ -114,8 +144,10 @@ const AddPostScreen = ({ navigation }: any) => {
       return [
         {
           id: 'free',
-          title: 'Use Free Post',
-          subtitle: `${freePostsLeft} free posts left`,
+          title: t('addPost.payment.options.free.title'),
+          subtitle: t('addPost.payment.options.free.subtitle', {
+            count: freePostsLeft,
+          }),
           icon: 'gift-outline',
           iconType: 'Ionicons',
         },
@@ -124,20 +156,23 @@ const AddPostScreen = ({ navigation }: any) => {
     }
 
     return baseOptions;
-  }, [freePostsLeft]);
+  }, [freePostsLeft, t]);
 
   const handleInputChange = (field: string, value: string) => {
     setFormData({ ...formData, [field]: value });
   };
 
-  const stepErrors = [
-    'Add at least one photo to continue.',
-    'Enter a title for your listing.',
-    'Add price and select a category.',
-    'Enter rooms and size.',
-    'Enter phone and location.',
-    'Select a payment method.',
-  ];
+  const stepErrors = useMemo(
+    () => [
+      t('addPost.stepErrors.media'),
+      t('addPost.stepErrors.basic'),
+      t('addPost.stepErrors.pricing'),
+      t('addPost.stepErrors.details'),
+      t('addPost.stepErrors.contact'),
+      t('addPost.stepErrors.payment'),
+    ],
+    [t]
+  );
 
   const isStepComplete = (stepIndex: number) => {
     switch (stepIndex) {
@@ -173,7 +208,7 @@ const AddPostScreen = ({ navigation }: any) => {
 
   const goNext = () => {
     if (!isStepValid) {
-      Alert.alert('Complete this step', stepErrors[currentStep]);
+      Alert.alert(t('addPost.alerts.completeStepTitle'), stepErrors[currentStep]);
       return;
     }
 
@@ -196,21 +231,30 @@ const AddPostScreen = ({ navigation }: any) => {
   const validateAll = () => {
     if (!formData.title || !formData.price || !formData.category) {
       Alert.alert(
-        'Missing Fields',
-        'Please fill in Title, Price, and Category.',
+        t('addPost.alerts.missingFieldsTitle'),
+        t('addPost.alerts.missingTitlePriceCategory'),
       );
       return false;
     }
     if (!formData.rooms || !formData.size) {
-      Alert.alert('Missing Fields', 'Please add rooms and size.');
+      Alert.alert(
+        t('addPost.alerts.missingFieldsTitle'),
+        t('addPost.alerts.missingRoomsSize'),
+      );
       return false;
     }
     if (!formData.phone || !formData.location) {
-      Alert.alert('Missing Fields', 'Please add phone and location.');
+      Alert.alert(
+        t('addPost.alerts.missingFieldsTitle'),
+        t('addPost.alerts.missingPhoneLocation'),
+      );
       return false;
     }
     if (images.length === 0) {
-      Alert.alert('No Photos', 'Please add at least one photo.');
+      Alert.alert(
+        t('addPost.alerts.noPhotosTitle'),
+        t('addPost.alerts.noPhotosMessage'),
+      );
       return false;
     }
     return true;
@@ -233,7 +277,10 @@ const AddPostScreen = ({ navigation }: any) => {
     }
 
     if (!paymentMethod) {
-      Alert.alert('Payment Required', 'Please select a payment method.');
+      Alert.alert(
+        t('addPost.alerts.paymentRequiredTitle'),
+        t('addPost.alerts.paymentRequiredMessage'),
+      );
       return;
     }
 
@@ -242,10 +289,12 @@ const AddPostScreen = ({ navigation }: any) => {
       setLoading(false);
       const usingFree = freePostsLeft > 0 && paymentMethod === 'free';
       setPublishCopy({
-        title: usingFree ? 'Post Published' : 'Post Submitted',
+        title: usingFree
+          ? t('addPost.publish.publishedTitle')
+          : t('addPost.publish.submittedTitle'),
         message: usingFree
-          ? 'Post published using your free posting credit.'
-          : 'Post submitted. Payment will be processed.',
+          ? t('addPost.publish.publishedMessage')
+          : t('addPost.publish.submittedMessage'),
       });
       setPublishModalVisible(true);
     }, 1200);
@@ -289,17 +338,23 @@ const AddPostScreen = ({ navigation }: any) => {
           />
         );
       case 5:
-        return (
-          <PaymentStep
-            title={formData.title}
-            category={formData.category}
-            price={formData.price}
-            imagesCount={images.length}
-            paymentOptions={paymentOptions}
-            paymentMethod={paymentMethod}
-            onSelectPayment={setPaymentMethod}
-          />
-        );
+        {
+          const categoryLabel =
+            categoryData.find((option) => option.value === formData.category)
+              ?.label || '';
+          return (
+            <PaymentStep
+              title={formData.title}
+              category={formData.category}
+              categoryLabel={categoryLabel}
+              price={formData.price}
+              imagesCount={images.length}
+              paymentOptions={paymentOptions}
+              paymentMethod={paymentMethod}
+              onSelectPayment={setPaymentMethod}
+            />
+          );
+        }
       default:
         return null;
     }
@@ -307,7 +362,7 @@ const AddPostScreen = ({ navigation }: any) => {
 
   return (
     <AppScreenContainer style={styles.container}>
-      <AppHeader title="Create New Post" arrowBack onLeftIconPress={goBack} />
+      <AppHeader title={t('addPost.title')} arrowBack onLeftIconPress={goBack} />
 
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -329,14 +384,22 @@ const AddPostScreen = ({ navigation }: any) => {
 
           <View style={styles.stepActions}>
             <Button
-              text={currentStep === 0 ? 'Cancel' : 'Back'}
+              text={
+                currentStep === 0
+                  ? t('addPost.buttons.cancel')
+                  : t('addPost.buttons.back')
+              }
               onPress={goBack}
               secondry
               style={[styles.stepButton, styles.stepButtonSecondary]}
               buttonTextStyle={styles.stepButtonSecondaryText}
             />
             <Button
-              text={currentStep === steps.length - 1 ? 'Publish' : 'Next'}
+              text={
+                currentStep === steps.length - 1
+                  ? t('addPost.buttons.publish')
+                  : t('addPost.buttons.next')
+              }
               onPress={goNext}
               loading={loading}
               style={[styles.stepButton, styles.stepButtonPrimary]}
@@ -358,7 +421,7 @@ const AddPostScreen = ({ navigation }: any) => {
       >
         <View style={styles.publishModalActions}>
           <Button
-            text="Done"
+            text={t('addPost.buttons.done')}
             onPress={handlePublishDone}
             style={styles.publishModalButton}
           />

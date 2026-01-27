@@ -1,5 +1,6 @@
 import React from 'react';
 import { View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import { styles } from '../styles';
 import { AppInput, CustomDropdown, CustomText, Icon } from '../../../../components';
@@ -21,6 +22,7 @@ type Props = {
 };
 
 const PricingStep = ({ price, category, categoryOptions, onChange }: Props) => {
+  const { t } = useTranslation();
   return (
     <View style={styles.stepCard}>
       <View style={styles.sectionHeader}>
@@ -32,11 +34,11 @@ const PricingStep = ({ price, category, categoryOptions, onChange }: Props) => {
             color={COLORS.Accent}
           />
         </View>
-        <CustomText text="Pricing & Type" textStyle={styles.sectionTitle} />
+        <CustomText text={t('addPost.pricing.sectionTitle')} textStyle={styles.sectionTitle} />
       </View>
       <AppInput
-        label="Price (EGP)*"
-        placeholder="5000"
+        label={t('addPost.pricing.priceLabel')}
+        placeholder={t('addPost.pricing.pricePlaceholder')}
         keyboardType="numeric"
         value={price}
         onChangeText={value => onChange('price', value)}
@@ -51,11 +53,11 @@ const PricingStep = ({ price, category, categoryOptions, onChange }: Props) => {
       />
       <View style={styles.inputSpacer} />
       <CustomDropdown
-        label="Category*"
+        label={t('addPost.pricing.categoryLabel')}
         data={categoryOptions}
         value={category}
         onChange={item => onChange('category', item.value)}
-        placeholder="Select property type"
+        placeholder={t('addPost.pricing.categoryPlaceholder')}
       />
     </View>
   );

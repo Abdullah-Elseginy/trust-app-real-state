@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { View, TouchableOpacity, Text } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
@@ -35,6 +36,7 @@ const AppartCard = ({
   onPress,
   onSave
 }: AppartCardProps) => {
+  const { t } = useTranslation();
   // Persistent animation values - won't disappear after animation
   const cardScale = useSharedValue(1);
   const saveButtonScale = useSharedValue(1);
@@ -142,7 +144,7 @@ const AppartCard = ({
         <View style={styles.footerRow}>
           <View style={styles.priceContainer}>
             <CustomText text={price} textStyle={styles.priceText} />
-            <Text style={styles.perMonthText}>/month</Text>
+            <Text style={styles.perMonthText}>{t('common.perMonth')}</Text>
           </View>
 
           <View style={styles.statsRow}>

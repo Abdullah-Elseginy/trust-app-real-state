@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import LottieView from 'lottie-react-native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { ParamListBase } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
 
 import { SplashBackground } from '../../assets';
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/Dimensions';
@@ -16,6 +17,7 @@ type Props = {
 };
 
 const SplashScreen = ({ navigation }: Props) => {
+  const { t } = useTranslation();
   useEffect(() => {
     const timer = setTimeout(() => {
       navigation.replace(ScreenNames.Onboarding);
@@ -66,17 +68,17 @@ const SplashScreen = ({ navigation }: Props) => {
           </View>
         </View>
 
-        <View style={styles.taglineCard}>
-          <CustomText text="TRUST" textStyle={styles.text} />
-          <CustomText
-            text="Modern apartments and real estate, curated for you."
-            textStyle={styles.subtitle}
-          />
-        </View>
+      <View style={styles.taglineCard}>
+        <CustomText text={t('common.appName')} textStyle={styles.text} />
+        <CustomText
+          text={t('splash.tagline')}
+          textStyle={styles.subtitle}
+        />
+      </View>
       </View>
 
       <View style={styles.bottomHint}>
-        <CustomText text="Finding your next home..." textStyle={styles.hintText} />
+        <CustomText text={t('splash.hint')} textStyle={styles.hintText} />
       </View>
     </SafeAreaView>
   );

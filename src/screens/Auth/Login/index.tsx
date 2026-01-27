@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import {
   View,
   TouchableOpacity,
@@ -10,6 +10,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { Formik } from 'formik';
 import * as Yup from 'yup';
+import { useTranslation } from 'react-i18next';
 
 import { styles } from './styles';
 import AppInput from '../../../components/AppInput';
@@ -17,17 +18,22 @@ import Button from '../../../components/Button';
 import CustomText from '../../../components/CustomText';
 import ScreenNames from '../../../navigations/ScreenNames';
 
-const LoginSchema = Yup.object().shape({
-  email: Yup.string()
-    .email('Enter a valid email')
-    .required('Email is required'),
-  password: Yup.string()
-    .min(6, 'Password must be at least 6 characters')
-    .required('Password is required'),
-});
-
 const LoginScreen = () => {
   const navigation = useNavigation<any>();
+  const { t } = useTranslation();
+
+  const loginSchema = useMemo(
+    () =>
+      Yup.object().shape({
+        email: Yup.string()
+          .email(t('validation.emailInvalid'))
+          .required(t('validation.emailRequired')),
+        password: Yup.string()
+          .min(6, t('validation.passwordMin'))
+          .required(t('validation.passwordRequired')),
+      }),
+    [t]
+  );
 
   return (
     <SafeAreaView style={styles.container}>
@@ -42,16 +48,16 @@ const LoginScreen = () => {
           showsVerticalScrollIndicator={false}
         >
           <View style={styles.header}>
-            <CustomText text="Welcome Back" textStyle={styles.title} />
+            <CustomText text={t('auth.login.title')} textStyle={styles.title} />
             <CustomText
-              text="Sign in to continue exploring listings and saved homes"
+              text={t('auth.login.subtitle')}
               textStyle={styles.subtitle}
             />
           </View>
 
           <Formik
             initialValues={{ email: '', password: '' }}
-            validationSchema={LoginSchema}
+            validationSchema={loginSchema}
             onSubmit={(_, { setSubmitting }) => {
               setSubmitting(true);
               setTimeout(() => {
@@ -71,8 +77,8 @@ const LoginScreen = () => {
               <View style={styles.formCard}>
                 <View style={styles.fieldGroup}>
                   <AppInput
-                    label="Email Address"
-                    placeholder="name@example.com"
+                    label={t('auth.login.emailLabel')}
+                    placeholder={t('auth.login.emailPlaceholder')}
                     value={values.email}
                     onChangeText={handleChange('email')}
                     keyboardType="email-address"
@@ -87,8 +93,8 @@ const LoginScreen = () => {
 
                 <View style={styles.fieldGroup}>
                   <AppInput
-                    label="Password"
-                    placeholder="Your password"
+                    label={t('auth.login.passwordLabel')}
+                    placeholder={t('auth.login.passwordPlaceholder')}
                     value={values.password}
                     onChangeText={handleChange('password')}
                     secureTextEntry
@@ -108,13 +114,13 @@ const LoginScreen = () => {
                   }
                 >
                   <CustomText
-                    text="Forgot Password?"
+                    text={t('auth.login.forgotPassword')}
                     textStyle={styles.forgotPassText}
                   />
                 </TouchableOpacity>
 
                 <Button
-                  text="Login"
+                  text={t('auth.login.loginButton')}
                   onPress={() => handleSubmit()}
                   loading={isSubmitting}
                   style={styles.loginBtn}
@@ -125,13 +131,13 @@ const LoginScreen = () => {
 
           <View style={styles.footer}>
             <CustomText
-              text="Don't have an account? "
+              text={`${t('auth.login.noAccount')} `}
               textStyle={styles.footerText}
             />
             <TouchableOpacity
               onPress={() => navigation.navigate(ScreenNames.Signup)}
             >
-              <CustomText text="Sign Up" textStyle={styles.signupText} />
+              <CustomText text={t('auth.login.signUpLink')} textStyle={styles.signupText} />
             </TouchableOpacity>
           </View>
         </ScrollView>

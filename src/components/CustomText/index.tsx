@@ -1,5 +1,6 @@
 import {StyleProp, Text, TextStyle} from 'react-native';
 import React, {useState} from 'react';
+import {useTranslation} from 'react-i18next';
 import {styles} from './styles';
 import {COLORS} from '../../constants';
 
@@ -26,6 +27,9 @@ const CustomText = ({
   maxLength,
 }: Props) => {
   const [isExpanded, setIsExpanded] = useState(false);
+  const {t} = useTranslation();
+  const readMoreLabel = t('common.readMore');
+  const readLessLabel = t('common.readLess');
 
   const toggleText = () => {
     setIsExpanded(!isExpanded);
@@ -43,7 +47,7 @@ const CustomText = ({
           </Text>
           <Text onPress={toggleText}>
             <Text style={{color: COLORS.primary}}>
-              {isExpanded ? ' Read Less' : ' Read More'}
+              {isExpanded ? ` ${readLessLabel}` : ` ${readMoreLabel}`}
             </Text>
           </Text>
         </Text>

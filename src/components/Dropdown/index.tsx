@@ -6,6 +6,7 @@ import {
   ViewStyle,
 } from 'react-native';
 import React from 'react';
+import {useTranslation} from 'react-i18next';
 import {
   Dropdown as DropDwenPicker,
   MultiSelect,
@@ -53,6 +54,7 @@ const Dropdown = ({
 }: Props) => {
   const itemHeight = 40; // Height of each item
   const dropdownHeight = list.length * itemHeight; // Total height of dropdown
+  const {t} = useTranslation();
 
   return (
     <View>
@@ -75,7 +77,7 @@ const Dropdown = ({
           ]}
           selectedTextStyle={[styles.selectedTextStyle, selectedTextStyle]}
           itemContainerStyle={styles.itemContainerStyle}
-          searchPlaceholder="Search.."
+          searchPlaceholder={t('common.searchShort')}
           searchPlaceholderTextColor={COLORS.black}
           inputSearchStyle={styles.inputSearchStyle}
           dropdownPosition="bottom"
@@ -107,7 +109,7 @@ const Dropdown = ({
           ]}
           selectedTextStyle={[styles.selectedTextStyle, selectedTextStyle]}
           itemContainerStyle={styles.itemContainerStyle}
-          searchPlaceholder="Search.."
+          searchPlaceholder={t('common.searchShort')}
           searchPlaceholderTextColor={COLORS.black}
           dropdownPosition="bottom"
           activeColor={COLORS.primaryMoreLight}

@@ -1,5 +1,6 @@
 import React from 'react';
 import { TouchableOpacity, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import { styles } from '../styles';
 import { CustomText, Icon } from '../../../../components';
@@ -17,6 +18,7 @@ type PaymentOption = {
 type Props = {
   title: string;
   category: string;
+  categoryLabel?: string;
   price: string;
   imagesCount: number;
   paymentOptions: PaymentOption[];
@@ -27,12 +29,14 @@ type Props = {
 const PaymentStep = ({
   title,
   category,
+  categoryLabel,
   price,
   imagesCount,
   paymentOptions,
   paymentMethod,
   onSelectPayment,
 }: Props) => {
+  const { t } = useTranslation();
   return (
     <View style={styles.stepCard}>
       <View style={styles.sectionHeader}>
@@ -44,27 +48,39 @@ const PaymentStep = ({
             color={COLORS.Accent}
           />
         </View>
-        <CustomText text="Payment & Publish" textStyle={styles.sectionTitle} />
+        <CustomText text={t('addPost.payment.sectionTitle')} textStyle={styles.sectionTitle} />
       </View>
 
       <View style={styles.summaryCard}>
         <View style={styles.summaryRow}>
-          <CustomText text="Listing" textStyle={styles.summaryLabel} />
-          <CustomText text={title || 'Untitled'} textStyle={styles.summaryValue} />
-        </View>
-        <View style={styles.summaryRow}>
-          <CustomText text="Category" textStyle={styles.summaryLabel} />
-          <CustomText text={category || '-'} textStyle={styles.summaryValue} />
-        </View>
-        <View style={styles.summaryRow}>
-          <CustomText text="Price" textStyle={styles.summaryLabel} />
+          <CustomText text={t('addPost.payment.summary.listing')} textStyle={styles.summaryLabel} />
           <CustomText
-            text={price ? `${price} EGP` : '-'}
+            text={title || t('addPost.payment.summary.untitled')}
             textStyle={styles.summaryValue}
           />
         </View>
         <View style={styles.summaryRow}>
-          <CustomText text="Photos" textStyle={styles.summaryLabel} />
+          <CustomText text={t('addPost.payment.summary.category')} textStyle={styles.summaryLabel} />
+          <CustomText
+            text={
+              categoryLabel ||
+              category ||
+              t('addPost.payment.summary.emptyValue')
+            }
+            textStyle={styles.summaryValue}
+          />
+        </View>
+        <View style={styles.summaryRow}>
+          <CustomText text={t('addPost.payment.summary.price')} textStyle={styles.summaryLabel} />
+          <CustomText
+            text={
+              price ? `${price} EGP` : t('addPost.payment.summary.emptyValue')
+            }
+            textStyle={styles.summaryValue}
+          />
+        </View>
+        <View style={styles.summaryRow}>
+          <CustomText text={t('addPost.payment.summary.photos')} textStyle={styles.summaryLabel} />
           <CustomText text={`${imagesCount}`} textStyle={styles.summaryValue} />
         </View>
       </View>

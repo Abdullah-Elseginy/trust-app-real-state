@@ -8,6 +8,7 @@ import {
   TouchableOpacity,
   View,
   ViewStyle,
+  I18nManager,
 } from 'react-native';
 import React from 'react';
 import {styles} from './styles';
@@ -69,6 +70,7 @@ const AppInput = ({
   minLength,
   inputLength,
 }: Props) => {
+  const isRTL = I18nManager.isRTL;
   const DelateItem = (index: number) => {
     const newData = [...Flatdata];
     const [deletedItem] = newData.splice(index, 1);
@@ -116,7 +118,14 @@ const AppInput = ({
           placeholderTextColor={
             placeholderTextColor ? placeholderTextColor : COLORS.grayLight
           }
-          style={[styles.input, inputstyle]}
+          style={[
+            styles.input,
+            inputstyle,
+            {
+              textAlign: isRTL ? 'right' : 'left',
+              writingDirection: isRTL ? 'rtl' : 'ltr',
+            },
+          ]}
           placeholder={placeholder}
           value={value}
           multiline={multiline}

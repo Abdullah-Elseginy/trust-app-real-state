@@ -1,5 +1,6 @@
 import React from 'react';
 import { View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import { styles } from '../styles';
 import { AppInput, CustomText, Icon } from '../../../../components';
@@ -13,6 +14,7 @@ type Props = {
 };
 
 const ContactStep = ({ phone, location, onChange }: Props) => {
+  const { t } = useTranslation();
   return (
     <View style={styles.stepCard}>
       <View style={styles.sectionHeader}>
@@ -24,11 +26,11 @@ const ContactStep = ({ phone, location, onChange }: Props) => {
             color={COLORS.Accent}
           />
         </View>
-        <CustomText text="Contact & Location" textStyle={styles.sectionTitle} />
+        <CustomText text={t('addPost.contact.sectionTitle')} textStyle={styles.sectionTitle} />
       </View>
       <AppInput
-        label="Phone Number*"
-        placeholder="01xxxxxxxxx"
+        label={t('addPost.contact.phoneLabel')}
+        placeholder={t('addPost.contact.phonePlaceholder')}
         keyboardType="phone-pad"
         value={phone}
         onChangeText={value => onChange('phone', value)}
@@ -43,8 +45,8 @@ const ContactStep = ({ phone, location, onChange }: Props) => {
       />
       <View style={styles.inputSpacer} />
       <AppInput
-        label="Location*"
-        placeholder="Address or Google Maps link"
+        label={t('addPost.contact.locationLabel')}
+        placeholder={t('addPost.contact.locationPlaceholder')}
         value={location}
         onChangeText={value => onChange('location', value)}
         leftIcon={

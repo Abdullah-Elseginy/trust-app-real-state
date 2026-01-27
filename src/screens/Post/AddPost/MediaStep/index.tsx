@@ -1,5 +1,6 @@
 import React from 'react';
 import { View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import { styles } from '../styles';
 import { CustomText, Icon, ImageUploader } from '../../../../components';
@@ -13,6 +14,7 @@ type Props = {
 };
 
 const MediaStep = ({ images, onImagesChange }: Props) => {
+  const { t } = useTranslation();
   return (
     <View style={styles.stepCard}>
       <View style={styles.sectionHeader}>
@@ -24,7 +26,7 @@ const MediaStep = ({ images, onImagesChange }: Props) => {
             color={COLORS.Accent}
           />
         </View>
-        <CustomText text="Property Photos" textStyle={styles.sectionTitle} />
+        <CustomText text={t('addPost.media.sectionTitle')} textStyle={styles.sectionTitle} />
       </View>
       <ImageUploader images={images} onImagesChange={onImagesChange} maxImages={10} />
       {images.length === 0 && (
@@ -36,7 +38,7 @@ const MediaStep = ({ images, onImagesChange }: Props) => {
             color={COLORS.gray}
           />
           <CustomText
-            text="Add at least one photo to showcase your property"
+            text={t('addPost.media.hint')}
             textStyle={styles.hintText}
           />
         </View>

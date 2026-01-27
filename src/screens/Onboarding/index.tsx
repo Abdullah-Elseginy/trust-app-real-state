@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
 
 import { styles } from './styles';
 import { Button, CustomText } from '../../components';
@@ -20,28 +21,14 @@ import { COLORS } from '../../constants';
 const { width: CARD_WIDTH } = Dimensions.get('window');
 
 const slides = [
-  {
-    key: 'discover',
-    title: 'Discover places that fit you',
-    subtitle: 'Explore verified apartments with clear pricing and real photos.',
-    image: Im1,
-  },
-  {
-    key: 'save',
-    title: 'Save, compare, and decide',
-    subtitle: 'Shortlist the best options and share them with family.',
-    image: Im2,
-  },
-  {
-    key: 'list',
-    title: 'List in minutes',
-    subtitle: 'Owners can publish listings fast and reach real renters.',
-    image: Im3,
-  },
+  { key: 'discover', image: Im1 },
+  { key: 'save', image: Im2 },
+  { key: 'list', image: Im3 },
 ];
 
 const OnboardingScreen = () => {
   const navigation = useNavigation<any>();
+  const { t } = useTranslation();
   const flatListRef = useRef<FlatList>(null);
   const scrollX = useRef(new Animated.Value(0)).current;
   const [activeIndex, setActiveIndex] = useState(0);
@@ -69,9 +56,9 @@ const OnboardingScreen = () => {
       <StatusBar barStyle="dark-content" />
 
       <View style={styles.headerRow}>
-        <CustomText text="TRUST" textStyle={styles.brandText} />
+        <CustomText text={t('common.appName')} textStyle={styles.brandText} />
         <TouchableOpacity onPress={handleSkip} activeOpacity={0.7}>
-          <CustomText text="Skip" textStyle={styles.skipText} />
+          <CustomText text={t('common.skip')} textStyle={styles.skipText} />
         </TouchableOpacity>
       </View>
 
@@ -108,14 +95,23 @@ const OnboardingScreen = () => {
           return (
             <Animated.View style={[styles.slide, { opacity }]}>
               <CustomText
-                text={`Step ${index + 1} of ${slides.length}`}
+                text={t('onboarding.step', {
+                  current: index + 1,
+                  total: slides.length,
+                })}
                 textStyle={styles.stepBadge}
               />
               <Animated.View style={[styles.imageCard, { transform: [{ scale }] }]}>
                 <Image source={item.image} style={styles.image} resizeMode="cover" />
               </Animated.View>
-              <CustomText text={item.title} textStyle={styles.title} />
-              <CustomText text={item.subtitle} textStyle={styles.subtitle} />
+              <CustomText
+                text={t(`onboarding.slides.${item.key}.title`)}
+                textStyle={styles.title}
+              />
+              <CustomText
+                text={t(`onboarding.slides.${item.key}.subtitle`)}
+                textStyle={styles.subtitle}
+              />
             </Animated.View>
           );
         }}
@@ -143,7 +139,7 @@ const OnboardingScreen = () => {
 
         <View style={styles.actionsRow}>
           <Button
-            text="Back"
+            text={t('common.back')}
             onPress={() => flatListRef.current?.scrollToIndex({ index: activeIndex - 1 })}
             secondry
             isDisapled={activeIndex === 0}
@@ -153,7 +149,11 @@ const OnboardingScreen = () => {
             buttonTextStyle={styles.secondaryButtonText}
           />
           <Button
-            text={activeIndex === slides.length - 1 ? 'Get Started' : 'Next'}
+            text={
+              activeIndex === slides.length - 1
+                ? t('onboarding.getStarted')
+                : t('common.next')
+            }
             onPress={handleNext}
             style={styles.primaryButton}
           />

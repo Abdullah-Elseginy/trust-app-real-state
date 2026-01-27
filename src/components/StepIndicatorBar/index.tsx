@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
 import StepIndicator from 'react-native-step-indicator';
+import { useTranslation } from 'react-i18next';
 
 import { COLORS } from '../../constants/COLORS';
 import { FONTS } from '../../constants/Fonts';
@@ -49,11 +50,15 @@ const StepIndicatorBar = ({
   progressPercent,
   containerStyle,
 }: Props) => {
+  const { t } = useTranslation();
   return (
     <View style={[styles.container, containerStyle]}>
       <View style={styles.metaRow}>
         <CustomText
-          text={`Step ${currentStep + 1} of ${steps.length}`}
+          text={t('common.stepIndicator', {
+            current: currentStep + 1,
+            total: steps.length,
+          })}
           textStyle={styles.metaText}
         />
         <CustomText

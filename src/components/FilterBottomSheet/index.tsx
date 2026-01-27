@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { View, ScrollView, TouchableOpacity } from 'react-native';
 import Animated, {
   useSharedValue,
@@ -6,6 +6,7 @@ import Animated, {
   withSpring,
   withTiming,
 } from 'react-native-reanimated';
+import { useTranslation } from 'react-i18next';
 import CustomText from '../CustomText';
 import CustomDropdown from '../CustomDropdown';
 import AppInput from '../AppInput';
@@ -28,65 +29,13 @@ interface FilterBottomSheetProps {
   onReset: () => void;
 }
 
-// Mock data for Egypt
-const GOVERNATES = [
-  { label: 'Cairo', value: 'cairo' },
-  { label: 'Alexandria', value: 'alexandria' },
-  { label: 'Giza', value: 'giza' },
-  { label: 'Shubra El Kheima', value: 'shubra' },
-  { label: 'Port Said', value: 'port-said' },
-  { label: 'Suez', value: 'suez' },
-  { label: 'Luxor', value: 'luxor' },
-  { label: 'Aswan', value: 'aswan' },
-  { label: 'Mansoura', value: 'mansoura' },
-  { label: 'Tanta', value: 'tanta' },
-  { label: 'Ismailia', value: 'ismailia' },
-  { label: 'Damietta', value: 'damietta' },
-];
-
-const CITIES: { [key: string]: Array<{ label: string; value: string }> } = {
-  cairo: [
-    { label: 'Maadi', value: 'maadi' },
-    { label: 'Zamalek', value: 'zamalek' },
-    { label: 'Nasr City', value: 'nasr-city' },
-    { label: 'New Cairo', value: 'new-cairo' },
-    { label: 'Heliopolis', value: 'heliopolis' },
-    { label: '6th October', value: '6th-october' },
-    { label: 'Dokki', value: 'dokki' },
-    { label: 'Garden City', value: 'garden-city' },
-  ],
-  alexandria: [
-    { label: 'Sidi Bishr', value: 'sidi-bishr' },
-    { label: 'Stanley', value: 'stanley' },
-    { label: 'Gleem', value: 'gleem' },
-    { label: 'Smouha', value: 'smouha' },
-    { label: 'Miami', value: 'miami' },
-  ],
-  giza: [
-    { label: 'Mohandessin', value: 'mohandessin' },
-    { label: 'Agouza', value: 'agouza' },
-    { label: 'Haram', value: 'haram' },
-    { label: 'Faisal', value: 'faisal' },
-  ],
-  default: [
-    { label: 'City Center', value: 'center' },
-    { label: 'Downtown', value: 'downtown' },
-  ],
-};
-
-const REGIONS = [
-  { label: 'Urban', value: 'urban' },
-  { label: 'Suburban', value: 'suburban' },
-  { label: 'Countryside', value: 'countryside' },
-  { label: 'Coastal', value: 'coastal' },
-];
-
 const FilterBottomSheet: React.FC<FilterBottomSheetProps> = ({
   onApply,
   onReset,
 }) => {
+  const { t } = useTranslation();
   const [filters, setFilters] = useState<FilterData>({
-    country: 'Egypt',
+    country: 'egypt',
     governate: '',
     city: '',
     region: '',
@@ -96,6 +45,67 @@ const FilterBottomSheet: React.FC<FilterBottomSheetProps> = ({
   const [availableCities, setAvailableCities] = useState<
     Array<{ label: string; value: string }>
   >([]);
+
+  const governorates = useMemo(
+    () => [
+      { label: t('locations.governorates.cairo'), value: 'cairo' },
+      { label: t('locations.governorates.alexandria'), value: 'alexandria' },
+      { label: t('locations.governorates.giza'), value: 'giza' },
+      { label: t('locations.governorates.shubraElKheima'), value: 'shubra' },
+      { label: t('locations.governorates.portSaid'), value: 'port-said' },
+      { label: t('locations.governorates.suez'), value: 'suez' },
+      { label: t('locations.governorates.luxor'), value: 'luxor' },
+      { label: t('locations.governorates.aswan'), value: 'aswan' },
+      { label: t('locations.governorates.mansoura'), value: 'mansoura' },
+      { label: t('locations.governorates.tanta'), value: 'tanta' },
+      { label: t('locations.governorates.ismailia'), value: 'ismailia' },
+      { label: t('locations.governorates.damietta'), value: 'damietta' },
+    ],
+    [t]
+  );
+
+  const citiesMap = useMemo(
+    () => ({
+      cairo: [
+        { label: t('locations.cities.maadi'), value: 'maadi' },
+        { label: t('locations.cities.zamalek'), value: 'zamalek' },
+        { label: t('locations.cities.nasrCity'), value: 'nasr-city' },
+        { label: t('locations.cities.newCairo'), value: 'new-cairo' },
+        { label: t('locations.cities.heliopolis'), value: 'heliopolis' },
+        { label: t('locations.cities.sixthOctober'), value: '6th-october' },
+        { label: t('locations.cities.dokki'), value: 'dokki' },
+        { label: t('locations.cities.gardenCity'), value: 'garden-city' },
+      ],
+      alexandria: [
+        { label: t('locations.cities.sidiBishr'), value: 'sidi-bishr' },
+        { label: t('locations.cities.stanley'), value: 'stanley' },
+        { label: t('locations.cities.gleem'), value: 'gleem' },
+        { label: t('locations.cities.smouha'), value: 'smouha' },
+        { label: t('locations.cities.miami'), value: 'miami' },
+      ],
+      giza: [
+        { label: t('locations.cities.mohandessin'), value: 'mohandessin' },
+        { label: t('locations.cities.agouza'), value: 'agouza' },
+        { label: t('locations.cities.haram'), value: 'haram' },
+        { label: t('locations.cities.faisal'), value: 'faisal' },
+      ],
+      default: [
+        { label: t('locations.cities.cityCenter'), value: 'center' },
+        { label: t('locations.cities.downtown'), value: 'downtown' },
+      ],
+    }),
+    [t]
+  );
+
+  const regions = useMemo(
+    () => [
+      { label: t('locations.regions.urban'), value: 'urban' },
+      { label: t('locations.regions.suburban'), value: 'suburban' },
+      { label: t('locations.regions.countryside'), value: 'countryside' },
+      { label: t('locations.regions.coastal'), value: 'coastal' },
+    ],
+    [t]
+  );
 
   // Animation values
   const containerOpacity = useSharedValue(0);
@@ -114,7 +124,7 @@ const FilterBottomSheet: React.FC<FilterBottomSheetProps> = ({
 
   const handleGovernateChange = (item: { label: string; value: string }) => {
     setFilters({ ...filters, governate: item.value, city: '' });
-    const cities = CITIES[item.value] || CITIES.default;
+    const cities = citiesMap[item.value] || citiesMap.default;
     setAvailableCities(cities);
   };
 
@@ -124,7 +134,7 @@ const FilterBottomSheet: React.FC<FilterBottomSheetProps> = ({
 
   const handleReset = () => {
     const resetFilters: FilterData = {
-      country: 'Egypt',
+      country: 'egypt',
       governate: '',
       city: '',
       region: '',
@@ -154,7 +164,7 @@ const FilterBottomSheet: React.FC<FilterBottomSheetProps> = ({
                 />
               </View>
               <CustomText
-                text="Filter Properties"
+                text={t('filters.title')}
                 textStyle={styles.headerTitle}
               />
             </View>
@@ -166,7 +176,7 @@ const FilterBottomSheet: React.FC<FilterBottomSheetProps> = ({
                   size={wp(5)}
                   color={COLORS.primary}
                 />
-                <CustomText text="Reset" textStyle={styles.resetText} />
+                <CustomText text={t('common.reset')} textStyle={styles.resetText} />
               </View>
             </TouchableOpacity>
           </View>
@@ -180,10 +190,10 @@ const FilterBottomSheet: React.FC<FilterBottomSheetProps> = ({
                 size={wp(5)}
                 color={COLORS.Accent}
               />
-              <CustomText text="Country" textStyle={styles.sectionTitle} />
+              <CustomText text={t('common.country')} textStyle={styles.sectionTitle} />
             </View>
             <View style={styles.disabledInput}>
-              <CustomText text="Egypt" textStyle={styles.disabledText} />
+              <CustomText text={t('common.egypt')} textStyle={styles.disabledText} />
               <Icon
                 type="Ionicons"
                 name="lock-closed"
@@ -202,13 +212,13 @@ const FilterBottomSheet: React.FC<FilterBottomSheetProps> = ({
                 size={wp(5)}
                 color={COLORS.Accent}
               />
-              <CustomText text="Governate" textStyle={styles.sectionTitle} />
+              <CustomText text={t('common.governorate')} textStyle={styles.sectionTitle} />
             </View>
             <CustomDropdown
-              data={GOVERNATES}
+              data={governorates}
               value={filters.governate}
               onChange={handleGovernateChange}
-              placeholder="Select Governate"
+              placeholder={t('filters.selectGovernorate')}
               searchable
             />
           </View>
@@ -222,14 +232,16 @@ const FilterBottomSheet: React.FC<FilterBottomSheetProps> = ({
                 size={wp(5)}
                 color={COLORS.Accent}
               />
-              <CustomText text="City" textStyle={styles.sectionTitle} />
+              <CustomText text={t('common.city')} textStyle={styles.sectionTitle} />
             </View>
             <CustomDropdown
               data={availableCities}
               value={filters.city}
               onChange={item => setFilters({ ...filters, city: item.value })}
               placeholder={
-                filters.governate ? 'Select City' : 'Select Governate first'
+                filters.governate
+                  ? t('filters.selectCity')
+                  : t('filters.selectGovernorateFirst')
               }
               disabled={!filters.governate}
               searchable
@@ -245,13 +257,13 @@ const FilterBottomSheet: React.FC<FilterBottomSheetProps> = ({
                 size={wp(5)}
                 color={COLORS.Accent}
               />
-              <CustomText text="Region Type" textStyle={styles.sectionTitle} />
+              <CustomText text={t('common.regionType')} textStyle={styles.sectionTitle} />
             </View>
             <CustomDropdown
-              data={REGIONS}
+              data={regions}
               value={filters.region}
               onChange={item => setFilters({ ...filters, region: item.value })}
-              placeholder="Select Region Type"
+              placeholder={t('filters.selectRegionType')}
             />
           </View>
 
@@ -264,10 +276,10 @@ const FilterBottomSheet: React.FC<FilterBottomSheetProps> = ({
                 size={wp(5)}
                 color={COLORS.Accent}
               />
-              <CustomText text="Keywords" textStyle={styles.sectionTitle} />
+              <CustomText text={t('common.keywords')} textStyle={styles.sectionTitle} />
             </View>
             <AppInput
-              placeholder="e.g. beach, pool, furnished..."
+              placeholder={t('filters.keywordsPlaceholder')}
               value={filters.keywords}
               onChangeText={text => setFilters({ ...filters, keywords: text })}
               leftIcon={
@@ -284,14 +296,14 @@ const FilterBottomSheet: React.FC<FilterBottomSheetProps> = ({
           {/* Action Buttons */}
           <View style={styles.actionButtons}>
             <Button
-              text="Reset Filters"
+              text={t('common.resetFilters')}
               onPress={handleReset}
               secondry
               style={styles.resetFilterButton}
               buttonTextStyle={styles.resetFilterButtonText}
             />
             <Button
-              text="Apply Filters"
+              text={t('common.applyFilters')}
               onPress={handleApply}
               style={styles.applyButton}
               buttonTextStyle={styles.applyButtonText}
