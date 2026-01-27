@@ -1,0 +1,152 @@
+import { StyleSheet } from 'react-native';
+import { COLORS } from '../../../constants/COLORS';
+import { FONTS } from '../../../constants/Fonts';
+import { hp, wp } from '../../../constants/Dimensions';
+
+export const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: COLORS.blueLight,
+  },
+  backgroundTop: {
+    position: 'absolute',
+    top: -hp(6),
+    right: -wp(18),
+    width: wp(52),
+    height: wp(52),
+    borderRadius: wp(26),
+    backgroundColor: COLORS.primaryMoreLight,
+  },
+  backgroundBottom: {
+    position: 'absolute',
+    bottom: -hp(10),
+    left: -wp(24),
+    width: wp(70),
+    height: wp(70),
+    borderRadius: wp(35),
+    backgroundColor: COLORS.bluesmothy,
+  },
+  scroll: {
+    padding: wp(5),
+    paddingBottom: hp(10),
+  },
+  heroCard: {
+    backgroundColor: COLORS.white,
+    borderRadius: wp(6),
+    padding: wp(5),
+    shadowColor: COLORS.primary,
+    shadowOffset: { width: 0, height: 10 },
+    shadowOpacity: 0.12,
+    shadowRadius: 18,
+    elevation: 8,
+    borderWidth: 1,
+    borderColor: COLORS.blueLight,
+    marginBottom: hp(2.5),
+  },
+  heroText: {
+    fontFamily: FONTS.Medium,
+    fontSize: wp(3.8),
+    color: COLORS.gray,
+    lineHeight: wp(5.4),
+  },
+  contactRow: {
+    flexDirection: 'row',
+    gap: wp(3),
+    marginBottom: hp(2.2),
+  },
+  contactCard: {
+    flex: 1,
+    backgroundColor: COLORS.white,
+    borderRadius: wp(6),
+    padding: wp(4),
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: COLORS.grayMoreLight,
+    shadowColor: COLORS.black,
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.08,
+    shadowRadius: 12,
+    elevation: 5,
+  },
+  contactIcon: {
+    width: wp(11),
+    height: wp(11),
+    borderRadius: wp(5.5),
+    backgroundColor: COLORS.blueLight,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: hp(1),
+  },
+  contactTitle: {
+    fontFamily: FONTS.SemiBold,
+    fontSize: wp(3.6),
+    color: COLORS.primary,
+    marginBottom: hp(0.4),
+  },
+  contactSubtitle: {
+    fontFamily: FONTS.Regular,
+    fontSize: wp(3),
+    color: COLORS.gray,
+    textAlign: 'center',
+    marginBottom: hp(1),
+  },
+  contactAction: {
+    fontFamily: FONTS.SemiBold,
+    fontSize: wp(3.2),
+    color: COLORS.Accent,
+  },
+  faqCard: {
+    backgroundColor: COLORS.white,
+    borderRadius: wp(6),
+    padding: wp(5),
+    borderWidth: 1,
+    borderColor: COLORS.grayMoreLight,
+    marginBottom: hp(2.2),
+  },
+  sectionTitle: {
+    fontFamily: FONTS.Bold,
+    fontSize: wp(4.4),
+    color: COLORS.primary,
+    marginBottom: hp(1.2),
+  },
+  faqItem: {
+    marginBottom: hp(1.4),
+  },
+  faqQuestion: {
+    fontFamily: FONTS.SemiBold,
+    fontSize: wp(3.6),
+    color: COLORS.primary,
+    marginBottom: hp(0.4),
+  },
+  faqAnswer: {
+    fontFamily: FONTS.Regular,
+    fontSize: wp(3.3),
+    color: COLORS.gray,
+    lineHeight: wp(5),
+  },
+  formCard: {
+    backgroundColor: COLORS.white,
+    borderRadius: wp(6),
+    padding: wp(5),
+    borderWidth: 1,
+    borderColor: COLORS.grayMoreLight,
+  },
+  formSubtitle: {
+    fontFamily: FONTS.Regular,
+    fontSize: wp(3.4),
+    color: COLORS.gray,
+    marginBottom: hp(1),
+  },
+  messageInput: {
+    height: hp(12),
+    textAlignVertical: 'top',
+  },
+  messageContainer: {
+    alignItems: 'flex-start',
+  },
+  sendButton: {
+    marginTop: hp(1.5),
+    borderRadius: wp(5),
+    backgroundColor: COLORS.Accent,
+  },
+});

@@ -4,7 +4,16 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { Linking } from 'react-native';
 import ScreenNames from './ScreenNames';
 import BottomTabNavigator from './BottomNavigation';
-import { OnboardingScreen, SplashScreen, PostDetailsScreen } from '../screens';
+import {
+  OnboardingScreen,
+  SplashScreen,
+  PostDetailsScreen,
+  PrivacySecurityScreen,
+  TermsScreen,
+  HelpSupportScreen,
+  AboutScreen,
+  EditProfileScreen,
+} from '../screens';
 import AuthStack from './AuthStack';
 import { parsePostDeepLink } from '../utils/DeepLinking';
 
@@ -106,6 +115,14 @@ const MainStack = () => {
           name={ScreenNames.PostDetails}
           component={PostDetailsScreen}
         />
+        <Stack.Screen
+          name={ScreenNames.PrivacySecurity}
+          component={PrivacySecurityScreen}
+        />
+        <Stack.Screen name={ScreenNames.Terms} component={TermsScreen} />
+        <Stack.Screen name={ScreenNames.HelpSupport} component={HelpSupportScreen} />
+        <Stack.Screen name={ScreenNames.About} component={AboutScreen} />
+        <Stack.Screen name={ScreenNames.EditProfile} component={EditProfileScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );

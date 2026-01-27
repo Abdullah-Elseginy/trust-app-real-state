@@ -62,10 +62,13 @@ const ForgotPasswordScreen = () => {
           <Formik
             initialValues={{ emailOrPhone: '' }}
             validationSchema={resetSchema}
-            onSubmit={(_, { setSubmitting }) => {
+            onSubmit={(values, { setSubmitting }) => {
               setSubmitting(true);
               setTimeout(() => {
                 setSubmitting(false);
+                navigation.navigate(ScreenNames.Otp, {
+                  contact: values.emailOrPhone,
+                });
               }, 1500);
             }}
           >

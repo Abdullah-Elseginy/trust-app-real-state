@@ -293,7 +293,7 @@ const ProfileScreen = () => {
 
           <Button
             text={t('profile.editProfile')}
-            onPress={() => {}}
+            onPress={() => navigation.navigate(ScreenNames.EditProfile)}
             style={styles.editBtn}
             buttonTextStyle={styles.editBtnText}
             secondry
@@ -332,7 +332,7 @@ const ProfileScreen = () => {
           <View style={styles.sectionHeader}>
             <View style={styles.sectionIconContainer}>
               <Icon
-                type="Ionicons"
+                type="Feather"
                 name="activity"
                 size={wp(5)}
                 color={COLORS.Accent}
@@ -381,19 +381,19 @@ const ProfileScreen = () => {
             icon="shield-checkmark-outline"
             title={t('profile.options.privacySecurity.title')}
             subtitle={t('profile.options.privacySecurity.subtitle')}
-            onPress={() => {}}
+            onPress={() => navigation.navigate(ScreenNames.PrivacySecurity)}
           />
           <ProfileOption
             icon="document-text-outline"
             title={t('profile.options.terms.title')}
             subtitle={t('profile.options.terms.subtitle')}
-            onPress={() => {}}
+            onPress={() => navigation.navigate(ScreenNames.Terms)}
           />
           <ProfileOption
             icon="help-circle-outline"
             title={t('profile.options.help.title')}
             subtitle={t('profile.options.help.subtitle')}
-            onPress={() => {}}
+            onPress={() => navigation.navigate(ScreenNames.HelpSupport)}
           />
           <ProfileOption
             icon="language"
@@ -405,7 +405,7 @@ const ProfileScreen = () => {
             icon="information-circle-outline"
             title={t('profile.options.about.title')}
             subtitle={t('profile.options.about.subtitle')}
-            onPress={() => {}}
+            onPress={() => navigation.navigate(ScreenNames.About)}
           />
         </Animated.View>
 

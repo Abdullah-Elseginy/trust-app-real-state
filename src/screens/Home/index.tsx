@@ -2,7 +2,6 @@ import React, { useMemo, useState, useEffect } from 'react';
 import {
   View,
   TouchableOpacity,
-  Image,
   FlatList,
   ScrollView,
 } from 'react-native';
@@ -29,7 +28,9 @@ import {
   Icon,
   CustomDropdown,
   Button,
+  FastImg,
 } from '../../components';
+import { BusinessMan } from '../../assets';
 
 const HomeScreen = () => {
   const navigation = useNavigation<any>();
@@ -246,10 +247,7 @@ const HomeScreen = () => {
           activeOpacity={0.8}
         >
           <Animated.View style={styles.avatarContainer}>
-            <Image
-              source={{ uri: 'https://via.placeholder.com/150' }}
-              style={styles.avatar}
-            />
+            <FastImg source={BusinessMan} style={styles.avatar} resizeMode="cover" />
             <View style={styles.avatarBadge} />
           </Animated.View>
         </TouchableOpacity>

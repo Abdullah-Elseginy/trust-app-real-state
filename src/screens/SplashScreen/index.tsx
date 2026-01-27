@@ -6,7 +6,7 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { ParamListBase } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 
-import { SplashBackground } from '../../assets';
+import { HomeLottie, SplashBackground } from '../../assets';
 import { SCREEN_HEIGHT, SCREEN_WIDTH } from '../../constants/Dimensions';
 import { CustomText } from '../../components';
 import ScreenNames from '../../navigations/ScreenNames';
@@ -45,14 +45,14 @@ const SplashScreen = ({ navigation }: Props) => {
       <View style={styles.content}>
         <View style={styles.heroWrapper}>
           <LottieView
-            source={require('../../assets/lottie/home-pulse.json')}
+            source={HomeLottie}
             autoPlay
             loop
             style={styles.heroLottie}
           />
           <View style={styles.floatingLeft}>
             <LottieView
-              source={require('../../assets/lottie/home-pulse.json')}
+              source={HomeLottie}
               autoPlay
               loop
               style={styles.miniLottie}
@@ -60,7 +60,7 @@ const SplashScreen = ({ navigation }: Props) => {
           </View>
           <View style={styles.floatingRight}>
             <LottieView
-              source={require('../../assets/lottie/home-pulse.json')}
+              source={HomeLottie}
               autoPlay
               loop
               style={styles.miniLottie}

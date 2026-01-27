@@ -87,6 +87,15 @@ const en = {
       remembered: 'Remembered your password?',
       logInLink: 'Log in',
     },
+    otp: {
+      title: 'Verify your code',
+      subtitle: 'Enter the 6-digit code we just sent you.',
+      subtitleWithContact: 'Enter the 6-digit code sent to {{contact}}.',
+      helper: 'This code expires shortly. If you did not receive it, resend.',
+      verifyButton: 'Verify Code',
+      resend: 'Resend code',
+      changeContact: 'Change contact',
+    },
     signup: {
       subtitle: 'Start listing, saving, and booking tours.',
       steps: {
@@ -273,11 +282,11 @@ const en = {
       settings: 'Settings',
       language: 'Language',
     },
-    options: {
-      myPosts: {
-        title: 'My Posts',
-        subtitle: 'Manage your property listings',
-      },
+      options: {
+        myPosts: {
+          title: 'My Posts',
+          subtitle: 'Manage your property listings',
+        },
       savedApartments: {
         title: 'Saved Apartments',
         subtitle: 'View your saved properties',
@@ -298,14 +307,162 @@ const en = {
         title: 'Help & Support',
         subtitle: 'Get help with your account',
       },
+        about: {
+          title: 'About',
+          subtitle: 'App version 1.0.0',
+        },
+      },
+      edit: {
+        title: 'Edit Profile',
+        subtitle: 'Update your personal details and preferences.',
+        sectionTitle: 'Profile information',
+        fields: {
+          fullName: 'Full name',
+          email: 'Email address',
+          phone: 'Phone number',
+          location: 'Location',
+          bio: 'Bio',
+          bioPlaceholder: 'Tell us a bit about yourself',
+        },
+        actions: {
+          save: 'Save changes',
+          changePhoto: 'Change photo',
+        },
+      },
+      privacy: {
+        title: 'Privacy & Security',
+        subtitle: 'Manage your account security and privacy settings.',
+        status: {
+          title: 'Security status',
+          description: 'Your account is protected with the recommended settings.',
+          badge: 'Protected',
+        },
+        actionsTitle: 'Security controls',
+        actions: {
+          password: {
+            title: 'Change password',
+            subtitle: 'Update your login password regularly',
+          },
+          twoFactor: {
+            title: 'Two-factor authentication',
+            subtitle: 'Add an extra layer of security',
+          },
+          alerts: {
+            title: 'Login alerts',
+            subtitle: 'Get notified about new sign-ins',
+          },
+          devices: {
+            title: 'Devices & sessions',
+            subtitle: 'Review active devices and sessions',
+          },
+          permissions: {
+            title: 'App permissions',
+            subtitle: 'Manage camera, storage, and location access',
+          },
+          data: {
+            title: 'Download your data',
+            subtitle: 'Request a copy of your account data',
+          },
+        },
+        tips: {
+          title: 'Security tips',
+          item1: 'Use a strong, unique password.',
+          item2: 'Enable two-factor authentication.',
+          item3: 'Review active sessions regularly.',
+        },
+      },
+      terms: {
+        title: 'Terms & Conditions',
+        subtitle: 'Please read these terms carefully before using TRUST.',
+        sections: {
+          intro: {
+            title: '1. Welcome',
+            body: 'By using TRUST, you agree to follow these terms and keep the community safe and respectful.',
+          },
+          account: {
+            title: '2. Your account',
+            body: 'You are responsible for keeping your account secure and for all activity that happens under it.',
+          },
+          content: {
+            title: '3. Listings & content',
+            body: 'All content must be accurate, lawful, and comply with local regulations.',
+          },
+          safety: {
+            title: '4. Safety & trust',
+            body: 'We may review listings and take action on content that violates our policies.',
+          },
+          updates: {
+            title: '5. Updates',
+            body: 'We may update these terms occasionally. Continued use means you accept the latest version.',
+          },
+        },
+      },
+      help: {
+        title: 'Help & Support',
+        subtitle: 'We are here to help with anything you need.',
+        cards: {
+          chat: {
+            title: 'Live chat',
+            subtitle: 'Talk to our support team',
+            action: 'Start chat',
+          },
+          email: {
+            title: 'Email us',
+            subtitle: 'Get help within 24 hours',
+            action: 'Send email',
+          },
+          call: {
+            title: 'Call us',
+            subtitle: 'Speak to a representative',
+            action: 'Call now',
+          },
+        },
+        faqTitle: 'Popular questions',
+        faqs: {
+          account: {
+            question: 'How do I update my account info?',
+            answer: 'Go to Edit Profile and update your details.',
+          },
+          listing: {
+            question: 'How do I edit a listing?',
+            answer: 'Open your posts, select a listing, and choose Edit.',
+          },
+          support: {
+            question: 'How can I contact support?',
+            answer: 'Use chat, email, or send a message from this screen.',
+          },
+        },
+        form: {
+          title: 'Send us a message',
+          subtitle: 'We usually respond within 24 hours.',
+          subjectLabel: 'Subject',
+          subjectPlaceholder: 'What do you need help with?',
+          messageLabel: 'Message',
+          messagePlaceholder: 'Tell us more about the issue...',
+          send: 'Send message',
+        },
+      },
       about: {
         title: 'About',
-        subtitle: 'App version 1.0.0',
+        subtitle: 'Modern rentals and listings, curated for you.',
+        info: {
+          versionLabel: 'Version',
+          versionValue: '1.0.0',
+          buildLabel: 'Build',
+          buildValue: '2026.01',
+          companyLabel: 'Company',
+          companyValue: 'TRUST Labs',
+        },
+        valuesTitle: 'What we focus on',
+        values: {
+          trust: 'Verified listings you can rely on',
+          speed: 'Fast publishing and smart discovery',
+          support: 'Friendly support when you need it',
+        },
       },
-    },
-    logout: {
-      title: 'Logout',
-      subtitle: 'Sign out of your account',
+      logout: {
+        title: 'Logout',
+        subtitle: 'Sign out of your account',
       confirmTitle: 'Confirm Logout',
       confirmSubtitle: 'Are you sure you want to logout from your account?',
       cancel: 'Cancel',

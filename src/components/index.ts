@@ -15,4 +15,6 @@ export {default as CustomDropdown} from './CustomDropdown';
 export {default as ImageUploader} from './ImageUploader';
 export {default as FilterBottomSheet} from './FilterBottomSheet';
 export {default as StepIndicatorBar} from './StepIndicatorBar';
+export {default as FastImg} from './FastImg';
+export {default as OtpVerification} from './OtpVerification';
 

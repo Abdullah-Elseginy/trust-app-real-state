@@ -3,6 +3,7 @@ export { default as Im1 } from './images/im1.jpg';
 export { default as Im2 } from './images/im2.jpg';
 export { default as Im3 } from './images/im3.jpg';
 export { default as Im4 } from './images/im4.jpg';
+export { default as BusinessMan } from './images/bussiness-man.png';
 
 // svgs
 export { default as Add } from './svg/add.svg';
@@ -24,3 +25,4 @@ export { default as Save } from './svg/save-add-svgrepo-com.svg';
 export { default as SaveUnActive } from './svg/SaveUnActive.svg';
 export { default as Share } from './svg/share-one-svgrepo-com.svg';
 export { default as SplashBackground } from './svg/Splash-background.svg';
+export { default as HomeLottie } from './lottie/home-pulse.json';

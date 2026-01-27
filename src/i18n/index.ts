@@ -29,28 +29,33 @@ const setRTL = (language: SupportedLanguage) => {
   I18nManager.forceRTL(isRTL);
 };
 
-const restartApp = () => {
+const getRestartHandler = () => {
   const rnRestart = (NativeModules as { RNRestart?: { Restart?: () => void } })
     ?.RNRestart;
   if (rnRestart?.Restart) {
-    rnRestart.Restart();
-    return;
+    return { canRestart: true, restart: () => rnRestart.Restart?.() };
   }
-  if (DevSettings?.reload) {
-    DevSettings.reload();
+  if (__DEV__ && DevSettings?.reload) {
+    return { canRestart: true, restart: () => DevSettings.reload?.() };
   }
+  return { canRestart: false, restart: () => undefined };
 };
 
 export const setLanguage = async (language: SupportedLanguage) => {
   const normalized = normalizeLanguage(language);
   const nextIsRTL = normalized === 'ar';
   const currentIsRTL = I18nManager.isRTL;
+  const { canRestart, restart } = getRestartHandler();
   await i18n.changeLanguage(normalized);
   await AsyncStorage.setItem(LANGUAGE_KEY, normalized);
-  setRTL(normalized);
   if (currentIsRTL !== nextIsRTL) {
-    restartApp();
+    if (canRestart) {
+      setRTL(normalized);
+      restart();
+    }
+    return;
   }
+  setRTL(normalized);
 };
 
 const initI18n = async () => {

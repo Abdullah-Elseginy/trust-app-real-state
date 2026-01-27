@@ -3,7 +3,7 @@ import {
   Animated,
   Dimensions,
   FlatList,
-  Image,
+  I18nManager,
   StatusBar,
   TouchableOpacity,
   View,
@@ -13,7 +13,7 @@ import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 
 import { styles } from './styles';
-import { Button, CustomText } from '../../components';
+import { Button, CustomText, FastImg } from '../../components';
 import { Im1, Im2, Im3 } from '../../assets';
 import ScreenNames from '../../navigations/ScreenNames';
 import { COLORS } from '../../constants';
@@ -30,15 +30,30 @@ const OnboardingScreen = () => {
   const navigation = useNavigation<any>();
   const { t } = useTranslation();
   const flatListRef = useRef<FlatList>(null);
+
   const scrollX = useRef(new Animated.Value(0)).current;
   const [activeIndex, setActiveIndex] = useState(0);
+  const isRTL = I18nManager.isRTL;
+  const effectiveScrollX = isRTL ? Animated.multiply(scrollX, -1) : scrollX;
 
   const handleNext = () => {
     if (activeIndex < slides.length - 1) {
-      flatListRef.current?.scrollToIndex({ index: activeIndex + 1 });
+      flatListRef.current?.scrollToIndex({
+        index: activeIndex + 1,
+        animated: true,
+      });
       return;
     }
     navigation.replace(ScreenNames.AuthStack);
+  };
+
+  const handleBack = () => {
+    if (activeIndex > 0) {
+      flatListRef.current?.scrollToIndex({
+        index: activeIndex - 1,
+        animated: true,
+      });
+    }
   };
 
   const handleSkip = () => {
@@ -55,6 +70,7 @@ const OnboardingScreen = () => {
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle="dark-content" />
 
+      {/* Header */}
       <View style={styles.headerRow}>
         <CustomText text={t('common.appName')} textStyle={styles.brandText} />
         <TouchableOpacity onPress={handleSkip} activeOpacity={0.7}>
@@ -62,6 +78,7 @@ const OnboardingScreen = () => {
         </TouchableOpacity>
       </View>
 
+      {/* Slides */}
       <Animated.FlatList
         ref={flatListRef}
         data={slides}
@@ -81,16 +98,14 @@ const OnboardingScreen = () => {
             index * CARD_WIDTH,
             (index + 1) * CARD_WIDTH,
           ];
-          const scale = scrollX.interpolate({
+
+          const scale = effectiveScrollX.interpolate({
             inputRange,
-            outputRange: [0.92, 1, 0.92],
+            outputRange: [0.96, 1, 0.96],
             extrapolate: 'clamp',
           });
-          const opacity = scrollX.interpolate({
-            inputRange,
-            outputRange: [0.6, 1, 0.6],
-            extrapolate: 'clamp',
-          });
+
+          const opacity = index === activeIndex ? 1 : 0.65;
 
           return (
             <Animated.View style={[styles.slide, { opacity }]}>
@@ -101,9 +116,16 @@ const OnboardingScreen = () => {
                 })}
                 textStyle={styles.stepBadge}
               />
-              <Animated.View style={[styles.imageCard, { transform: [{ scale }] }]}>
-                <Image source={item.image} style={styles.image} resizeMode="cover" />
+
+              <Animated.View
+                style={[
+                  styles.imageCard,
+                  { transform: [{ scale }] },
+                ]}
+              >
+                <FastImg source={item.image} style={styles.image} resizeMode="cover" />
               </Animated.View>
+
               <CustomText
                 text={t(`onboarding.slides.${item.key}.title`)}
                 textStyle={styles.title}
@@ -117,37 +139,40 @@ const OnboardingScreen = () => {
         }}
       />
 
+      {/* Footer */}
       <View style={styles.footer}>
+        {/* Pagination */}
         <View style={styles.pagination}>
-          {slides.map((_, index) => {
-            const inputRange = [
-              (index - 1) * CARD_WIDTH,
-              index * CARD_WIDTH,
-              (index + 1) * CARD_WIDTH,
-            ];
-            const dotWidth = scrollX.interpolate({
-              inputRange,
-              outputRange: [8, 24, 8],
-              extrapolate: 'clamp',
-            });
-
-            return (
-              <Animated.View key={`dot-${index}`} style={[styles.dot, { width: dotWidth }]} />
-            );
-          })}
+          {slides.map((_, index) => (
+            <View
+              key={`dot-${index}`}
+              style={[
+                styles.dot,
+                {
+                  width: index === activeIndex ? 24 : 8,
+                  opacity: index === activeIndex ? 1 : 0.4,
+                },
+              ]}
+            />
+          ))}
         </View>
 
+        {/* Actions */}
         <View style={styles.actionsRow}>
           <Button
             text={t('common.back')}
-            onPress={() => flatListRef.current?.scrollToIndex({ index: activeIndex - 1 })}
+            onPress={handleBack}
             secondry
             isDisapled={activeIndex === 0}
             disabledBGColor="transparent"
             disabledColor={COLORS.gray}
-            style={[styles.secondaryButton, activeIndex === 0 && styles.secondaryButtonDisabled]}
+            style={[
+              styles.secondaryButton,
+              activeIndex === 0 && styles.secondaryButtonDisabled,
+            ]}
             buttonTextStyle={styles.secondaryButtonText}
           />
+
           <Button
             text={
               activeIndex === slides.length - 1
