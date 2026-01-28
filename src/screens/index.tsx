@@ -9,6 +9,7 @@ export { default as OtpScreen } from './Auth/Otp';
 export { default as AddPostScreen } from './Post/AddPost';
 export { default as PendingPostsScreen } from './Post/PendingPosts';
 export { default as PostDetailsScreen } from './Post/PostDetails';
+export { default as EditPostScreen } from './Post/EditPost';
 export { default as OnboardingScreen } from './Onboarding';
 export { default as PrivacySecurityScreen } from './Profile/PrivacySecurity';
 export { default as TermsScreen } from './Profile/Terms';

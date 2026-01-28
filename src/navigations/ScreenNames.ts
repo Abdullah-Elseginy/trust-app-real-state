@@ -19,6 +19,7 @@ const ScreenNames = {
   HelpSupport: 'HelpSupport',
   About: 'About',
   EditProfile: 'EditProfile',
+  EditPost: 'EditPost',
 };
 
 export default Object.freeze(ScreenNames);

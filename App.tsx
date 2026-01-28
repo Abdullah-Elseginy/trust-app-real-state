@@ -8,6 +8,7 @@ import { persistor, store } from './src/redux/store';
 import { COLORS } from './src/constants';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import Toast from 'react-native-toast-message';
+import { toastConfig } from './src/components/Toast/ToastConfig';
 import './src/i18n';
 
 const App = () => {
@@ -22,7 +23,7 @@ const App = () => {
           <StatusBar barStyle="dark-content" backgroundColor={COLORS.white} />
 
           <MainStack />
-          <Toast />
+          <Toast config={toastConfig} />
         </GestureHandlerRootView>
       </PersistGate>
     </Provider>

@@ -59,6 +59,7 @@ const EditProfileScreen = () => {
               placeholder={t('profile.edit.fields.fullName')}
               value={name}
               onChangeText={setName}
+              appInputStyle={styles.inputSpacing}
             />
             <AppInput
               label={t('profile.edit.fields.email')}
@@ -66,6 +67,7 @@ const EditProfileScreen = () => {
               value={email}
               onChangeText={setEmail}
               keyboardType="email-address"
+              appInputStyle={styles.inputSpacing}
             />
             <AppInput
               label={t('profile.edit.fields.phone')}
@@ -73,12 +75,14 @@ const EditProfileScreen = () => {
               value={phone}
               onChangeText={setPhone}
               keyboardType="phone-pad"
+              appInputStyle={styles.inputSpacing}
             />
             <AppInput
               label={t('profile.edit.fields.location')}
               placeholder={t('profile.edit.fields.location')}
               value={location}
               onChangeText={setLocation}
+              appInputStyle={styles.inputSpacing}
             />
             <AppInput
               label={t('profile.edit.fields.bio')}
@@ -88,6 +92,7 @@ const EditProfileScreen = () => {
               multiline
               inputstyle={styles.bioInput}
               containerStyle={styles.bioContainer}
+              appInputStyle={styles.inputSpacing}
             />
 
             <Button text={t('profile.edit.actions.save')} onPress={() => {}} style={styles.saveButton} />

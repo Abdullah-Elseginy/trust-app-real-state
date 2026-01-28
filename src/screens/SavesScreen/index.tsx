@@ -1,11 +1,11 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState, useRef } from 'react';
 import {
   View,
   FlatList,
   Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useScrollToTop } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import { styles } from './styles';
 import AppartmentCard from '../../components/AppartmentCard';
@@ -17,6 +17,9 @@ import ScreenNames from '../../navigations/ScreenNames';
 const SavesScreen = () => {
   const navigation = useNavigation<any>();
   const { t } = useTranslation();
+  const listRef = useRef<FlatList<any>>(null);
+
+  useScrollToTop(listRef);
   const savedCopy = useMemo(
     () => ({
       '1': {
@@ -108,6 +111,7 @@ const SavesScreen = () => {
         </View>
       ) : (
         <FlatList
+          ref={listRef}
           data={savedItems}
           keyExtractor={(item) => item.id}
           renderItem={({ item }) => (

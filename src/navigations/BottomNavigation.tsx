@@ -184,15 +184,24 @@ const CustomTabBar = ({ state, navigation }: any) => {
         )}
 
         {state.routes.map((route: any, index: number) => {
+          const isFocused = state.index === index;
           const onPress = () => {
-            navigation.navigate(route.name);
+            const event = navigation.emit({
+              type: 'tabPress',
+              target: route.key,
+              canPreventDefault: true,
+            });
+
+            if (!isFocused && !event.defaultPrevented) {
+              navigation.navigate(route.name);
+            }
           };
 
           return (
             <TabItem
               key={route.key}
               route={route}
-              isFocused={state.index === index}
+              isFocused={isFocused}
               tabScale={tabs[index].scale}
               tabOpacity={tabs[index].opacity}
               iconScale={tabs[index].iconScale}

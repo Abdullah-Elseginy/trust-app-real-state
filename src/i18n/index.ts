@@ -61,6 +61,9 @@ export const setLanguage = async (language: SupportedLanguage) => {
 const initI18n = async () => {
   const storedLanguage = await AsyncStorage.getItem(LANGUAGE_KEY);
   const language = normalizeLanguage(storedLanguage || DEFAULT_LANGUAGE);
+  if (!storedLanguage) {
+    await AsyncStorage.setItem(LANGUAGE_KEY, language);
+  }
 
   await i18n.use(initReactI18next).init({
     resources: {

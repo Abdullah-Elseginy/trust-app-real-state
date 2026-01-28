@@ -8,6 +8,7 @@ import {
   OnboardingScreen,
   SplashScreen,
   PostDetailsScreen,
+  EditPostScreen,
   PrivacySecurityScreen,
   TermsScreen,
   HelpSupportScreen,
@@ -114,6 +115,10 @@ const MainStack = () => {
         <Stack.Screen
           name={ScreenNames.PostDetails}
           component={PostDetailsScreen}
+        />
+        <Stack.Screen
+          name={ScreenNames.EditPost}
+          component={EditPostScreen}
         />
         <Stack.Screen
           name={ScreenNames.PrivacySecurity}

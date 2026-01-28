@@ -1,6 +1,6 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { View, TouchableOpacity, ScrollView, Image } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import React, { useEffect, useMemo, useState, useRef } from 'react';
+import { View, TouchableOpacity, ScrollView, Image, I18nManager } from 'react-native';
+import { useNavigation, useScrollToTop } from '@react-navigation/native';
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
@@ -24,6 +24,10 @@ import { getCurrentLanguage, setLanguage } from '../../i18n';
 const ProfileScreen = () => {
   const navigation = useNavigation<any>();
   const { t, i18n } = useTranslation();
+  const isRTL = I18nManager.isRTL;
+  const scrollRef = useRef<ScrollView>(null);
+
+  useScrollToTop(scrollRef);
   const [logoutModalVisible, setLogoutModalVisible] = useState(false);
   const [languageModalVisible, setLanguageModalVisible] = useState(false);
   const [selectedLanguage, setSelectedLanguage] = useState(getCurrentLanguage());
@@ -221,7 +225,7 @@ const ProfileScreen = () => {
             )}
             <Icon
               type="Ionicons"
-              name="chevron-forward"
+              name={isRTL ? 'chevron-back' : 'chevron-forward'}
               size={wp(5)}
               color={danger ? COLORS.red : COLORS.gray}
             />
@@ -248,6 +252,7 @@ const ProfileScreen = () => {
       </Animated.View>
 
       <ScrollView
+        ref={scrollRef}
         contentContainerStyle={styles.scroll}
         showsVerticalScrollIndicator={false}
       >

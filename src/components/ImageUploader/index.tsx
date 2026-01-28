@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import {
-  ActivityIndicator,
   View,
   Text,
   ScrollView,
@@ -16,12 +15,12 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import Icon from '../Icon';
-import Apploader from '../AppLoader';
 import CustomModal from '../CustomModal';
 import { styles } from './styles';
 import { COLORS } from '../../constants/COLORS';
 import { wp, hp } from '../../constants/Dimensions';
 import CustomText from '../CustomText';
+import { showToast } from '../../utils/toast';
 
 interface ImageItem {
   uri: string;
@@ -42,16 +41,7 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
   maxImages = 10,
 }) => {
   const { t } = useTranslation();
-  const [loading, setLoading] = useState(false);
-  const [loadingMessage, setLoadingMessage] = useState(t('common.loading'));
   const [modalVisible, setModalVisible] = useState(false);
-  const defaultLoadingMessage = t('common.loading');
-
-  React.useEffect(() => {
-    if (!loading) {
-      setLoadingMessage(defaultLoadingMessage);
-    }
-  }, [defaultLoadingMessage, loading]);
 
   // Animation values for images - persistent
   const imageAnimations = React.useRef<{ [key: string]: any }>({});
@@ -104,12 +94,6 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
       return;
     }
 
-    setLoadingMessage(
-      source === 'camera'
-        ? t('common.openingCamera')
-        : t('common.openingGallery')
-    );
-    setLoading(true);
     setModalVisible(false);
 
     try {
@@ -122,7 +106,11 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
           };
           onImagesChange([...images, newImage]);
         } else {
-          Alert.alert(t('common.error'), t('media.failedToGetImage'));
+          showToast({
+            title: t('media.noPhotoSelectedTitle'),
+            message: t('media.noPhotoSelectedMessage'),
+            variant: 'info',
+          });
         }
         return;
       }
@@ -130,7 +118,11 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
       const remaining = maxImages - images.length;
       const uris = await pickImagesFromGallery(remaining);
       if (!uris.length) {
-        Alert.alert(t('common.error'), t('media.failedToGetImages'));
+        showToast({
+          title: t('media.noPhotoSelectedTitle'),
+          message: t('media.noPhotoSelectedMessage'),
+          variant: 'info',
+        });
         return;
       }
 
@@ -140,9 +132,11 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
       }));
       onImagesChange([...images, ...newImages]);
     } catch (error) {
-      Alert.alert(t('common.error'), t('media.failedToPickImage'));
-    } finally {
-      setLoading(false);
+      showToast({
+        title: t('common.error'),
+        message: t('media.failedToPickImage'),
+        variant: 'error',
+      });
     }
   };
 
@@ -220,32 +214,28 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
         <TouchableOpacity
           style={styles.addButton}
           onPress={() => setModalVisible(true)}
-          disabled={loading || images.length >= maxImages}
+          disabled={images.length >= maxImages}
           activeOpacity={0.8}
         >
           <Animated.View
             style={[
               styles.addButtonContent,
-              (loading || images.length >= maxImages) && styles.addButtonDisabled,
+              images.length >= maxImages && styles.addButtonDisabled,
             ]}
           >
-            {loading ? (
-              <ActivityIndicator size="small" color={COLORS.primary} />
-            ) : (
-              <Icon
-                type="MaterialCommunityIcons"
-                name="camera-plus"
-                size={32}
-                color={images.length >= maxImages ? COLORS.grayLight : COLORS.primary}
-              />
-            )}
+            <Icon
+              type="MaterialCommunityIcons"
+              name="camera-plus"
+              size={32}
+              color={images.length >= maxImages ? COLORS.grayLight : COLORS.primary}
+            />
             <Text
               style={[
                 styles.addButtonText,
                 images.length >= maxImages && styles.addButtonTextDisabled,
               ]}
             >
-              {loading ? t('common.loading') : t('common.addPhotos')}
+              {t('common.addPhotos')}
             </Text>
           </Animated.View>
         </TouchableOpacity>
@@ -330,8 +320,6 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
           </TouchableOpacity>
         </View>
       </CustomModal>
-
-      <Apploader visible={loading} message={loadingMessage} />
     </View>
   );
 };

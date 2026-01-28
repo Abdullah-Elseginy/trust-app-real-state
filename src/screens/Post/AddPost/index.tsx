@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, useRef } from 'react';
 import {
   Alert,
   KeyboardAvoidingView,
@@ -6,6 +6,7 @@ import {
   ScrollView,
   View,
 } from 'react-native';
+import { useScrollToTop } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 
 import { styles } from './styles';
@@ -27,6 +28,9 @@ import { ImageItem } from './types';
 
 const AddPostScreen = ({ navigation }: any) => {
   const { t } = useTranslation();
+  const scrollRef = useRef<ScrollView>(null);
+
+  useScrollToTop(scrollRef);
   const steps = useMemo(
     () => [
       {
@@ -369,6 +373,7 @@ const AddPostScreen = ({ navigation }: any) => {
         style={{ flex: 1 }}
       >
         <ScrollView
+          ref={scrollRef}
           style={styles.scrollView}
           contentContainerStyle={styles.scrollContainer}
           showsVerticalScrollIndicator={false}

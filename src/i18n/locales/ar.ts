@@ -1,4 +1,4 @@
-const ar = {
+﻿const ar = {
   common: {
     appName: 'TRUST',
     back: 'رجوع',
@@ -478,6 +478,14 @@ const ar = {
   },
   post: {
     detailsTitle: 'تفاصيل العقار',
+    edit: {
+      title: 'تعديل الإعلان',
+      subtitle: 'حدّث تفاصيل الإعلان',
+      helper: 'قم بالتعديل ثم احفظ التغييرات.',
+      save: 'حفظ التغييرات',
+      savedTitle: 'تم حفظ التغييرات',
+      savedMessage: 'تم تحديث الإعلان بنجاح.',
+    },
     roomsLabel: '{{count}} غرف',
     viewsLabel: '{{count}} مشاهدة',
     descriptionTitle: 'الوصف',
@@ -672,6 +680,8 @@ const ar = {
     selectImageSourceSubtitle: 'اختر كيفية إضافة الصور',
     takePhotoSubtitle: 'استخدم الكاميرا لالتقاط صورة جديدة',
     chooseGallerySubtitle: 'اختر صورة من معرض الصور',
+    noPhotoSelectedTitle: 'لم يتم اختيار صورة',
+    noPhotoSelectedMessage: 'لم تلتقط صورة. يرجى المحاولة مرة أخرى.',
     limitReachedTitle: 'تم الوصول للحد',
     limitReachedMessage: 'يمكنك رفع {{count}} صور كحد أقصى.',
     failedToGetImage: 'فشل الحصول على الصورة',
@@ -687,3 +697,5 @@ const ar = {
 };
 
 export default ar;
+
+

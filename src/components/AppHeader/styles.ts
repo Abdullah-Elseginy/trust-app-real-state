@@ -18,6 +18,9 @@ export const styles = StyleSheet.create({
     minWidth: wp(12),
     alignItems: 'flex-start',
   },
+  leftSectionRTL: {
+    alignItems: 'flex-end',
+  },
   arrowBack: {
     justifyContent: 'center',
     alignItems: 'center',
@@ -43,6 +46,9 @@ export const styles = StyleSheet.create({
   rightSection: {
     minWidth: wp(12),
     alignItems: 'flex-end',
+  },
+  rightSectionRTL: {
+    alignItems: 'flex-start',
   },
   rightIconButton: {
     padding: wp(2),

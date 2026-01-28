@@ -1,6 +1,5 @@
 import React, { useMemo, useState } from 'react';
 import {
-  Alert,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -17,7 +16,7 @@ import { styles } from './styles';
 import Button from '../../../components/Button';
 import CustomText from '../../../components/CustomText';
 import ScreenNames from '../../../navigations/ScreenNames';
-import { Apploader, CustomModal, Icon, StepIndicatorBar } from '../../../components';
+import { CustomModal, Icon, StepIndicatorBar } from '../../../components';
 import { pickImageFromGallery, takePhotoWithCamera } from '../../../utils/ImagePicker';
 import { COLORS } from '../../../constants/COLORS';
 import { wp } from '../../../constants/Dimensions';
@@ -25,6 +24,7 @@ import ProfileStep from './ProfileStep';
 import LocationStep from './LocationStep';
 import SecurityStep from './SecurityStep';
 import { SignupFormValues } from './types';
+import { showToast } from '../../../utils/toast';
 
 
 const SignupScreen = () => {
@@ -104,10 +104,6 @@ const SignupScreen = () => {
   const [currentStep, setCurrentStep] = useState(0);
   const [profilePhoto, setProfilePhoto] = useState<string | null>(null);
   const [photoModalVisible, setPhotoModalVisible] = useState(false);
-  const [photoLoading, setPhotoLoading] = useState(false);
-  const [photoLoadingMessage, setPhotoLoadingMessage] = useState(
-    t('common.loading')
-  );
 
   const progressPercent = Math.round(
     ((currentStep + 1) / signupSteps.length) * 100
@@ -192,12 +188,6 @@ const SignupScreen = () => {
   };
 
   const handlePickPhoto = async (source: 'camera' | 'gallery') => {
-    setPhotoLoadingMessage(
-      source === 'camera'
-        ? t('common.openingCamera')
-        : t('common.openingGallery')
-    );
-    setPhotoLoading(true);
     setPhotoModalVisible(false);
 
     try {
@@ -207,7 +197,11 @@ const SignupScreen = () => {
           setProfilePhoto(result.uri);
           return;
         }
-        Alert.alert(t('common.error'), t('media.failedToTakePhoto'));
+        showToast({
+          title: t('media.noPhotoSelectedTitle'),
+          message: t('media.noPhotoSelectedMessage'),
+          variant: 'info',
+        });
         return;
       }
 
@@ -216,11 +210,17 @@ const SignupScreen = () => {
         setProfilePhoto(results[0].uri);
         return;
       }
-      Alert.alert(t('common.error'), t('media.failedToPickImage'));
+      showToast({
+        title: t('media.noPhotoSelectedTitle'),
+        message: t('media.noPhotoSelectedMessage'),
+        variant: 'info',
+      });
     } catch (error) {
-      Alert.alert(t('common.error'), t('media.failedToOpenPicker'));
-    } finally {
-      setPhotoLoading(false);
+      showToast({
+        title: t('common.error'),
+        message: t('media.failedToOpenPicker'),
+        variant: 'error',
+      });
     }
   };
 
@@ -367,7 +367,6 @@ const SignupScreen = () => {
         </View>
       </CustomModal>
 
-      <Apploader visible={photoLoading} message={photoLoadingMessage} />
     </SafeAreaView>
   );
 };

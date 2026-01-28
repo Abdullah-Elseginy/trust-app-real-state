@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+﻿import React, { useEffect, useMemo, useState, useRef } from 'react';
 import {
   View,
   FlatList,
@@ -24,7 +24,7 @@ import Button from '../../../components/Button';
 import { Icon } from '../../../components';
 import CustomModal from '../../../components/CustomModal';
 import { wp } from '../../../constants/Dimensions';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useScrollToTop } from '@react-navigation/native';
 import ScreenNames from '../../../navigations/ScreenNames';
 import { useTranslation } from 'react-i18next';
 
@@ -45,11 +45,13 @@ const PendingCard = ({
   item,
   index,
   onRequestDelete,
+  onEdit,
   onPress,
 }: {
   item: PendingPost;
   index: number;
   onRequestDelete: () => void;
+  onEdit: () => void;
   onPress: () => void;
 }) => {
   const { t } = useTranslation();
@@ -164,7 +166,7 @@ const PendingCard = ({
 
             {/* Action Buttons */}
             <View style={styles.actionContainer}>
-              <TouchableOpacity style={styles.actionButton} onPress={() => {}}>
+              <TouchableOpacity style={styles.actionButton} onPress={onEdit}>
                 <Icon type="MaterialCommunityIcons" name="pencil" size={18} color={COLORS.primary} />
                 <CustomText text={t('pending.actions.edit')} textStyle={styles.actionText} />
               </TouchableOpacity>
@@ -216,6 +218,9 @@ const EmptyState = () => {
 const PendingPostsScreen = () => {
   const navigation = useNavigation<any>();
   const { t } = useTranslation();
+  const listRef = useRef<FlatList<any>>(null);
+
+  useScrollToTop(listRef);
   const [deleteModalVisible, setDeleteModalVisible] = useState(false);
   const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
   const pendingCopy = useMemo(
@@ -305,22 +310,30 @@ const PendingPostsScreen = () => {
     setDeleteModalVisible(false);
   };
 
+  const buildPostPayload = (item: PendingPost) => ({
+    id: item.id,
+    title: item.title,
+    price: item.price,
+    location: item.location,
+    rooms: 3,
+    size: '120 mÂ²',
+    description: item.description,
+    images: [item.image.uri],
+    rating: 4.5,
+    views: 500,
+    phone: '01234567890',
+    category: t('property.categories.forRent'),
+  });
+
   const handleCardPress = (item: PendingPost) => {
     navigation.navigate(ScreenNames.PostDetails, {
-      post: {
-        id: item.id,
-        title: item.title,
-        price: item.price,
-        location: item.location,
-        rooms: 3,
-        size: '120 m²',
-        description: item.description,
-        images: [item.image.uri],
-        rating: 4.5,
-        views: 500,
-        phone: '01234567890',
-        category: t('property.categories.forRent'),
-      },
+      post: buildPostPayload(item),
+    });
+  };
+
+  const handleEditPress = (item: PendingPost) => {
+    navigation.navigate(ScreenNames.EditPost, {
+      post: buildPostPayload(item),
     });
   };
 
@@ -329,6 +342,7 @@ const PendingPostsScreen = () => {
       item={item}
       index={index}
       onRequestDelete={() => handleRequestDelete(item.id)}
+      onEdit={() => handleEditPress(item)}
       onPress={() => handleCardPress(item)}
     />
   );
@@ -341,6 +355,7 @@ const PendingPostsScreen = () => {
         <EmptyState key="empty"/>
       ) : (
         <FlatList
+          ref={listRef}
           key="pending-posts-list" // Force remount when switching to/from empty
           data={pendingPosts}
           keyExtractor={(item) => item.id}
@@ -383,3 +398,4 @@ const PendingPostsScreen = () => {
 };
 
 export default PendingPostsScreen;
+

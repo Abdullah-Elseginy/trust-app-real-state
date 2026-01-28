@@ -46,6 +46,7 @@ const AppHeader = ({
   arrowBackColor,
 }: Props) => {
   const navigation = useNavigation();
+  const isRTL = I18nManager.isRTL;
 
   // Animation values
   const opacity = useSharedValue(0);
@@ -81,55 +82,111 @@ const AppHeader = ({
         animatedStyle,
       ]}
     >
-      {/* Left Section */}
-      <View style={styles.leftSection}>
-        {arrowBack && (
-          <TouchableOpacity
-            style={[
-              styles.arrowBack,
-              arrowBackColor && { backgroundColor: arrowBackColor },
-            ]}
-            onPress={handleBackPress}
-            activeOpacity={0.7}
-          >
-            <Icon
-              type="Ionicons"
-              name={I18nManager.isRTL ? 'arrow-forward' : 'arrow-back'}
-              size={wp(5.5)}
-              color={COLORS.primary}
-            />
-          </TouchableOpacity>
-        )}
-        {leftIcon && (
-          <TouchableOpacity onPress={onLeftIconPress} activeOpacity={0.7}>
-            {leftIcon}
-          </TouchableOpacity>
-        )}
-      </View>
+      {isRTL ? (
+        <>
+          {/* Right Section */}
+          <View style={[styles.rightSection, styles.rightSectionRTL]}>
+            {rightIcon && (
+              <TouchableOpacity
+                style={[styles.rightIconButton, stylebtnRight]}
+                onPress={onRightIconPress}
+                activeOpacity={0.7}
+              >
+                {rightIcon}
+              </TouchableOpacity>
+            )}
+          </View>
 
-      {/* Title Section */}
-      <View style={styles.titleBox}>
-        {title && (
-          <CustomText
-            text={title}
-            textStyle={[styles.title, titleStyle]}
-            numberOfLines={1}
-          />
-        )}
-      </View>
+          {/* Title Section */}
+          <View style={styles.titleBox}>
+            {title && (
+              <CustomText
+                text={title}
+                textStyle={[styles.title, titleStyle]}
+                numberOfLines={1}
+              />
+            )}
+          </View>
 
-      {/* Right Section */}
-      <View style={styles.rightSection}>
-        {rightIcon && (
-          <TouchableOpacity
-            style={[styles.rightIconButton, stylebtnRight]}
-            onPress={onRightIconPress}
-            activeOpacity={0.7}
-          >
-            {rightIcon}
-          </TouchableOpacity>
-        )}
-      </View>
+          {/* Left Section */}
+          <View style={[styles.leftSection, styles.leftSectionRTL]}>
+            {arrowBack && (
+              <TouchableOpacity
+                style={[
+                  styles.arrowBack,
+                  arrowBackColor && { backgroundColor: arrowBackColor },
+                ]}
+                onPress={handleBackPress}
+                activeOpacity={0.7}
+              >
+                <Icon
+                  type="Ionicons"
+                  name="arrow-forward"
+                  size={wp(5.5)}
+                  color={COLORS.primary}
+                />
+              </TouchableOpacity>
+            )}
+            {leftIcon && (
+              <TouchableOpacity onPress={onLeftIconPress} activeOpacity={0.7}>
+                {leftIcon}
+              </TouchableOpacity>
+            )}
+          </View>
+        </>
+      ) : (
+        <>
+          {/* Left Section */}
+          <View style={styles.leftSection}>
+            {arrowBack && (
+              <TouchableOpacity
+                style={[
+                  styles.arrowBack,
+                  arrowBackColor && { backgroundColor: arrowBackColor },
+                ]}
+                onPress={handleBackPress}
+                activeOpacity={0.7}
+              >
+                <Icon
+                  type="Ionicons"
+                  name="arrow-back"
+                  size={wp(5.5)}
+                  color={COLORS.primary}
+                />
+              </TouchableOpacity>
+            )}
+            {leftIcon && (
+              <TouchableOpacity onPress={onLeftIconPress} activeOpacity={0.7}>
+                {leftIcon}
+              </TouchableOpacity>
+            )}
+          </View>
+
+          {/* Title Section */}
+          <View style={styles.titleBox}>
+            {title && (
+              <CustomText
+                text={title}
+                textStyle={[styles.title, titleStyle]}
+                numberOfLines={1}
+              />
+            )}
+          </View>
+
+          {/* Right Section */}
+          <View style={styles.rightSection}>
+            {rightIcon && (
+              <TouchableOpacity
+                style={[styles.rightIconButton, stylebtnRight]}
+                onPress={onRightIconPress}
+                activeOpacity={0.7}
+              >
+                {rightIcon}
+              </TouchableOpacity>
+            )}
+          </View>
+        </>
+      )}
     </Animated.View>
   );
 };

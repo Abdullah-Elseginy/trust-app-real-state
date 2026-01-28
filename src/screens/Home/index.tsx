@@ -1,11 +1,11 @@
-import React, { useMemo, useState, useEffect } from 'react';
+import React, { useMemo, useState, useEffect, useRef } from 'react';
 import {
   View,
   TouchableOpacity,
   FlatList,
   ScrollView,
 } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useScrollToTop } from '@react-navigation/native';
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
@@ -35,6 +35,9 @@ import { BusinessMan } from '../../assets';
 const HomeScreen = () => {
   const navigation = useNavigation<any>();
   const { t } = useTranslation();
+  const listRef = useRef<FlatList<any>>(null);
+
+  useScrollToTop(listRef);
   const categories = useMemo(
     () => [
       { key: 'all', label: t('home.categories.all') },
@@ -305,6 +308,7 @@ const HomeScreen = () => {
   return (
     <AppScreenContainer>
       <Animated.FlatList
+        ref={listRef}
         data={mockApartments}
         keyExtractor={item => item.id}
         ListHeaderComponent={renderHeader()}

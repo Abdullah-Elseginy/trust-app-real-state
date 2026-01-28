@@ -6,7 +6,7 @@ import { hp, wp } from '../../../constants/Dimensions';
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.blueLight,
+    backgroundColor: '#F7F9FC',
   },
   backgroundTop: {
     position: 'absolute',
@@ -32,16 +32,16 @@ export const styles = StyleSheet.create({
   },
   avatarCard: {
     backgroundColor: COLORS.white,
-    borderRadius: wp(6),
+    borderRadius: wp(7),
     padding: wp(5),
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: COLORS.blueLight,
+    borderColor: '#E6EEF8',
     shadowColor: COLORS.primary,
     shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.12,
-    shadowRadius: 18,
-    elevation: 8,
+    shadowOpacity: 0.08,
+    shadowRadius: 16,
+    elevation: 6,
     marginBottom: hp(2.5),
   },
   avatarWrapper: {
@@ -80,8 +80,9 @@ export const styles = StyleSheet.create({
     paddingHorizontal: wp(5),
     paddingVertical: hp(1),
     borderRadius: wp(5),
-    borderWidth: 1.5,
-    borderColor: COLORS.primary,
+    borderWidth: 1,
+    borderColor: '#D6E3F3',
+    backgroundColor: '#F2F6FB',
   },
   changePhotoText: {
     fontFamily: FONTS.SemiBold,
@@ -90,16 +91,24 @@ export const styles = StyleSheet.create({
   },
   formCard: {
     backgroundColor: COLORS.white,
-    borderRadius: wp(6),
+    borderRadius: wp(7),
     padding: wp(5),
     borderWidth: 1,
-    borderColor: COLORS.grayMoreLight,
+    borderColor: '#E6EEF8',
+    shadowColor: COLORS.primary,
+    shadowOffset: { width: 0, height: 10 },
+    shadowOpacity: 0.06,
+    shadowRadius: 14,
+    elevation: 5,
   },
   sectionTitle: {
     fontFamily: FONTS.Bold,
     fontSize: wp(4.6),
     color: COLORS.primary,
     marginBottom: hp(1.4),
+  },
+  inputSpacing: {
+    marginBottom: hp(1.8),
   },
   bioInput: {
     height: hp(12),

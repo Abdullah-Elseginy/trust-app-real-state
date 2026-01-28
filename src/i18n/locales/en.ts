@@ -479,6 +479,14 @@ const en = {
   },
   post: {
     detailsTitle: 'Property Details',
+    edit: {
+      title: 'Edit Post',
+      subtitle: 'Update your listing details',
+      helper: 'Make changes and save to update your post.',
+      save: 'Save Changes',
+      savedTitle: 'Changes saved',
+      savedMessage: 'Your post has been updated.',
+    },
     roomsLabel: '{{count}} Rooms',
     viewsLabel: '{{count}} Views',
     descriptionTitle: 'Description',
@@ -673,6 +681,8 @@ const en = {
     selectImageSourceSubtitle: 'Choose how you want to add photos',
     takePhotoSubtitle: 'Use your camera to capture a new photo',
     chooseGallerySubtitle: 'Select an existing photo from your gallery',
+    noPhotoSelectedTitle: 'No photo selected',
+    noPhotoSelectedMessage: 'You did not take a photo. Please try again.',
     limitReachedTitle: 'Limit Reached',
     limitReachedMessage: 'You can only upload up to {{count}} images.',
     failedToGetImage: 'Failed to get image',

@@ -33,6 +33,7 @@ import {
   generateShareMessage,
   generateSmartLink,
 } from '../../../utils/DeepLinking';
+import { showToast } from '../../../utils/toast';
 
 interface PostDetailsParams {
   post?: {
@@ -110,24 +111,27 @@ const PostDetailsScreen = () => {
     saveButtonRotation.value = withSpring(isSaved ? 0 : 360, { damping: 12 });
   };
 
-  const handleCall = () => {
-    if (postData.phone) {
-      const phoneNumber = postData.phone.replace(/[^0-9]/g, '');
-      const phoneUrl = `tel:${phoneNumber}`;
-      Linking.canOpenURL(phoneUrl)
-        .then(supported => {
-          if (supported) {
-            Linking.openURL(phoneUrl);
-          } else {
-            Alert.alert(
-              t('common.error'),
-              t('post.alerts.phoneNotSupported'),
-            );
-          }
-        })
-        .catch(() => {
-          Alert.alert(t('common.error'), t('post.alerts.unableToCall'));
-        });
+  const handleCall = async () => {
+    if (!postData.phone) {
+      showToast({
+        title: t('common.error'),
+        message: t('post.alerts.unableToCall'),
+        variant: 'error',
+      });
+      return;
+    }
+
+    const phoneNumber = postData.phone.replace(/[^0-9]/g, '');
+    const phoneUrl = `tel:${phoneNumber}`;
+
+    try {
+      await Linking.openURL(phoneUrl);
+    } catch {
+      showToast({
+        title: t('common.error'),
+        message: t('post.alerts.unableToCall'),
+        variant: 'error',
+      });
     }
   };
 
